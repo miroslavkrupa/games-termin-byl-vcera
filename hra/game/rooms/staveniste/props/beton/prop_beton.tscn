@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/props/beton/prop_beton.gd" id="1_yqn14"]
+
+[node name="Beton" type="Area2D" unique_id=1731092148]
+input_pickable = false
+script = ExtResource("1_yqn14")
+script_name = "Beton"
+description = "Beton"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=585864493]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1499816015]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=844317509]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=2039743345]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

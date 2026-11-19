@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/hotspots/tabule_odhad/hotspot_tabule_odhad.gd" id="1_c0ixl"]
+
+[node name="TabuleOdhad" type="Area2D" unique_id=1792893337]
+script = ExtResource("1_c0ixl")
+script_name = "TabuleOdhad"
+description = "ch2_hs_tabule_odhad"
+cursor = 1
+interaction_polygon = PackedVector2Array(160, 170, 370, 170, 370, 400, 160, 400)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=818851356]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

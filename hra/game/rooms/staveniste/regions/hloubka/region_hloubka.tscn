@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/regions/hloubka/region_hloubka.gd" id="1_6v8db"]
+
+[node name="Hloubka" type="Area2D" unique_id=1854042083]
+monitorable = false
+script = ExtResource("1_6v8db")
+script_name = "Hloubka"
+description = "Hloubka"
+interaction_polygon = PackedVector2Array(-949, 640, 2485, 640, 2485, 1024, -949, 1024)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1059736567]
+visible = false
+modulate = Color(0, 1, 1, 1)
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)

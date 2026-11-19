@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/hotspots/kokpit/hotspot_kokpit.gd" id="1_8gqsa"]
+
+[node name="Kokpit" type="Area2D" unique_id=930358939]
+script = ExtResource("1_8gqsa")
+script_name = "Kokpit"
+description = "ch2_hs_kokpit"
+cursor = 1
+interaction_polygon = PackedVector2Array(440, 200, 590, 200, 590, 340, 440, 340)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1486026125]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

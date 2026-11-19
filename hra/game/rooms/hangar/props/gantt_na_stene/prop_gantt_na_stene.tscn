@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/props/gantt_na_stene/prop_gantt_na_stene.gd" id="1_0u5xv"]
+
+[node name="GanttNaStene" type="Area2D" unique_id=300347424]
+input_pickable = false
+script = ExtResource("1_0u5xv")
+script_name = "GanttNaStene"
+description = "Gantt Na Stene"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=580956555]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=242968323]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2029832564]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1980321879]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

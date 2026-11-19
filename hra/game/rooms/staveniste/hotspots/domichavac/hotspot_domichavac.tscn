@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/hotspots/domichavac/hotspot_domichavac.gd" id="1_a3plj"]
+
+[node name="Domichavac" type="Area2D" unique_id=1587377043]
+script = ExtResource("1_a3plj")
+script_name = "Domichavac"
+description = "ch2_hs_domichavac"
+cursor = 1
+interaction_polygon = PackedVector2Array(1020, 560, 1280, 560, 1280, 780, 1020, 780)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1769598686]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

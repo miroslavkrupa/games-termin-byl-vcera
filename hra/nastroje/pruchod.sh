@@ -25,6 +25,9 @@ else
 fi
 VYBRANE="$*"
 
+# Kdo říká kterou repliku (kapitola 2 bere mluvčího z tabulky textů)
+python3 hra/nastroje/mluvci.py
+
 # Import předem: souběžné běhy by jinak mohly importovat změněné soubory (a texty) naráz
 echo "Import projektu…"
 godot --headless --path hra --import > /dev/null 2>&1

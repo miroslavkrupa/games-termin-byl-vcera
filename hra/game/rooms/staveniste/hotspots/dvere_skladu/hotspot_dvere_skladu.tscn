@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/hotspots/dvere_skladu/hotspot_dvere_skladu.gd" id="1_0n2ma"]
+
+[node name="DvereSkladu" type="Area2D" unique_id=2039631005]
+script = ExtResource("1_0n2ma")
+script_name = "DvereSkladu"
+description = "ch2_hs_dvere_skladu"
+cursor = 1
+interaction_polygon = PackedVector2Array(1390, 440, 1540, 440, 1540, 780, 1390, 780)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=662125729]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

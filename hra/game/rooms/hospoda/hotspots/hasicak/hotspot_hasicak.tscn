@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/hotspots/hasicak/hotspot_hasicak.gd" id="1_hq70r"]
+
+[node name="Hasicak" type="Area2D" unique_id=571864048]
+script = ExtResource("1_hq70r")
+script_name = "Hasicak"
+description = "ch2_hs_hasicak"
+cursor = 1
+interaction_polygon = PackedVector2Array(1280, 380, 1340, 380, 1340, 530, 1280, 530)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1481669913]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

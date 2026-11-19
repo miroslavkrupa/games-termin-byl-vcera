@@ -16,22 +16,38 @@ REZ = (201, 116, 58, 255)
 Z = 4  # kreslí se čtyřikrát větší a zmenší se (hladké hrany)
 
 
+## Barva stisknutého tlačítka myši: sytá cihlově červená, výraznější sestra rezavé z palety
+STISK = (212, 66, 36, 255)
+KREM = (255, 250, 240, 255)
+## Obrys myši: skoro černý jako u ikon kurzorů (ruka, oko), aby byl vidět i na tmavé scéně
+TMAVY = (30, 18, 10, 255)
+
+
 def mys(leve):
+    """Myš s jedním tlačítkem výrazně vybarveným (které tlačítko se má stisknout). Tlačítka
+    zabírají skoro polovinu myši a nad stisknutým jsou tři čárky „klepnutí“, aby levé a pravé
+    šlo rozeznat i v malé velikosti pod popiskem."""
     im = Image.new("RGBA", (54 * Z, 54 * Z), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    x0, y0, x1, y1 = 13 * Z, 5 * Z, 41 * Z, 49 * Z
-    d.rounded_rectangle((x0, y0, x1, y1), radius=13 * Z, fill=(255, 255, 255, 255),
-                        outline=(0, 0, 0, 255), width=4 * Z)
-    stred, pul = (x0 + x1) // 2, y0 + 19 * Z
+    x0, y0, x1, y1 = 12 * Z, 11 * Z, 42 * Z, 52 * Z
+    d.rounded_rectangle((x0, y0, x1, y1), radius=14 * Z, fill=KREM, outline=TMAVY, width=4 * Z)
+    stred, pul = (x0 + x1) // 2, y0 + 20 * Z
     maska = Image.new("L", im.size, 0)
     md = ImageDraw.Draw(maska)
-    md.rounded_rectangle((x0 + 4 * Z, y0 + 4 * Z, x1 - 4 * Z, y1 - 4 * Z), radius=9 * Z, fill=255)
+    md.rounded_rectangle((x0 + 3 * Z, y0 + 3 * Z, x1 - 3 * Z, y1 - 3 * Z), radius=11 * Z, fill=255)
     md.rectangle((stred, 0, im.width, im.height) if leve else (0, 0, stred, im.height), fill=0)
     md.rectangle((0, pul, im.width, im.height), fill=0)
-    im.paste(Image.new("RGBA", im.size, REZ), (0, 0), maska)
+    im.paste(Image.new("RGBA", im.size, STISK), (0, 0), maska)
     d = ImageDraw.Draw(im)
-    d.line((x0, pul, x1, pul), fill=(0, 0, 0, 255), width=3 * Z)
-    d.line((stred, y0, stred, pul), fill=(0, 0, 0, 255), width=3 * Z)
+    d.line((x0, pul, x1, pul), fill=TMAVY, width=3 * Z)
+    d.line((stred, y0, stred, pul), fill=TMAVY, width=3 * Z)
+    # čárky klepnutí nad stisknutým tlačítkem
+    sx = (x0 + stred) // 2 if leve else (stred + x1) // 2
+    smer = -1 if leve else 1
+    for dx, sklon in ((-6, -3), (0, 0), (6, 3)):
+        xa = sx + (dx + smer * 2) * Z
+        d.line((xa, 8 * Z, xa + sklon * Z, 2 * Z), fill=TMAVY, width=5 * Z)
+        d.line((xa, 8 * Z, xa + sklon * Z, 2 * Z), fill=STISK, width=3 * Z)
     return im.resize((54, 54), Image.LANCZOS)
 
 

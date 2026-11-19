@@ -7,7 +7,8 @@ Vrací 1, když najde chybu (hodí se jako kontrola před commitem nebo při ses
 Chyby:
   - řádek tabulky bez češtiny nebo angličtiny, duplicitní klíč,
   - různý počet zástupných symbolů (%s, %d, {jmeno}) v češtině a angličtině,
-  - ID textu použité ve skriptu nebo scéně, které v tabulce chybí,
+  - ID textu použité ve skriptu nebo scéně, které v tabulce chybí (u skládaných ID se zástupným
+    %s, např. "ch2_%s_uvod", musí vzoru odpovídat aspoň jeden text),
   - popisek aktivního místa, postavy nebo předmětu a text volby dialogu, které nejsou v tabulce.
 Varování:
   - text v uzlu GUI (text, title), který není v tabulce. Přeskakují se uzly s auto_translate_mode = 2,
@@ -25,6 +26,8 @@ TABULKA = HRA / "texty" / "texty.csv"
 HRA_SLOZKA = HRA / "game"
 # ID textů hry: předpona podle místa použití, pak malá písmena, číslice a podtržítka
 KLIC = re.compile(r"^(ch\d+|predmet|postava|obecne|ui)_[a-z0-9_]+$")
+# Skládané ID: totéž se zástupným %s místo části jména (K2.rekni("ch2_%s_uvod" % jmeno))
+VZOR_KLICE = re.compile(r"^(ch\d+|predmet|postava|obecne|ui)_[a-z0-9_]*%s[a-z0-9_%]*$")
 ZASTUPNE = re.compile(r"%[sd]|\{[a-z_]+\}")
 RETEZEC_GD = re.compile(r'"((?:[^"\\]|\\.)*)"')
 # Zástupné texty šablony Popochiu, které za běhu přepíše skript (v editoru jen ukazují rozvržení)
@@ -82,6 +85,14 @@ def main():
                     pouzite.add(retezec)
                     if retezec not in klice:
                         chyby.append(f"{gd.relative_to(HRA)}:{cislo}: text {retezec} chybí v tabulce")
+                elif "%s" in retezec and VZOR_KLICE.match(retezec):
+                    # Skládané ID ("ch2_%s_uvod" % jméno, kapitola 2): použité jsou všechny texty,
+                    # které vzoru odpovídají; vzor bez jediného textu je chyba
+                    vzor = re.compile("^" + re.escape(retezec).replace("%s", "[a-z0-9_]+") + "$")
+                    odpovida = [k for k in klice if vzor.match(k)]
+                    pouzite.update(odpovida)
+                    if not odpovida:
+                        chyby.append(f"{gd.relative_to(HRA)}:{cislo}: vzoru {retezec} neodpovídá žádný text v tabulce")
 
     for scena in sorted([*HRA_SLOZKA.rglob("*.tscn"), *HRA_SLOZKA.rglob("*.tres")]):
         cesta = scena.relative_to(HRA).as_posix()

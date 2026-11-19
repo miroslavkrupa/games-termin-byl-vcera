@@ -1,0 +1,14 @@
+{
+  "id": "ruda-skok-podle-hry",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "2048x1024",
+  "paleta": null,
+  "reference": [
+    "docs/styl/vzorky/ruda-skok_v01.png",
+    "tools/vzorky/predlohy/ruda_ve_hre.png"
+  ],
+  "datum": "2026-11-19",
+  "zadani": "The first image is an animation sheet for a 2D point-and-click comedy adventure game: four slapstick jump poses of the main character in a row on a flat magenta background (wind-up crouch, superhero dive, panicked fall with arms and legs spread, sitting on the ground after landing). The second image shows exactly how this character looks in the finished game: five frames taken straight from the game (standing front view, standing side view, walking, crouching to pick something up, reaching forward).\nRedraw the four poses of the first image so that the character is unmistakably the very same drawing as in the second image, as if the same artist had drawn four more frames of the same animation set. Match the second image exactly in: body proportions (the same large head relative to the body, the same sturdier torso, the same thickness of arms and legs; he must not look thinner or lankier than in the second image), the face (the same nose shape and size, the same eyes with heavy eyelids, eyebrows, ears, cheeks and mouth), the same hairstyle shape, volume and color, the same shirt with rolled-up sleeves, tie, belt, trouser length, yellow socks and brown shoes, the same clipboard and mug, the same outline thickness, the same shading and the same level of detail and texture.\nKeep the four poses, their order from left to right and their expressions (determined puffed cheeks; smug grin while diving; huge eyes and screaming mouth while falling; dazed proud smile while sitting), each figure complete and separate, none touching another. In every pose the mug stays perfectly upright.\nFlat pure magenta (#FF00FF) background everywhere, no ground line, no shadows, no motion lines, no text",
+  "cena_usd": 0.0607
+}

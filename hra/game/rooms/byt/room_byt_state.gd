@@ -10,6 +10,8 @@ var kava_vzata := false
 var kniha_vzata := false
 ## Věřitelé prostrčili dekret a propisku (volba „Co chcete?“ s kávou v ruce)
 var dekret_prevzat := false
+## Věřitelé strčili doporučený dopis pode dveře a Ruda ho ještě nezvedl (leží u škvíry)
+var dopis_lezi := false
 ## Věřitelé už buší (první rozhovor přes dveře proběhl)
 var veritel_busil := false
 ## Kolikrát Ruda použil zeď slávy (repliky se střídají)

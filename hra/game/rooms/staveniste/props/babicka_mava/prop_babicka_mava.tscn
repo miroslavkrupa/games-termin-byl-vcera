@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/props/babicka_mava/prop_babicka_mava.gd" id="1_edx7a"]
+
+[node name="BabickaMava" type="Area2D" unique_id=1025654619]
+input_pickable = false
+script = ExtResource("1_edx7a")
+script_name = "BabickaMava"
+description = "Babicka Mava"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1497559881]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=735286418]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2123283875]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1432983163]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

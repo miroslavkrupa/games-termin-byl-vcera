@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/hotspots/brana/hotspot_brana.gd" id="1_c2wam"]
+
+[node name="Brana" type="Area2D" unique_id=215129194]
+script = ExtResource("1_c2wam")
+script_name = "Brana"
+description = "ch2_hs_brana_ven"
+cursor = 1
+interaction_polygon = PackedVector2Array(1440, 480, 1536, 480, 1536, 920, 1440, 920)
+metadata/vychod = true
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1566179482]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

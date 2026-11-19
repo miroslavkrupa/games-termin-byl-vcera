@@ -15,11 +15,13 @@ const KASNA_DEN := preload("res://grafika/mistnosti/namesti_den_kasna_popredi.pn
 const KASNA_VECER := preload("res://grafika/mistnosti/namesti_vecer_kasna_popredi.png")
 const SVETLO_DEN := Color(1, 1, 1)
 const Karta := preload("res://game/obrazovky/karta.gd")
-## Kam Ruda dopadne ze skluzu z bytu (suť vpředu vpravo od kašny)
-const PRISTANI := Vector2(760, 935)
+## Kam Ruda dopadne ze skluzu z bytu: vpředu vlevo od Báry (ta stojí u kašny na 790, 818),
+## aby ji při dopadu ani při prvních replikách nezakrýval
+const PRISTANI := Vector2(520, 940)
 ## Z jaké výšky padá: celá postava je před pádem nad horním okrajem obrazovky
 const VYSKA_PADU := Vector2(0, 960)
 const SVETLO_VECER := Color(0.66, 0.5, 0.64)
+const SkokRudy := preload("res://game/spolecne/skok_rudy.gd")
 
 
 #region Virtual ####################################################################################
@@ -28,6 +30,13 @@ const SVETLO_VECER := Color(0.66, 0.5, 0.64)
 # Add any code you want to setup the stage before the room is shown to the player (e.g. setting
 # character position and facing direction, active walkable area, props visibility, etc.).
 func _on_room_entered() -> void:
+	# Ulice k hospodě a její štít jsou jen v kapitole 2 (game/kapitola2/namesti2.gd)
+	K2.ukaz_misto("UliceHospoda", K2.je(), self)
+	K2.ukaz_kulisu("StitHospody", K2.je(), self)
+	if K2.je():
+		K2.obsluha("namesti2").vstup(self)
+		_nastav_svetlo()
+		return
 	if C.player.last_room == "Vestibul":
 		# Návrat z radnice: Ruda stojí u dveří radnice
 		C.player.position = Vector2(950, 748)
@@ -52,6 +61,9 @@ func _on_room_entered() -> void:
 # Implement this to start cutscenes, play sounds, etc.
 # NOTE: this is NOT called when loading a saved game. Use [_on_restore_from_savegame] for that.
 func _on_room_transition_finished() -> void:
+	if K2.je():
+		await K2.obsluha("namesti2").po_prichodu()
+		return
 	# Příchod z úvodu v bytě (I6): přistání, rozhlas, Pembok se otevře, karta úkolu
 	if C.player.last_room == "Byt" and not state.vybava_dana:
 		await _pristani()
@@ -110,18 +122,51 @@ func prepni_den_vecer() -> void:
 func _pristani() -> void:
 	state.vybava_dana = true
 	G.block()
-	C.player.modulate = SVETLO_VECER if state.vecer else SVETLO_DEN
-	# Ruda padá odshora, kde oblast hloubky není, takže by letěl malý (ve velikosti z bytu)
-	# a zvětšil se až při prvním kroku. Proto má po celý pád velikost místa, kam dopadne.
+	var svetlo: Color = SVETLO_VECER if state.vecer else SVETLO_DEN
+	# Místo hráčovy postavy padá malovaná figura: roztažený pád, tvrdé dosednutí na zadek.
+	# Postava je zatím schovaná (průhlednost nestačí: oblast Hloubka jí při vstupu vrací svůj
+	# odstín) a má velikost místa dopadu, protože nahoře oblast hloubky není.
 	var velikost := _velikost_v(PRISTANI)
+	C.player.visible = false
+	var figura := SkokRudy.nova("pad", velikost.y)
+	figura.modulate = svetlo
+	add_child(figura)
+	var zaklad: Vector2 = figura.scale
 	var pad := create_tween().set_parallel()
-	pad.tween_property(C.player, "position", PRISTANI, 0.6).from(PRISTANI - VYSKA_PADU) \
+	pad.tween_property(figura, "position", PRISTANI, 0.75).from(PRISTANI - VYSKA_PADU) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	pad.tween_method(func(_k: float) -> void: C.player.scale = velikost, 0.0, 1.0, 0.6)
+	pad.tween_property(figura, "rotation", 0.0, 0.75).from(-0.5)
 	await pad.finished
-	C.player.update_scale()
+	C.player.position = PRISTANI
+	C.player.scale = velikost
+	# dosednutí: figura se splácne, pruží zpátky a scéna sebou trhne
+	figura.nastav("dopad")
+	figura.rotation = 0.0
+	Zvuk.efekt("dopad")
+	var naraz := create_tween()
+	naraz.tween_property(figura, "scale", zaklad * Vector2(1.18, 0.74), 0.07)
+	naraz.tween_property(figura, "scale", zaklad * Vector2(0.95, 1.07), 0.12)
+	naraz.tween_property(figura, "scale", zaklad, 0.1)
+	var otres := create_tween()
+	for posun in [Vector2(0, 12), Vector2(0, -7), Vector2(0, 4), Vector2.ZERO]:
+		otres.tween_property(self, "position", posun, 0.05)
+	await naraz.finished
+	await get_tree().create_timer(0.35).timeout
 	G.unblock()
+	# první větu řekne ještě vsedě, pak se zvedne: opře se, vyhoupne se do dřepu, narovná se
+	# a teprve potom figuru vystřídá hráčova postava (dřív jen problikl ze sedu do stoje)
 	await C.player.say("ch1_byt_pristani")
+	G.block()
+	for faze in [["vstava_1", 0.2], ["vstava_2", 0.18], ["vstava_3", 0.16]]:
+		figura.nastav(faze[0])
+		figura.scale = zaklad * Vector2(1.0, 0.96)
+		create_tween().tween_property(figura, "scale", zaklad, faze[1] * 0.6)
+		await get_tree().create_timer(faze[1]).timeout
+	G.unblock()
+	figura.queue_free()
+	C.player.modulate = svetlo
+	C.player.visible = true
+	C.player.update_scale()
 	await C.player.say("ch1_ruda_001")
 	var rozhlas := C.get_character("Rozhlas")
 	for klic in ["ch1_rozhlas_001", "ch1_rozhlas_002", "ch1_rozhlas_003", "ch1_rozhlas_004"]:

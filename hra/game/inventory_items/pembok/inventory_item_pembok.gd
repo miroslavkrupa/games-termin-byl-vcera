@@ -9,6 +9,8 @@ var state: Data = load("res://game/inventory_items/pembok/inventory_item_pembok.
 #region Virtual ####################################################################################
 # Called when the item is clicked in the inventory
 func _on_click() -> void:
+	if await K2.predmet(self, "pouzit"):
+		return
 	# Pembok se nepoužívá na jiné věci: klepnutím se otevře a poradí (nápověda v kapitole).
 	# V bytě (úvod) je kniha ještě v celofánu a mlčí; otevře se až na náměstí (prototyp).
 	if R.current.script_name == "Byt" and not R.Namesti.state.pembok_otevren:
@@ -19,6 +21,8 @@ func _on_click() -> void:
 
 # Called when the item is right-clicked in the inventory
 func _on_right_click() -> void:
+	if await K2.predmet(self, "prohlednout"):
+		return
 	await C.player.say("predmet_pembok_prohlednout")
 
 
@@ -30,6 +34,8 @@ func _on_middle_click() -> void:
 
 # Called when the item is clicked while another inventory item is selected
 func _on_item_used(_item: PopochiuInventoryItem) -> void:
+	if await K2.predmet(self, "predmet", _item):
+		return
 	match _item:
 		I.Karta:
 			await kombinace_karta()
@@ -60,6 +66,9 @@ func _on_discard() -> void:
 ## Jako v prototypu (kapitola1.js, `napovedy`): radí k prvnímu puzzlu v seznamu, jehož podmínka
 ## platí, a každé další zeptání na týž puzzle posune nápovědu o stupeň blíž k řešení.
 func napoveda() -> void:
+	if K2.je():
+		await K2.obsluha("napovedy2").napoveda()
+		return
 	var stav = R.Namesti.state
 	if not stav.pembok_otevren:
 		stav.pembok_otevren = true

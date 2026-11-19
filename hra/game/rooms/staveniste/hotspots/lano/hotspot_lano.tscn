@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/hotspots/lano/hotspot_lano.gd" id="1_42kwh"]
+
+[node name="Lano" type="Area2D" unique_id=1505179291]
+script = ExtResource("1_42kwh")
+script_name = "Lano"
+description = "ch2_hs_lano"
+cursor = 1
+interaction_polygon = PackedVector2Array(790, 540, 930, 540, 930, 780, 790, 780)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2065607458]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

@@ -15,13 +15,18 @@ func _on_click() -> void:
 		return
 	if await R.Archiv.lumir_zastavi():
 		return
+	if R.Archiv.state.karta_pujcena:
+		# kartu už má Ruda u sebe: krabička je prázdná
+		await C.player.say("ch1_pouceni_prazdna")
+		return
 	await C.player.say("ch1_pouceni_pouzit")
 
 
 # When the hotspot is right clicked
 func _on_right_click() -> void:
 	await C.player.face_clicked()
-	await C.player.say("ch1_pouceni_prohlednout")
+	await C.player.say("ch1_pouceni_prohlednout_prazdna" if R.Archiv.state.karta_pujcena
+		else "ch1_pouceni_prohlednout")
 	R.Archiv.state.pouceni_videl = true
 
 

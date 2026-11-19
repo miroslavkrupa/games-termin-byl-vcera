@@ -59,10 +59,10 @@ walk_to_point = Vector2(430, 860)
 walk_to_point = Vector2(960, 852)
 
 [node name="Dvere" parent="Hotspots" unique_id=1891580270 instance=ExtResource("14_3oiem")]
-walk_to_point = Vector2(1330, 862)
+walk_to_point = Vector2(1188, 868)
 
 [node name="Skvira" parent="Hotspots" unique_id=693001424 instance=ExtResource("15_wdu5v")]
-walk_to_point = Vector2(1330, 872)
+walk_to_point = Vector2(1236, 872)
 
 [node name="Regions" type="Node2D" parent="." unique_id=171088543]
 

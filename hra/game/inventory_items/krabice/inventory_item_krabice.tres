@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/krabice/inventory_item_krabice_state.gd" id="1_h7ml6"]
+
+[resource]
+resource_name = "Krabice"
+script = ExtResource("1_h7ml6")
+script_name = "Krabice"
+scene = "res://game/inventory_items/krabice/inventory_item_krabice.tscn"

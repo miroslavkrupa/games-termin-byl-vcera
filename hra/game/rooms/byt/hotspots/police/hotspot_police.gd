@@ -10,7 +10,7 @@ func _on_click() -> void:
 	if R.Byt.state.kniha_vzata:
 		await C.player.say("ch1_byt_police_prohlednout")
 		return
-	await C.player.animuj_akci("zvednuti")
+	await C.player.animuj_akci("pouziti")
 	await C.player.say("ch1_byt_kniha_vzit")
 	R.Byt.state.kniha_vzata = true
 	R.Byt.nastav_veci()

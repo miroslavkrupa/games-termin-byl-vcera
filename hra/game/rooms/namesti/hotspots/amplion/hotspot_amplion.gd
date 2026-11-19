@@ -6,12 +6,16 @@ extends PopochiuHotspot
 
 
 func _on_click() -> void:
+	if await K2.misto(self, "pouzit"):
+		return
 	await C.player.walk_to_clicked()
 	await C.player.face_up()
 	await C.player.say("ch1_amplion_pouzit")
 
 
 func _on_right_click() -> void:
+	if await K2.misto(self, "prohlednout"):
+		return
 	await C.player.face_up()
 	await C.player.say("ch1_amplion_prohlednout")
 
@@ -25,6 +29,8 @@ func _on_middle_click() -> void:
 
 
 func _on_item_used(_item: PopochiuInventoryItem) -> void:
+	if await K2.misto(self, "predmet", _item):
+		return
 	PopochiuUtils.e.command_fallback()
 
 

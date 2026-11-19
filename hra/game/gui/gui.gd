@@ -8,11 +8,14 @@ const Dotyk := preload("res://game/gui/dotyk.gd")
 const Vzhled := preload("res://game/gui/vzhled.gd")
 const Denik := preload("res://game/obrazovky/denik.gd")
 const AktivniMista := preload("res://game/gui/aktivni_mista.gd")
+const PortretPemboka := preload("res://game/gui/portret_pemboka.gd")
 ## Klávesy, které drží zvýraznění aktivních míst (D93)
 const KLAVESY_MIST := [KEY_SPACE, KEY_TAB]
 ## Nápověda tlačítek myši pod popiskem: levé tlačítko a co udělá (ikona kurzoru), pravé
 ## tlačítko a oko (prohlédnout)
 const IKONA := "[img=34]res://grafika/gui/ikony/%s.png[/img]"
+## Myš je o něco větší než ikona akce: jde o to, které tlačítko je vybarvené
+const IKONA_MYSI := "[img=42]res://grafika/gui/ikony/%s.png[/img]"
 ## Kurzory, které mají vlastní ikonu levého tlačítka; ostatní ukážou ukazující ruku
 const IKONY_LEVE := ["talk", "use", "left", "right", "up", "down", "search", "jit"]
 ## Překryvná okna hry (minihry, karty, menu, titulky): v nich je kurzor vždy šipka
@@ -53,6 +56,10 @@ func _ready() -> void:
 	_mista = AktivniMista.new()
 	_mista.name = "AktivniMista"
 	add_child(_mista)
+	# Mluvící kniha v rohu, když mluví Prof. Pembok
+	var portret := PortretPemboka.new()
+	portret.name = "PortretPemboka"
+	add_child(portret)
 
 
 # V okně minihry nebo na kartě se čeká na klepnutí hráče, i když je hra pod ním zablokovaná:
@@ -64,6 +71,11 @@ func _process(_delta: float) -> void:
 		_denik_tlacitko.visible = _denik_dostupny()
 	if not _klavesy_povolene():
 		_mista.skryj()
+	# V hlavním menu lišta s inventářem být nemá, ať ji znovu ukázalo cokoli (zavřené okno,
+	# návrat ze hry): menu rozhraní schová při vstupu, ale G.show_interface() ho umí vrátit
+	if is_instance_valid(R.current) and R.current.script_name == "Menu" \
+			and $SimpleClickBarHighRes.visible:
+		_ukaz_hru(false)
 	_postavy_navrch()
 
 
@@ -242,8 +254,8 @@ func _popisek_s_napovedou(popis: String, kurzor: String) -> void:
 	if stitek == null:
 		return
 	var leva: String = kurzor if kurzor in IKONY_LEVE else "active"
-	stitek.text = "[center]%s\n%s%s      %s%s[/center]" % [tr(popis), IKONA % "mys_leva",
-		IKONA % leva, IKONA % "mys_prava", IKONA % "look"]
+	stitek.text = "[center]%s\n%s%s      %s%s[/center]" % [tr(popis), IKONA_MYSI % "mys_leva",
+		IKONA % leva, IKONA_MYSI % "mys_prava", IKONA % "look"]
 
 
 ## Ikona (a kurzor) toho, co s aktivním místem udělá levé tlačítko: východ ze scény má šlápoty,
@@ -300,6 +312,8 @@ func _na_novy_uzel(uzel: Node) -> void:
 		return
 	_otevrena_okna += 1
 	uzel.tree_exited.connect(_okno_zavreno)
+	# popisek místa pod kurzorem by pod oknem zůstal viset
+	G.show_hover_text()
 
 
 # Po zavření okna se vrátí kurzor, který patří ke stavu hry (hodiny, vybraný předmět, šipka)

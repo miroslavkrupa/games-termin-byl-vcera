@@ -111,22 +111,36 @@ Ve hře se nejmenují odborné pojmy (D26). Sloupec „Co nese“ je jen pro aut
 - **Cíl hráče:** najít původní zadání Archy.
 - **Překážka:** kartotéka je seřazená podle *plánovaného* dokončení a u všech lístků stojí
   „příští rok“. Lístek Archy mezi nimi nejde najít.
-- **Řešení:** podle Lumírovy knihy skutečných dat zahájení seřadit pět lístků (most 1974,
-  výtah 1987, kašna 1994, Archa 1994, lešení radnice 1986) podle skutečného data. Archa
-  a kašna mají stejný rok, rozhodne měsíc v knize. Za lístkem Archy je složené původní zadání.
-  Lumír ho vydá, až když je lístek na svém místě: „Přílohy vydávám jen k lístkům, které jsou
-  na svém místě.“
-- **Ovládání:** překryvná obrazovka s pěti lístky, které se přetahují do řady; pořadí se
-  kontroluje po každém přesunu. Je to malá hádanka, ne minihra.
+- **Řešení (D99):** seřadit šest lístků **od příčiny k následku**. Letopočty na lístcích nejsou;
+  každý lístek říká, kvůli čemu projekt začal, a ten důvod je vždycky jiný projekt:
+  most → při jeho stavbě spadla římsa radnice, proto lešení → po lešení se úředníkům nechtělo
+  lézt, proto výtah → výtah nejel, proto rozhlas („Výtah dnes nejede.“) → rozhlas ohlásil kometu,
+  proto Archa → Archa odčerpala vodu na chlazení hangáru, proto „Voda v kašně“.
+  Kde řetěz začíná a končí, říká Lumírova kniha (první zápis most 1974, pak skvrna od kávy,
+  poslední kašna 1994). Za lístkem Archy je složené původní zadání. Lumír ho vydá, až když je
+  lístek na svém místě: „Přílohy vydávám jen k lístkům, které jsou na svém místě.“
+- **Ovládání:** překryvná obrazovka se šesti lístky; řadí se šipkami nebo klepnutím na dva
+  lístky, které si vymění místo. Tlačítkem „Lístky jsou seřazené“ si hráč nechá řetěz přečíst.
+  Je to malá hádanka, ne minihra.
+- **Zpětná vazba:** Lumír čte řetěz odshora, dokud dává smysl. Lístky, které navazují,
+  zezelenají, první, který nenavazuje, zčervená a Lumír řekne, co nad ním chybí („Archa začala
+  den po hlášení o kometě. Rozhlas nad ní nevidím.“). Správné pořadí přečte celé jako pointu:
+  dvacet let se tu opravuje to, co pokazila oprava předtím.
 - **Stopy ve světě:** prohlédnutí kartotéky („podle plánovaného dokončení“); Lumír: „Plány se
   mění. Data zahájení ne.“; kniha leží na pultu otevřená.
 - **Chybné, ale logické pokusy:** řadit abecedně (Lumír: „Abecedně? Jsme archiv, ne
-  telefonní seznam.“), vzít lístek Archy bez řazení (Lumír vydá přílohu jen k zařazenému lístku).
+  telefonní seznam.“), vzít lístek Archy bez řazení (Lumír vydá přílohu jen k zařazenému lístku),
+  nezačít mostem („Tímhle to nezačalo.“).
 - **Nápověda:** 1 „Kartotéka lže. Plány tu vždycky lhaly.“ · 2 „Kdy projekty doopravdy
-  začaly? To se nedá přeplánovat.“ · 3 „Seřaď lístky podle Lumírovy knihy.“
+  začaly? To se nedá přeplánovat.“ · 3 „Každý lístek říká, kvůli čemu projekt začal. Seřaď je
+  od příčiny k následku. První je most.“
 - **Příznaky:** předmět **původní zadání**.
-- **Co nese:** V02 (proč Archa existuje: odvézt **všechny**), V22; skrytě: plán ≠ skutečnost.
-- **Riziko:** řazení může být nudné. Jen 5 lístků a každý má vtipný popisek.
+- **Co nese:** V02 (proč Archa existuje: odvézt **všechny**), V22; skrytě: plán ≠ skutečnost
+  a nedokončený projekt rodí další (příprava na závislosti v kapitole 2).
+- **Riziko:** řazení může být nudné. Jen 6 lístků, každý má vtipný popisek a kontrola je
+  vyprávění, ne „špatně“.
+- **Proč změna (D99):** dřív byl rok zahájení přímo na lístku a rozhodoval měsíc z knihy; autor
+  při hraní řadil opisováním a poslední dva lístky prohazoval naslepo.
 
 ### P1.6 Tlačítko „2“
 - **Cíl hráče:** dostat se výtahem do 2. patra ke starostovi.
@@ -181,15 +195,26 @@ Ve hře se nejmenují odborné pojmy (D26). Sloupec „Co nese“ je jen pro aut
 ### P1.9 Kdo tu vlastně velí (M02)
 - **Cíl hráče:** na Pembokovu radu si před Komisí nakreslit, kdo o čem rozhoduje.
 - **Překážka:** bez znalosti postav nejde umístit; babička je skrytá.
-- **Řešení:** umístit 6 postav do mřížky vliv × zájem. Babičku jde umístit jen s katastrální
-  mapou nebo po prohlédnutí kocourova obojku.
+- **Řešení (D99):** umístit 7 postav do mřížky vliv × zájem: nahoře vpravo starosta a Předseda
+  (dohodnout se), nahoře vlevo babička (nenaštvat), dole vpravo Pan Změna, Bára a obyvatelé
+  (říkat jim, co se děje), dole vlevo vrátný (stačí občas mrknout). Babičku jde umístit jen
+  s katastrální mapou nebo po prohlédnutí kocourova obojku.
+- **Jak se to dá odvodit:** po výběru karty ukáže *Rudův zápisník* dvě poznámky o postavě, jednu
+  k tomu, jestli může Archu zastavit, druhou k tomu, jestli jí na ní záleží (starosta: „Bez
+  mého podpisu se tu nepostaví ani lavička.“ a „Přidejte tam fontánu. Na fotkách vypadá
+  dobře.“). O postavě, se kterou Ruda nemluvil, v zápisníku nic není.
+- **Zpětná vazba:** hned po položení karty ji Pembok okomentuje hlasem, okno zůstává otevřené:
+  proč tam patří, nebo proč ne („Stará paní se zahrádkou, neškodná. To si mysleli i ti, co
+  kreslili rampu.“). Po dokončení dostane každé pole popis, co s takovými lidmi dělat.
 - **Stopy ve světě:** mapa v archivu, obojek kocoura, rozhovory s postavami.
 - **Chybné, ale logické pokusy:** dát Předsedu doprostřed (Pembok: „Jsi si jistý?“), vynechat
   babičku. Minihra jde dokončit i bez ní (R1.2 „neodhalena“).
-- **Nápověda:** v minihře; Pembok ukáže, o kom hráč ví málo.
+- **Nápověda:** v minihře (zápisník, komentáře); tlačítko Hotovo radí jako dřív po stupních.
 - **Příznaky:** odemkne téma pozemku u babičky (`c1_babicka` = `odhalena`).
 - **Co nese:** V04.
 - **Riziko:** správné umístění musí jít odvodit ze hry, ne z teorie (zásada M02).
+- **Proč změna (D99):** karta byla jen jméno a hra neřekla proč; levé dolní pole zůstávalo
+  ve správném řešení prázdné (teď v něm je vrátný) a starosta měl zájem „libovolný“.
 
 ### P1.10 Babička (R1.2, volitelné)
 - **Cíl hráče:** zjistit, komu patří pozemek pod rampou, a získat ji na svou stranu.
@@ -211,17 +236,30 @@ Ve hře se nejmenují odborné pojmy (D26). Sloupec „Co nese“ je jen pro aut
 
 ### P1.11 Charter (M01) a fronta na frontu
 - **Cíl hráče:** sestavit charter, aby ho Komise mohla orazítkovat.
-- **Překážka:** útržky jsou rozházené po celé kapitole, mezi nimi nesmysly.
-- **Řešení:** M01: do kolonek dát správné útržky (cíl ze zadání, termín od starosty, kritéria
-  od Báry, kdo rozhoduje z podpisu). Pak se postavit do fronty na frontu.
+- **Překážka:** útržky jsou rozházené po celé kapitole, mezi nimi nesmysly a Rudovy vlastní
+  formulace, které vypadají, že se hodí skoro všude.
+- **Řešení (D99):** M01: do pěti kolonek dát útržky a dát papír **přečíst**. Okno předem nic
+  neodmítá. Čtou ho tři lidé, kteří v něm hledají díru: Pan Změna („proč“ a „co nepatří“),
+  starosta („do kdy“ a „kdo rozhoduje“) a Bára („jak poznáme, že se to povedlo“). Vágní útržek
+  čtenář zneužije po svém („‚Až to bude.‘ Krásný termín! Ten můžu slíbit každému a nikdy
+  nezalžu.“), útržek z jiné kolonky pozná Ruda sám, kolonku bez díry čtenář nerad pochválí.
+  Kolonky s dírou se dají přepsat; čte se nejvýš třikrát, papír bez díry se odevzdá sám.
+  Pak se postavit do fronty na frontu.
+- **Útržky:** dobré (cíl ze zadání, termín od starosty, kritéria od Báry, co nepatří od Báry,
+  kdo rozhoduje z podpisu), nesmysly Pana Změny a Předsedy a tři Rudovy formulace: „Všichni
+  na palubě, než dopadne kometa.“ (vypadá jako cíl, termín i měřítko, a není pořádně nic z toho),
+  „Protože to řídím já.“ a „Do pátku.“
 - **Stopy ve světě:** každý útržek hráč dostal s replikou, kterou si může vybavit. Útržky nejsou
   předměty: hra si pamatuje, co hráč slyšel, a M01 nabídne jen tyto útržky.
-- **Chybné, ale logické pokusy:** nesmysly Pana Změny a Předsedy vyplní kolonku, ale sníží
-  kvalitu. Bez Bářiných kritérií zbude jen „Všichni budou spokojení“.
-- **Nápověda:** v minihře.
-- **Příznaky:** `c1_charter_kvalita` (0–3), předmět **charter** (ve hře se jmenuje *papír o Arše*, D63; „charter“ je jen autorský název).
-- **Co nese:** V03.
-- **Riziko:** může působit jako formulář. Humor v útržcích.
+- **Chybné, ale logické pokusy:** nesmysly vyplní kolonku, ale čtenář v nich najde díru a sníží
+  kvalitu. Bez Bářiných kritérií zbude jen „Všichni budou spokojení“ nebo Rudova formulace.
+- **Nápověda:** v minihře (čtení).
+- **Příznaky:** `c1_charter_kvalita` (0–3), `c1_mimo_rozsah`, předmět **charter** (ve hře se
+  jmenuje *papír o Arše*, D63; „charter“ je jen autorský název).
+- **Co nese:** V03; skrytě: dobré zadání musí přežít čtenáře, který si ho chce vyložit po svém.
+- **Riziko:** může působit jako formulář. Humor nesou čtenáři.
+- **Proč změna (D99):** každá kolonka měla nejvýš dva útržky a útržek do cizí kolonky hra hned
+  odmítla, takže stačilo zkoušet.
 
 ### P1.12 Skrytá přihrádka (za Báru)
 - **Cíl hráče (Bára):** ověřit, kolik lidí má Archa doopravdy uvézt.

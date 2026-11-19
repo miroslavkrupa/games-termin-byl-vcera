@@ -7,6 +7,8 @@ extends PopochiuRoomData
 
 ## Ruda už v Komisi byl (replika při prvním příchodu)
 var navstivena := false
+## Totéž v kapitole 2 (jiná replika)
+var navstivena_k2 := false
 ## Předseda už Rudu uvítal („Vítejte v Komisi pro schvalování komisí.“)
 var predseda_uvital := false
 ## Ing. Framework už se představil („Řeším fronty. Za poplatek.“)
@@ -36,6 +38,8 @@ var utrzek_termin_nesmysl := false
 var utrzek_kdo_nesmysl := false
 ## M01: rozpracované přiřazení útržků ke kolonkám (id kolonky → id útržku); zůstává i po zavření okna
 var m01_prirazeni := {}
+## M01: kolikrát už Ruda dal papír přečíst (po třetím čtení se odevzdává, jak je; D99)
+var m01_cteni := 0
 
 
 #region Virtual ####################################################################################

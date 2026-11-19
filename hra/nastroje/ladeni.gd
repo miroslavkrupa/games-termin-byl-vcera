@@ -34,15 +34,22 @@
 # fungují beze změny. Další parametry:
 #   menu=1        zůstat v hlavním menu (snímek menu, klepnutí na jeho tlačítka přes kliky=)
 #   start=Byt     přeskočit menu do jiné místnosti než náměstí (úvod v bytě); bez nulování stavu;
-#                 funguje i bez snímku (godot --path hra -- start=Namesti)
+#                 funguje i bez snímku (godot --path hra -- start=Namesti); bez snímku se po
+#                 příchodu připraví i stav z priznaky=, stav= a predmety= (nastroje/hraj.sh)
 #   nova_hra=1    jako tlačítko Nová hra v menu (vynulovat stav, úvod v bytě), hned po startu
 #   nacti=<1–4>   načíst uloženou hru z pozice (jako Pokračovat / Načíst), před přípravou stavu
 #   uloz=<1–4>    po všech krocích uložit hru do pozice (jako okno Uložit), pak teprve snímek
 #   titulky=1     otevřít titulky; konec_obrazovka=1 rovnou závěrečnou obrazovku kapitoly
 #   okno=razeni   otevřít okno minihry (razeni, souboj, papir, kdo_veli) pro snímek vzhledu
+#   stiskni=a;b   stiskne tlačítko podle klíče textu bez míření myší (okna nastavení a historie)
+#   klepni=a;b    klepnutí v okně minihry jako krok „klepni“ průchodu (klíč textu tlačítka,
+#                 pole:<id>, p2 = pauza); na rozdíl od kliky= nezávisí na velikosti okna
 #   zvuk=1        nechat zvuk zapnutý (běhy se snímkem a průchod jsou jinak potichu); stav zvuku je ve výpisu
 #   ramec=menu,nova_hra,… po ostatních krocích akce rámce: menu = zpět do hlavního menu,
 #                 nova_hra = Nová hra (vynulovat, úvod v bytě); každá počká, až se hra uklidní
+#   kapitola2=dobra|spatna|pokracuj  začít kapitolu 2 (úvod na náměstí) se stavem z kapitoly 1 podle
+#                 průchodu (dobra, spatna), nebo s tím, co ve hře zrovna je; uvod=0 přeskočí úvod.
+#                 Funguje i bez snímku (godot --path hra -- kapitola2=dobra) na hraní od kapitoly 2
 #   stavy=1       výpis po akci navíc vypíše stavy všech místností, postav a předmětů (kontrola nulování)
 #   dotyk=x,y[:drz];… simulovaný dotyk prstem (emulace myši jako na telefonu); :drz = podržet 0,9 s,
 #                 p2 = pauza 2 s; nabidka=1 zapne nabídku po ťuknutí (D43) jen pro tento běh
@@ -85,6 +92,29 @@ func _ready() -> void:
 	if p.has("jazyk"):
 		TranslationServer.set_locale(p["jazyk"])
 	if not p.has("snimek"):
+		# Hraní rovnou od kapitoly 2 (bez snímku): godot --path hra -- kapitola2=dobra
+		if p.has("kapitola2"):
+			await get_tree().create_timer(1.0).timeout
+			get_node("/root/K2").zacni(p["kapitola2"], p.get("uvod", "1") == "0")
+		elif p.has("start"):
+			# Hraní rovnou od vybrané místnosti (nastroje/hraj.sh): po příchodu do ní se připraví
+			# stav z parametrů (příznaky, stavy místností, předměty); hra běží normální rychlostí
+			# Příznaky a stavy místností hned (ještě v menu, než hra do místnosti přejde), předměty
+			# po příchodu a naráz, bez vyjíždění lišty: hráč může hned hrát
+			var mistnosti = get_node("/root/R")
+			while not is_instance_valid(mistnosti.current):
+				await get_tree().process_frame
+			_priprav_priznaky(p)
+			while not is_instance_valid(mistnosti.current) \
+					or mistnosti.current.script_name != p["start"]:
+				await get_tree().process_frame
+			var inventar = get_node("/root/I")
+			inventar.is_restoring = true
+			for nazev in p.get("predmety", "").split(",", false):
+				await inventar.get_item_instance(nazev).add()
+			inventar.is_restoring = false
+			print("[start] %s, v inventáři: %s" % [p["start"],
+				", ".join(PackedStringArray(get_node("/root/C").player.inventory.keys()))])
 		return
 	_nastav_ladici_beh()
 	if p.has("nabidka"):
@@ -96,6 +126,9 @@ func _ready() -> void:
 	await get_tree().create_timer(float(p.get("cekej", "3"))).timeout
 	if p.has("nacti"):
 		await load("res://game/obrazovky/ramec.gd").nacti(int(p["nacti"]))
+		await _az_bude_klid()
+	if p.has("kapitola2"):
+		get_node("/root/K2").zacni(p["kapitola2"], p.get("uvod", "1") == "0")
 		await _az_bude_klid()
 	await _priprav_stav(p)
 	_vypis("před akcí")
@@ -194,6 +227,25 @@ func _ready() -> void:
 			var xy: PackedStringArray = krok.split(",")
 			_klepnout(Vector2(float(xy[0]), float(xy[1])))
 			await get_tree().create_timer(0.7).timeout
+	if p.has("stiskni"):
+		# Stisk tlačítka podle klíče textu bez míření (okna šablony: nastavení, historie); p2 = pauza
+		for polozka in p["stiskni"].split(";"):
+			polozka = polozka.strip_edges()
+			if polozka.begins_with("p") and polozka.substr(1).is_valid_float():
+				await get_tree().create_timer(float(polozka.substr(1))).timeout
+				continue
+			var tlacitko := await _cekej_tlacitko(polozka, 30.0, true)
+			if tlacitko:
+				tlacitko.pressed.emit()
+				await get_tree().create_timer(0.7).timeout
+			else:
+				print("[stiskni] tlačítko %s není" % polozka)
+	if p.has("klepni"):
+		# Klepnutí v okně minihry jako krok průchodu: tlačítko podle klíče textu, pole:<id>, pauza p2
+		for polozka in p["klepni"].split(";"):
+			var chyba_klepnuti := await _klepni_v_okne(polozka.strip_edges())
+			if chyba_klepnuti != "":
+				print("[klepni] ", chyba_klepnuti)
 	if p.has("dotyk"):
 		await get_tree().create_timer(0.5).timeout
 		for krok in p["dotyk"].split(";"):
@@ -319,7 +371,7 @@ func preskocit_menu() -> String:
 		var c := arg.split("=", true, 1)
 		if c.size() == 2:
 			p[c[0]] = c[1]
-	if p.has("menu") or p.has("nova_hra") or p.has("nacti"):
+	if p.has("menu") or p.has("nova_hra") or p.has("nacti") or p.has("kapitola2"):
 		return ""
 	# Bez snímku jen s výslovným start= (hraní rovnou od vybrané místnosti)
 	if not p.has("snimek") and not p.has("start"):
@@ -329,16 +381,7 @@ func preskocit_menu() -> String:
 
 # Připraví stav hry podle parametrů priznaky, stav, predmety a mistnost (viz hlavička)
 func _priprav_stav(p: Dictionary) -> void:
-	if p.has("priznaky"):
-		var g = get_node("/root/Globals")
-		for z in p["priznaky"].split(","):
-			var c: PackedStringArray = z.split("=")
-			g.set(c[0], _hodnota(c[1]))
-	if p.has("stav"):
-		for z in p["stav"].split(","):
-			var c: PackedStringArray = z.split("=")
-			var cesta: PackedStringArray = c[0].split(".")
-			get_node("/root/R").get(cesta[0]).state.set(cesta[1], _hodnota(c[1]))
+	_priprav_priznaky(p)
 	if p.has("predmety"):
 		for nazev in p["predmety"].split(","):
 			await get_node("/root/I").get_item_instance(nazev).add()
@@ -351,6 +394,20 @@ func _priprav_stav(p: Dictionary) -> void:
 			r.goto_room(p["mistnost"])
 			# _az_bude_klid počká, až je hra zase v místnosti a GUI odblokované
 			await _az_bude_klid()
+
+
+# Příznaky v Globals a stavy místností z parametrů priznaky a stav (nečeká, jde i mimo místnost)
+func _priprav_priznaky(p: Dictionary) -> void:
+	if p.has("priznaky"):
+		var g = get_node("/root/Globals")
+		for z in p["priznaky"].split(","):
+			var c: PackedStringArray = z.split("=")
+			g.set(c[0], _hodnota(c[1]))
+	if p.has("stav"):
+		for z in p["stav"].split(","):
+			var c: PackedStringArray = z.split("=")
+			var cesta: PackedStringArray = c[0].split(".")
+			get_node("/root/R").get(cesta[0]).state.set(cesta[1], _hodnota(c[1]))
 
 
 # Hodnota z příkazové řádky: 1/0 jako true/false, číslo, jinak text (c1_babicka=spojenec)
@@ -627,13 +684,9 @@ func _pruchod(soubor: String, parametry: Array) -> void:
 				get_tree().quit(1)
 				return
 			continue
-		# Štítek na konci řádku: @A jen ve variantě A, @!A,E ve všech kromě A a E
-		var zavinac := radek.rfind(" @")
-		if zavinac >= 0:
-			var stitek := radek.substr(zavinac + 2).strip_edges()
-			radek = radek.substr(0, zavinac).strip_edges()
-			if (varianta in stitek.trim_prefix("!").split(",")) == stitek.begins_with("!"):
-				continue
+		radek = _radek_varianty(radky[i], varianta)
+		if radek.is_empty():
+			continue
 		kroku += 1
 		print("[průchod] řádek %d: %s" % [i + 1, radek])
 		var chyba := await _krok_pruchodu(radek)
@@ -648,6 +701,19 @@ func _pruchod(soubor: String, parametry: Array) -> void:
 	get_tree().quit(0)
 
 
+## Řádek souboru průchodu bez poznámky a štítku varianty; prázdný text, když pro variantu neplatí.
+## Štítek na konci řádku: @A jen ve variantě A, @!A,E ve všech kromě A a E.
+func _radek_varianty(text: String, varianta: String) -> String:
+	var radek := text.get_slice("#", 0).strip_edges()
+	var zavinac := radek.rfind(" @")
+	if zavinac >= 0:
+		var stitek := radek.substr(zavinac + 2).strip_edges()
+		radek = radek.substr(0, zavinac).strip_edges()
+		if (varianta in stitek.trim_prefix("!").split(",")) == stitek.begins_with("!"):
+			return ""
+	return radek
+
+
 ## Jeden krok průchodu (formát v nastroje/pruchody/README.md); vrátí popis chyby, nebo prázdný text
 func _krok_pruchodu(radek: String) -> String:
 	var c := radek.split(" ", false, 1)
@@ -657,6 +723,26 @@ func _krok_pruchodu(radek: String) -> String:
 		"nova_hra":
 			load("res://game/obrazovky/ramec.gd").nova_hra()
 			return await _cekej_klid()
+		"kapitola2":
+			# Začátek kapitoly 2 se stavem z kapitoly 1 podle průchodu (dobra / spatna)
+			get_node("/root/K2").zacni(arg)
+			return await _cekej_klid()
+		"vloz":
+			# Kroky jiného souboru v dané variantě, bez závěrečného kroku „konec“ (kapitola 2
+			# tak naváže na skutečně odehranou kapitolu 1): vloz kapitola1 B
+			var co := arg.split(" ", false)
+			var vlozeny := "res://nastroje/pruchody/%s.txt" % co[0]
+			if not FileAccess.file_exists(vlozeny):
+				return "soubor %s neexistuje" % vlozeny
+			var jeho_varianta: String = co[1] if co.size() > 1 else "zaklad"
+			for vlozeny_radek: String in FileAccess.get_file_as_string(vlozeny).split("\n"):
+				var r := _radek_varianty(vlozeny_radek, jeho_varianta)
+				if r.is_empty() or r.begins_with("varianty ") or r.begins_with("konec"):
+					continue
+				print("[průchod] %s: %s" % [co[0], r])
+				chyba = await _krok_pruchodu(r)
+				if chyba:
+					return "%s (%s): %s" % [co[0], r, chyba]
 		"akce":
 			for krok in arg.split(","):
 				chyba = await _cekej_klid()
@@ -733,6 +819,8 @@ func _krok_pruchodu(radek: String) -> String:
 					return "postava %s v místnosti %s" % [nazev, "není" if c[0] == "vidi" else "je"]
 		"konec":
 			return await _konec_kapitoly(arg)
+		"konec2":
+			return await _konec_kapitoly(arg, 2)
 		_:
 			return "neznámý krok %s" % c[0]
 	return ""
@@ -821,14 +909,18 @@ func _stejne(hodnota: Variant, text: String) -> bool:
 
 ## Konec kapitoly: počká na obrazovku paměti, porovná paměť s [param ocekavana] (klíče bez
 ## předpony ch1_pamet_, oddělené čárkou) a tlačítky Dál a Hlavní menu dojde do hlavního menu
-func _konec_kapitoly(ocekavana: String) -> String:
+func _konec_kapitoly(ocekavana: String, kapitola := 1) -> String:
 	var dal := await _cekej_tlacitko("ui_dal")
 	if not dal:
 		return "obrazovka paměti kapitoly se neukázala"
 	var pamet: Array[String] = []
-	for klic: String in load("res://game/obrazovky/konec_kapitoly.gd").pamet_kapitoly():
-		if klic != "ch1_pamet_pokracovani":
-			pamet.append(klic.trim_prefix("ch1_pamet_"))
+	if kapitola == 2:
+		for klic: String in get_node("/root/K2").obsluha("konec2").pamet():
+			pamet.append(klic.trim_prefix("ch2_pamet_"))
+	else:
+		for klic: String in load("res://game/obrazovky/konec_kapitoly.gd").pamet_kapitoly():
+			if klic != "ch1_pamet_pokracovani":
+				pamet.append(klic.trim_prefix("ch1_pamet_"))
 	var chce: Array[String] = []
 	for klic in ocekavana.split(","):
 		chce.append(klic.strip_edges())

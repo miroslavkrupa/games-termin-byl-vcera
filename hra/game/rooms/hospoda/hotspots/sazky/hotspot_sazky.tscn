@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/hotspots/sazky/hotspot_sazky.gd" id="1_03bn0"]
+
+[node name="Sazky" type="Area2D" unique_id=417494177]
+script = ExtResource("1_03bn0")
+script_name = "Sazky"
+description = "ch2_hs_sazky"
+cursor = 1
+interaction_polygon = PackedVector2Array(400, 150, 660, 150, 660, 390, 400, 390)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=12209979]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

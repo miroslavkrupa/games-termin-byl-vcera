@@ -17,7 +17,7 @@
 [node name="RoomKomise" type="Node2D" unique_id=1925594272]
 script = ExtResource("1_iy7go")
 script_name = "Komise"
-width = 1536
+width = 2218
 height = 1024
 
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=71835633]
@@ -33,22 +33,22 @@ texture = ExtResource("3_gtg6x")
 [node name="Hotspots" type="Node2D" parent="." unique_id=1451853637]
 
 [node name="Cedule" parent="Hotspots" unique_id=1652068998 instance=ExtResource("5_dc53v")]
-walk_to_point = Vector2(420, 760)
+walk_to_point = Vector2(960, 745)
 
 [node name="Vytah" parent="Hotspots" unique_id=1928863536 instance=ExtResource("6_xh5ys")]
-walk_to_point = Vector2(150, 800)
+walk_to_point = Vector2(258, 735)
 
 [node name="Stul" parent="Hotspots" unique_id=548144908 instance=ExtResource("7_exvt0")]
-walk_to_point = Vector2(260, 770)
+walk_to_point = Vector2(300, 850)
 
 [node name="Fronta" parent="Hotspots" unique_id=1799251559 instance=ExtResource("8_lr7js")]
-walk_to_point = Vector2(680, 775)
+walk_to_point = Vector2(455, 770)
 
 [node name="Razitko" parent="Hotspots" unique_id=1509857484 instance=ExtResource("9_ldpad")]
-walk_to_point = Vector2(890, 775)
+walk_to_point = Vector2(1470, 740)
 
 [node name="Telefon" parent="Hotspots" unique_id=1183494388 instance=ExtResource("10_fmsxm")]
-walk_to_point = Vector2(1180, 775)
+walk_to_point = Vector2(1160, 740)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1223673863]
 
@@ -62,7 +62,7 @@ scale_bottom = 0.56
 [node name="Characters" type="Node2D" parent="." unique_id=1163463688]
 
 [node name="CharacterPredseda" parent="Characters" unique_id=678124856 instance=ExtResource("12_h5r7k")]
-position = Vector2(1315, 496)
+position = Vector2(1393, 634)
 
 [node name="CharacterFramework" parent="Characters" unique_id=1801877985 instance=ExtResource("13_hwe8r")]
-position = Vector2(1000, 735)
+position = Vector2(760, 752)

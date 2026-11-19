@@ -7,7 +7,7 @@ script = ExtResource("1_se6o6")
 script_name = "Fronta"
 description = "ch1_hs_fronta"
 cursor = 1
-interaction_polygon = PackedVector2Array(380, 517, 980, 517, 980, 721, 380, 721)
+interaction_polygon = PackedVector2Array(381, 462, 492, 462, 492, 505, 1104, 505, 1104, 706, 381, 706)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2062519374]
 visible = false

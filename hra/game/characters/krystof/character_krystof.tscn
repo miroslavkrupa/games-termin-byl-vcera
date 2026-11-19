@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/characters/krystof/character_krystof.gd" id="1_5gkom"]
+
+[ext_resource type="Texture2D" path="res://grafika/skici/postava_krystof.png" id="2_tex"]
+
+[node name="CharacterKrystof" type="Area2D" unique_id=1422981184]
+script = ExtResource("1_5gkom")
+script_name = "Krystof"
+description = "postava_krystof"
+text_color = Color(0.72, 0.94, 0.88, 1)
+ignore_region_scaling = true
+walk_to_point = Vector2(-135, 40)
+dialog_pos = Vector2(0, -360)
+cursor = 8
+interaction_polygon = PackedVector2Array(-75, -340, 75, -340, 75, 0, -75, 0)
+
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=65443948]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=469407281]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1178220786]
+texture = ExtResource("2_tex")
+offset = Vector2(0, -170)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1474152283]
+visible = false
+polygon = PackedVector2Array(-75, -340, 75, -340, 75, 0, -75, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1572963490]
+visible = false

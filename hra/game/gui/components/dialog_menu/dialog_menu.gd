@@ -55,6 +55,10 @@ func _clicked(event: InputEvent) -> void:
 func _create_inline_options(opts: Array) -> void:
 	var tmp_opts := []
 	for idx in opts.size():
+		# Kapitola 2 (K2.rozhovor) posílá hotové volby s vlastním id, ne jen texty
+		if opts[idx] is PopochiuDialogOption:
+			tmp_opts.append(opts[idx])
+			continue
 		var new_opt: PopochiuDialogOption = PopochiuDialogOption.new()
 		
 		new_opt.id = str(idx)

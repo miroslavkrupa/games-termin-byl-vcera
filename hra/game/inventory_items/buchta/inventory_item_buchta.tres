@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/buchta/inventory_item_buchta_state.gd" id="1_in8kw"]
+
+[resource]
+resource_name = "Buchta"
+script = ExtResource("1_in8kw")
+script_name = "Buchta"
+scene = "res://game/inventory_items/buchta/inventory_item_buchta.tscn"

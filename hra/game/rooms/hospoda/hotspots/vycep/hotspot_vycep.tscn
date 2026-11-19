@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/hotspots/vycep/hotspot_vycep.gd" id="1_kdhis"]
+
+[node name="Vycep" type="Area2D" unique_id=1114293533]
+script = ExtResource("1_kdhis")
+script_name = "Vycep"
+description = "ch2_hs_vycep"
+cursor = 1
+interaction_polygon = PackedVector2Array(830, 380, 1130, 380, 1130, 700, 830, 700)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1545144377]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

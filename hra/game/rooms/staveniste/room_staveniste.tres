@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/room_staveniste_state.gd" id="1_ecccc"]
+
+[resource]
+resource_name = "Staveniste"
+script = ExtResource("1_ecccc")
+script_name = "Staveniste"
+scene = "res://game/rooms/staveniste/room_staveniste.tscn"

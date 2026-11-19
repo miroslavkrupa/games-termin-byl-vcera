@@ -91,14 +91,20 @@ Dokud Ruda nemá číslo projektu, Lumír ho zastaví u každého prvku archivu 
 
 ## S5 Kancelář Komise (1½. patro)
 
+Rozložení (D102): místnost je širší než obrazovka a posouvá se. Zleva doprava jdou tři kroky
+žadatele, stejně jako na tabuli „Postup pro žadatele“ na zdi: **pult pro žadatele** vpředu vlevo
+(psací pult s formuláři, nad ním nástěnka s kartami a provázky), **fronta na frontu** vzadu
+uprostřed (turniket s automatem na lístky, ulička ze šňůr, čekací židle) a **okénko Předsedy**
+vpravo, kde na pultu leží razítko s vyschlou poduškou. Výtah je mezi pultem a frontou.
+
 | Prvek | Druh | Prohlédnout (podstata) | Použít / mluvit | Podmínka | Poznámka |
 |---|---|---|---|---|---|
 | Předseda Věčný | postava | vlídný, vše „důkladně odloží“ | dialog `predseda` | – | P1.13, R1.4 |
 | Fronta na frontu | aktivní místo | fronta, do které se stojí ve frontě | postavit se → úsek za Báru | charter hotový | P1.11 |
 | Ing. Framework | postava | kufr krabic s metodikami | dialog `framework` | – | jen ve frontě |
-| Cedule | aktivní místo | „Úřední hodiny: příští fáze“ | – | – | |
+| Postup pro žadatele | aktivní místo | tabule se třemi obrázky: papír, fronta, razítko | – | – | říká pořadí kroků |
 | Razítko a poduška | aktivní místo | poduška vyschlá „ve fázi 2“ | babiččina poduška / káva → razítko | papír o Arše a Předsedův souhlas; kávu jde nalít i dřív | P1.13 |
-| Stůl pro žadatele | aktivní místo | sem se skládá charter | M02, pak M01 | podpis sponzora, původní zadání | P1.9, P1.11 |
+| Pult pro žadatele | aktivní místo | tady se sepisuje charter | M02, pak M01 | podpis sponzora, původní zadání | P1.9, P1.11 |
 | Telefon | aktivní místo | – | – | – | konec kapitoly |
 | Výtah | východ | – | → S2, S4 | – | |
 

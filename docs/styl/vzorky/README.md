@@ -102,3 +102,11 @@ Hodnocení kol: [kolo 1](hodnoceni-kolo-1.md). Zadání ke zkopírování: [kolo
 | namesti-posuvne_v01.png | gpt-image-2 (medium) | namesti-posuvne_v01.json | ☐ |
 | namesti-posuvne-vlevo_v01.png | gpt-image-2 (medium) | namesti-posuvne-vlevo_v01.json | ☐ |
 | namesti-posuvne-vpravo_v01.png | gpt-image-2 (medium) | namesti-posuvne-vpravo_v01.json | ☐ |
+| ruda-skok_v01.png | gpt-image-2 (medium) | ruda-skok_v01.json | ☐ |
+| pembok-mluvi_v01.png | gpt-image-2 (medium) | pembok-mluvi_v01.json | ☐ |
+| denik-zapisnik_v01.png | gpt-image-2 (medium) | denik-zapisnik_v01.json | ☐ |
+| byt-dopis_v01.png | gpt-image-2 (medium) | byt-dopis_v01.json | ☐ |
+| ruda-skok-podle-hry_v01.png | gpt-image-2 (medium) | ruda-skok-podle-hry_v01.json | ☐ |
+| denik-desky_v01.png | gpt-image-2 (medium) | denik-desky_v01.json | ☐ |
+| ruda-vstavani_v01.png | gpt-image-2 (medium) | ruda-vstavani_v01.json | ☐ |
+| komise-nova_v01.png | gpt-image-2 (medium) | komise-nova_v01.json | ☐ |

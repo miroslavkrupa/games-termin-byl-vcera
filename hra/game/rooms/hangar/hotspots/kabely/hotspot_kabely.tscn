@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/hotspots/kabely/hotspot_kabely.gd" id="1_wt16y"]
+
+[node name="Kabely" type="Area2D" unique_id=358102213]
+script = ExtResource("1_wt16y")
+script_name = "Kabely"
+description = "ch2_hs_kabely"
+cursor = 1
+interaction_polygon = PackedVector2Array(520, 655, 780, 655, 780, 725, 520, 725)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1697016806]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

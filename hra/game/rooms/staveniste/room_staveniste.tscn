@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/room_staveniste.gd" id="1_7i0cb"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/walkable_areas/podlaha/walkable_area_podlaha.tscn" id="2_fk60w"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/background/prop_background.tscn" id="2_lmurf"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/rampa/hotspot_rampa.tscn" id="2_ue30y"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste.png" id="3_fk60w"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/slon_v_brane/prop_slon_v_brane.tscn" id="5_r62qj"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/brana/hotspot_brana.tscn" id="6_0ug68"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/regions/hloubka/region_hloubka.tscn" id="6_34hcy"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste_slon_v_brane.png" id="6_u8n40"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/slon/hotspot_slon.tscn" id="7_rj0nn"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/brana_otevrena/prop_brana_otevrena.tscn" id="7_xg4lr"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/jerab/hotspot_jerab.tscn" id="8_2fu32"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste_brana_otevrena.png" id="8_x7lxe"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/buchta/prop_buchta.tscn" id="9_luimc"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/lano/hotspot_lano.tscn" id="9_o3oo4"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste_buchta.png" id="10_7wm8t"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/domichavac/hotspot_domichavac.tscn" id="10_vnj4b"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/dvere_skladu/hotspot_dvere_skladu.tscn" id="11_c27gc"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/babicka_mava/prop_babicka_mava.tscn" id="11_s8e33"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/plot/hotspot_plot.tscn" id="12_36kan"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste_babicka_mava.png" id="12_h6gbf"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/hotspots/ulicka/hotspot_ulicka.tscn" id="13_0xf2g"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/zaclona/prop_zaclona.tscn" id="13_xqles"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste_zaclona.png" id="14_wexsh"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/pradlo/prop_pradlo.tscn" id="15_p0r7h"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste_pradlo.png" id="16_5rhu2"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/lano_nove/prop_lano_nove.tscn" id="17_2yux0"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste_lano_nove.png" id="18_kbfao"]
+[ext_resource type="PackedScene" path="res://game/rooms/staveniste/props/beton/prop_beton.tscn" id="19_10xiw"]
+[ext_resource type="Texture2D" path="res://grafika/skici/staveniste_beton.png" id="20_lr7me"]
+
+[node name="RoomStaveniste" type="Node2D" unique_id=778579422]
+script = ExtResource("1_7i0cb")
+script_name = "Staveniste"
+width = 3434
+height = 1024
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1289557171]
+
+[node name="Podlaha" parent="WalkableAreas" unique_id=206793750 instance=ExtResource("2_fk60w")]
+
+[node name="Props" type="Node2D" parent="." unique_id=709804945]
+
+[node name="Background" parent="Props" unique_id=1111505038 instance=ExtResource("2_lmurf")]
+position = Vector2(768, 512)
+texture = ExtResource("3_fk60w")
+
+[node name="SlonVBrane" parent="Props" unique_id=1122464403 instance=ExtResource("5_r62qj")]
+position = Vector2(-605, 590)
+texture = ExtResource("6_u8n40")
+
+[node name="BranaOtevrena" parent="Props" unique_id=849735933 instance=ExtResource("7_xg4lr")]
+position = Vector2(-610, 550)
+texture = ExtResource("8_x7lxe")
+
+[node name="Buchta" parent="Props" unique_id=262780402 instance=ExtResource("9_luimc")]
+position = Vector2(1945, 565)
+texture = ExtResource("10_7wm8t")
+
+[node name="BabickaMava" parent="Props" unique_id=1025654619 instance=ExtResource("11_s8e33")]
+position = Vector2(2055, 475)
+texture = ExtResource("12_h6gbf")
+
+[node name="Zaclona" parent="Props" unique_id=557905837 instance=ExtResource("13_xqles")]
+position = Vector2(2055, 475)
+texture = ExtResource("14_wexsh")
+
+[node name="Pradlo" parent="Props" unique_id=417758711 instance=ExtResource("15_p0r7h")]
+position = Vector2(1870, 555)
+texture = ExtResource("16_5rhu2")
+
+[node name="LanoNove" parent="Props" unique_id=387179126 instance=ExtResource("17_2yux0")]
+position = Vector2(860, 605)
+texture = ExtResource("18_kbfao")
+
+[node name="Beton" parent="Props" unique_id=1731092148 instance=ExtResource("19_10xiw")]
+position = Vector2(1080, 280)
+texture = ExtResource("20_lr7me")
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1920155954]
+
+[node name="Rampa" parent="Hotspots" unique_id=664482999 instance=ExtResource("2_ue30y")]
+walk_to_point = Vector2(700, 860)
+
+[node name="Brana" parent="Hotspots" unique_id=1309486493 instance=ExtResource("6_0ug68")]
+walk_to_point = Vector2(-600, 850)
+
+[node name="Slon" parent="Hotspots" unique_id=996875857 instance=ExtResource("7_rj0nn")]
+walk_to_point = Vector2(-470, 860)
+
+[node name="Jerab" parent="Hotspots" unique_id=2041492795 instance=ExtResource("8_2fu32")]
+walk_to_point = Vector2(640, 860)
+
+[node name="Lano" parent="Hotspots" unique_id=1505179291 instance=ExtResource("9_o3oo4")]
+walk_to_point = Vector2(860, 860)
+
+[node name="Domichavac" parent="Hotspots" unique_id=1587377043 instance=ExtResource("10_vnj4b")]
+walk_to_point = Vector2(1150, 860)
+
+[node name="DvereSkladu" parent="Hotspots" unique_id=2039631005 instance=ExtResource("11_c27gc")]
+walk_to_point = Vector2(1465, 850)
+
+[node name="Plot" parent="Hotspots" unique_id=1903342148 instance=ExtResource("12_36kan")]
+walk_to_point = Vector2(1950, 870)
+
+[node name="Ulicka" parent="Hotspots" unique_id=1804506029 instance=ExtResource("13_0xf2g")]
+walk_to_point = Vector2(2400, 900)
+
+[node name="Regions" type="Node2D" parent="." unique_id=153399394]
+
+[node name="Hloubka" parent="Regions" unique_id=1854042083 instance=ExtResource("6_34hcy")]
+scaling = true
+scale_top = 0.3
+scale_bottom = 0.56
+
+[node name="Markers" type="Node2D" parent="." unique_id=2126748102]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1416026314]

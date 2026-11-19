@@ -55,7 +55,7 @@ babiččin plot (chaloupka mimo obraz). Hlavní scéna kapitoly 3.
 | Lano jeřábu | aktivní místo | prasklé lanko trčí z navijáku; cedule „Lano měněno: 1994“ | – | – | **K** lano; po R2.3 = `lano` nové |
 | Domíchávač betonu | aktivní místo | míchá od rána, nikdo neví co | – | – | gag; na konci první beton |
 | Babiččin plot | aktivní místo | podle `c1_babicka`: `spojenec` mává a nechá na plotě buchtu / `odmitnuta` zatažená záclona („Babička si pamatuje, že jsem spěchal.“) / `prehlizena` a `neodhalena` jen prádlo, nikdo nemává | buchta: „Tohle je jediná věc tady, co je dopečená.“ | spojenec | jen zmínka, následek v kap. 4 (K10) |
-| Kocour | postava | babiččin zrzavý kocour z kap. 1 sedí na plotě a soudí | krabice nebo obálka: „Tenhle krysy nehoní. Ten soudí lidi.“ | – | převzatý sprite (K11) |
+| Kocour | postava | babiččin zrzavý kocour z kap. 1 sedí na zemi u konce plotu (jako u chaloupky, D96) a soudí | krabice nebo obálka: „Tenhle krysy nehoní. Ten soudí lidi.“ | – | převzatý sprite (K11) |
 | Dveře skladu | aktivní místo | „Zamčeno. Uvnitř něco šustí.“ | – | – | připraveno pro kap. 3 (sklad, krysy; N4 kap. 3, K8) |
 | Ulička | východ | – | → S1 | – | |
 | Brána (otevřená) | východ | – | → S3 | po M04 | |

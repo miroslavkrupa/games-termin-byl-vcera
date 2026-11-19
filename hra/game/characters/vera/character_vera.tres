@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/characters/vera/character_vera_state.gd" id="1_bgrce"]
+
+[resource]
+resource_name = "Vera"
+script = ExtResource("1_bgrce")
+script_name = "Vera"
+scene = "res://game/characters/vera/character_vera.tscn"

@@ -12,6 +12,8 @@ const KdoVeli := preload("res://game/minihry/kdo_veli/kdo_veli.gd")
 #region Virtual ####################################################################################
 # When the hotspot is clicked
 func _on_click() -> void:
+	if await K2.misto(self, "pouzit"):
+		return
 	await C.player.walk_to_clicked()
 	await C.player.face_clicked()
 	if not await KdoVeli.u_stolu():
@@ -24,6 +26,8 @@ func _on_click() -> void:
 
 # When the hotspot is right clicked
 func _on_right_click() -> void:
+	if await K2.misto(self, "prohlednout"):
+		return
 	await C.player.face_clicked()
 	await C.player.say("ch1_stul_prohlednout")
 
@@ -40,6 +44,8 @@ func _on_middle_click() -> void:
 
 # Called when the hotspot is clicked and there is an inventory item selected
 func _on_item_used(_item: PopochiuInventoryItem) -> void:
+	if await K2.misto(self, "predmet", _item):
+		return
 	PopochiuUtils.e.command_fallback()
 
 

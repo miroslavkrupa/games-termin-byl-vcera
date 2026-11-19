@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/walkable_areas/podlaha/walkable_area_podlaha.gd" id="1_2ohar"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_bflae"]
+vertices = PackedVector2Array(2470, 1010, -900, 1010, -900, 820, 2470, 820)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-900, 820, 2470, 820, 2470, 1010, -900, 1010)])
+agent_radius = 0.0
+
+[node name="Podlaha" type="Node2D" unique_id=206793750]
+script = ExtResource("1_2ohar")
+script_name = "Podlaha"
+description = "Podlaha"
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(-900, 820, 2470, 820, 2470, 1010, -900, 1010)])
+
+[node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=975950929]
+visible = false
+modulate = Color(0, 1, 0, 1)
+navigation_polygon = SubResource("NavigationPolygon_bflae")

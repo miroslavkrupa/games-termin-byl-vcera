@@ -49,6 +49,8 @@ func _physics_process(delta: float) -> void:
 
 # Called when the character is clicked
 func _on_click() -> void:
+	if await K2.postava(self, "pouzit"):
+		return
 	await C.player.walk_to_clicked()
 	await C.player.face_clicked()
 	if R.Namesti.state.bara_mluvila:
@@ -67,6 +69,8 @@ func _on_double_click() -> void:
 
 # Called when the character is right-clicked
 func _on_right_click() -> void:
+	if await K2.postava(self, "prohlednout"):
+		return
 	await C.player.face_clicked()
 	await C.player.say("ch1_bara_prohlednout")
 
@@ -81,6 +85,8 @@ func _on_middle_click() -> void:
 
 # Called when the character is clicked while an inventory item is selected
 func _on_item_used(_item: PopochiuInventoryItem) -> void:
+	if await K2.postava(self, "predmet", _item):
+		return
 	match _item:
 		I.Dekret:
 			await C.player.say("ch1_bara_dekret")

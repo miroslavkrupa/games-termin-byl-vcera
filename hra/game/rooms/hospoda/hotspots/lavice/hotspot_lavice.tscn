@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/hotspots/lavice/hotspot_lavice.gd" id="1_lt6yo"]
+
+[node name="Lavice" type="Area2D" unique_id=1170669113]
+script = ExtResource("1_lt6yo")
+script_name = "Lavice"
+description = "ch2_hs_lavice"
+cursor = 1
+interaction_polygon = PackedVector2Array(1350, 500, 1536, 500, 1536, 700, 1350, 700)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1159743437]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

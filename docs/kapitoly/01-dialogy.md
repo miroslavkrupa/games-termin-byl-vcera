@@ -134,7 +134,7 @@
 | Minihra | Texty | Odhad |
 |---|---|---|
 | M01 Charter z trosek | 6 kolonek, dobré útržky a nesmysly ([tabulka](01-iniciace.md#m01-charter-z-trosek-útržky)), reakce | 15 |
-| M02 Kdo tu vlastně velí | 6 postav, popisky, reakce Pemboka | 10 |
+| M02 Kdo tu vlastně velí | 7 postav, zápisník, komentáře Pemboka ke každé kartě (D99) | 45 |
 | M03 | v osnově starosty | – |
 
 ## Součet

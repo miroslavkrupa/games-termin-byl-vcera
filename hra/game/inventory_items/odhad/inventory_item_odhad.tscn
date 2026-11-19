@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/odhad/inventory_item_odhad.gd" id="1_tr1wa"]
+
+[ext_resource type="Texture2D" path="res://grafika/skici/predmet_odhad.png" id="2_ikona"]
+
+[node name="ItemOdhad" type="TextureRect" unique_id=2022987285]
+texture = ExtResource("2_ikona")
+texture_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_tr1wa")
+script_name = "Odhad"
+description = "predmet_odhad"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1718828484]

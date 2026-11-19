@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/mlzna_plan/regions/hloubka/region_hloubka.gd" id="1_2c2dt"]
+
+[node name="Hloubka" type="Area2D" unique_id=310728725]
+monitorable = false
+script = ExtResource("1_2c2dt")
+script_name = "Hloubka"
+description = "Hloubka"
+interaction_polygon = PackedVector2Array(-341, 640, 1877, 640, 1877, 1024, -341, 1024)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1093437381]
+visible = false
+modulate = Color(0, 1, 1, 1)
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)

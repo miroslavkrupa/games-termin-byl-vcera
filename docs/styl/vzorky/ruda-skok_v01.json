@@ -1,0 +1,13 @@
+{
+  "id": "ruda-skok",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "2048x1024",
+  "paleta": null,
+  "reference": [
+    "docs/styl/vzorky/ruda-novy-styl_v01.png"
+  ],
+  "datum": "2026-11-19",
+  "zadani": "The reference image shows the main character of a 2D point-and-click comedy adventure game (front, side and back view) on a flat magenta background. Draw this same character four more times in one row, as four separate cartoon poses of a ridiculous slapstick jump, evenly spaced from left to right, each figure complete, none touching or overlapping another, each about the same size as the figures in the reference, drawn in exactly the painting style of the reference: bold dark-brown outlines with varying weight, rich hand-painted shading with soft gradients, visible texture, muted warm color palette, comic caricature proportions. He is always the same man: lanky figure and big head, messy spiky brown hair, long pointy pink nose, slightly yellowed off-white shirt with rolled-up sleeves, loose brick-red striped tie, belt, faded denim-blue trousers ending above the ankles, yellow socks, brown leather shoes, a brown clipboard in one hand and a cream coffee mug in the other; in every pose he carefully keeps the mug perfectly upright so that not a drop spills.\nPose 1 (wind-up): side view facing right, deep comic crouch like a swimmer on a starting block, knees bent, bottom sticking out, the arm with the clipboard swung far back, the mug held out in front, cheeks puffed, eyebrows determined.\nPose 2 (dive): side view, flying horizontally to the right like a cheap superhero, body stretched out flat and stiff as a plank, the arm with the mug stretched forward with the mug upright, the clipboard pressed to his side, legs straight behind him with the shoe soles showing, tie and hair blown backwards, smug half-closed eyes and a proud grin.\nPose 3 (falling): front view, falling straight down in panic, arms and legs flailing and spread wide like a star, tie flying straight up past his face, hair standing up, eyes huge and round, mouth wide open in a comic scream, the mug still held perfectly upright above his head, the clipboard in the other hand.\nPose 4 (landed): front view, sitting flat on the ground after a hard landing, legs stretched straight forward and apart with both shoe soles facing the viewer, shirt rumpled, hair even messier and dusty, tie over one shoulder, dazed crossed eyes and a crooked proud smile, the arm with the mug raised triumphantly, mug upright and intact, clipboard on his lap.\nFlat pure magenta (#FF00FF) background everywhere, no ground line, no shadows, no dust clouds, no motion lines, no stars, no text",
+  "cena_usd": 0.0504
+}

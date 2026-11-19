@@ -19,7 +19,8 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | Předměty a kombinace | 17 | 0 | 10 |
 | Konec kapitoly | 10 | 0 | 15 |
 | Postavy | 0 | 0 | 6 |
-| **Celkem** | **416** | **35** | **145** |
+| Nezařazené | 0 | 0 | 9 |
+| **Celkem** | **416** | **35** | **154** |
 
 ## Úvod a náměstí
 
@@ -114,7 +115,7 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch2_plot_pradlo` | Ruda | suše | Na plotě se suší prádlo. Nikdo nemává. | There's washing drying on the fence. Nobody's waving. | c1_babicka = prehlizena, neodhalena (K10) |
 | `ch2_plot_buchta` | Ruda | láskyplně | Buchta. Jediná věc tady, která je dopečená. | Cake. The only thing around here that's actually finished. | vzít buchtu (jen spojenec) |
 | `ch2_plot_nic` | Ruda | opatrně | Plot. Babiččin. Lepší ho nechat být. | A fence. Granny's. Best leave it alone. |  |
-| `ch2_kocour_prohlednout` | Ruda | pobaveně | Babiččin zrzavý kocour sedí na plotě a soudí. | Granny's ginger tomcat is sitting on the fence, passing judgement. | převzatý sprite (K11) |
+| `ch2_kocour_prohlednout` | Ruda | pobaveně | Babiččin zrzavý kocour sedí u plotu a soudí. | Granny's ginger tomcat is sitting by the fence, passing judgement. | převzatý sprite (K11); sedí na zemi u konce plotu jako u chaloupky (D96) |
 | `ch2_kocour_mluvit` | Ruda | nejistě | Dobrý den. … Hodnotí mě. Vidím mu to na očích. | Good morning. ... He's assessing me. I can see it in his eyes. |  |
 | `ch2_kocour_krysy` | Ruda | suše | Tenhle krysy nehoní. Ten soudí lidi. | This one doesn't chase rats. He judges people. | ★ krabice nebo obálka na kocoura (K11) |
 | `ch2_hs_dvere_skladu` |  |  | Dveře skladu | Storeroom door | popisek aktivního místa; kap. 3 |
@@ -666,3 +667,17 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `postava_klara` |  |  | Klára Maketová | Mona Mockup | anglické jméno schváleno (D69) |
 | `postava_zdenda` |  |  | Zdenda Známý | Benny Buddy | anglické jméno schváleno (D69) |
 | `postava_krystof` |  |  | Kryštof Krabička | Chip Checkbox | anglické jméno schváleno (D69) |
+
+## Nezařazené
+
+| ID | Kdo | Emoce | Čeština | English | Poznámka |
+|---|---|---|---|---|---|
+| `ch2_denik_krok_slon` |  |  | Dostat se do hangáru k Arše. | Get into the hangar, to the Ark. | krok v deníku |
+| `ch2_denik_krok_tym` |  |  | Sestavit tým čtyř lidí. | Put together a team of four. | krok v deníku |
+| `ch2_denik_krok_odhad` |  |  | Zjistit, jak dlouho potrvá rampa. | Find out how long the ramp will take. | krok v deníku |
+| `ch2_denik_krok_rozdeleni` |  |  | Rozdělit Archu na tabuli v hangáru. | Divide up the Ark on the board in the hangar. | krok v deníku |
+| `ch2_denik_krok_krabice` |  |  | Sepsat, co se může pokazit, a rozhodnout o obálce. | Write down what could go wrong and decide about the envelope. | krok v deníku |
+| `ch2_denik_krok_formular` |  |  | Sehnat tři podpisy na formulář. | Get three signatures on the form. | krok v deníku (jen po kávovém razítku) |
+| `ch2_denik_krok_mapa` |  |  | Nakreslit plán cesty ke startu. | Draw the route to launch. | krok v deníku |
+| `ch2_denik_krok_faze` |  |  | Zbavit se fáze 2 za startem. | Get rid of phase two after the launch. | krok v deníku (jen s následnými fázemi z kapitoly 1) |
+| `ch2_denik_krok_razitko` |  |  | Získat razítko Komise na plán cesty. | Get the Committee's stamp on the route. | krok v deníku |

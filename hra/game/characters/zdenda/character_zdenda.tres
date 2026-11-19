@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/characters/zdenda/character_zdenda_state.gd" id="1_4bmep"]
+
+[resource]
+resource_name = "Zdenda"
+script = ExtResource("1_4bmep")
+script_name = "Zdenda"
+scene = "res://game/characters/zdenda/character_zdenda.tscn"

@@ -105,8 +105,9 @@ v `tools/dabing/hlasy.json` v polích `elevenlabs_v3`.
 
 ### Co je namluveno
 
-Česky celá kapitola 1 a společné repliky: **625 replik**, 37 tisíc znaků, 14 800 kreditů,
-v `hra/zvuk/cs/` (25 MB). Bez hlasu zůstávají repliky se zástupným `%s`, volby, které jsou
+Česky celá kapitola 1 a společné repliky: **667 replik**, 40 tisíc znaků, 16 355 kreditů,
+v `hra/zvuk/cs/` (asi 27 MB). Z toho 50 replik přibylo 2026-11-19 s přepracovanými minihrami
+(D99, 1 555 kreditů). Bez hlasu zůstávají repliky se zástupným `%s`, volby, které jsou
 jen scénická poznámka, a texty bez mluvčího (názvy míst, rozhraní). Anglicky zatím nic.
 
 Kredit za 2026-11-12 podle odpovědí služby: zbytek úvodu ve v3 336, srovnání hlasů 2 284

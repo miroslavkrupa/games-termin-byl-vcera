@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/props/brana_otevrena/prop_brana_otevrena.gd" id="1_yfcfm"]
+
+[node name="BranaOtevrena" type="Area2D" unique_id=849735933]
+input_pickable = false
+script = ExtResource("1_yfcfm")
+script_name = "BranaOtevrena"
+description = "Brana Otevrena"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=661210472]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=764405974]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1886955010]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=147402659]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

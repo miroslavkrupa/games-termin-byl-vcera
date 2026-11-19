@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/hotspots/cil/hotspot_cil.gd" id="1_ydrbf"]
+
+[node name="Cil" type="Area2D" unique_id=1362739204]
+script = ExtResource("1_ydrbf")
+script_name = "Cil"
+description = "ch2_hs_cil"
+cursor = 1
+interaction_polygon = PackedVector2Array(1270, 70, 1510, 70, 1510, 140, 1270, 140)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2074524288]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

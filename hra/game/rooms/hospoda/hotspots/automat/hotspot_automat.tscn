@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/hotspots/automat/hotspot_automat.gd" id="1_xdnwq"]
+
+[node name="Automat" type="Area2D" unique_id=1637329872]
+script = ExtResource("1_xdnwq")
+script_name = "Automat"
+description = "ch2_hs_automat"
+cursor = 1
+interaction_polygon = PackedVector2Array(1150, 300, 1260, 300, 1260, 700, 1150, 700)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=250662931]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

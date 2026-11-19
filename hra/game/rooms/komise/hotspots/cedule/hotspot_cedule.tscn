@@ -8,7 +8,7 @@ script_name = "Cedule"
 description = "ch1_hs_cedule"
 cursor = 1
 walk_to_point = Vector2(590, 780)
-interaction_polygon = PackedVector2Array(440, 240, 745, 240, 745, 300, 440, 300)
+interaction_polygon = PackedVector2Array(786, 150, 1136, 150, 1136, 268, 786, 268)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1182729315]
 visible = false

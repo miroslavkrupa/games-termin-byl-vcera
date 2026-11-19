@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/props/krabice_na_tabuli/prop_krabice_na_tabuli.gd" id="1_quxgj"]
+
+[node name="KrabiceNaTabuli" type="Area2D" unique_id=1842865189]
+input_pickable = false
+script = ExtResource("1_quxgj")
+script_name = "KrabiceNaTabuli"
+description = "Krabice Na Tabuli"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962307341]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=50651717]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1446159046]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1998918745]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

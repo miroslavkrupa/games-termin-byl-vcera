@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/kopie/inventory_item_kopie.gd" id="1_i4ked"]
+
+[ext_resource type="Texture2D" path="res://grafika/skici/predmet_kopie.png" id="2_ikona"]
+
+[node name="ItemKopie" type="TextureRect" unique_id=970257282]
+texture = ExtResource("2_ikona")
+texture_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_i4ked")
+script_name = "Kopie"
+description = "predmet_kopie"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=971434655]

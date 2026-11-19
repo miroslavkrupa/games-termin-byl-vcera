@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/walkable_areas/podlaha/walkable_area_podlaha.gd" id="1_im5iq"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ty6hy"]
+vertices = PackedVector2Array(1516, 1010, 20, 1010, 20, 750, 1516, 750)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(20, 750, 1516, 750, 1516, 1010, 20, 1010)])
+agent_radius = 0.0
+
+[node name="Podlaha" type="Node2D" unique_id=102140425]
+script = ExtResource("1_im5iq")
+script_name = "Podlaha"
+description = "Podlaha"
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(20, 750, 1516, 750, 1516, 1010, 20, 1010)])
+
+[node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=905240465]
+visible = false
+modulate = Color(0, 1, 0, 1)
+navigation_polygon = SubResource("NavigationPolygon_ty6hy")

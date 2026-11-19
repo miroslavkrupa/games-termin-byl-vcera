@@ -9,11 +9,15 @@ var state: Data = load("res://game/inventory_items/kava/inventory_item_kava.tres
 #region Virtual ####################################################################################
 # Called when the item is clicked in the inventory
 func _on_click() -> void:
+	if await K2.predmet(self, "pouzit"):
+		return
 	set_active()
 
 
 # Called when the item is right-clicked in the inventory
 func _on_right_click() -> void:
+	if await K2.predmet(self, "prohlednout"):
+		return
 	await C.player.say("predmet_kava_prohlednout")
 
 
@@ -25,6 +29,8 @@ func _on_middle_click() -> void:
 
 # Called when the item is clicked while another inventory item is selected
 func _on_item_used(item: PopochiuInventoryItem) -> void:
+	if await K2.predmet(self, "predmet", item):
+		return
 	if item == I.Propiska:
 		await I.Propiska.namocit()
 	else:

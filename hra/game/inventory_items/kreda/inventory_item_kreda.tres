@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/kreda/inventory_item_kreda_state.gd" id="1_rp66n"]
+
+[resource]
+resource_name = "Kreda"
+script = ExtResource("1_rp66n")
+script_name = "Kreda"
+scene = "res://game/inventory_items/kreda/inventory_item_kreda.tscn"

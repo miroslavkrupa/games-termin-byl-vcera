@@ -22,6 +22,8 @@ func _on_room_set() -> void:
 
 # Called when the character is clicked
 func _on_click() -> void:
+	if await K2.postava(self, "pouzit"):
+		return
 	await C.player.walk_to_clicked()
 	await C.player.face_clicked()
 	await C.player.say("ch1_kocour_mluvit_ruda")
@@ -37,6 +39,8 @@ func _on_double_click() -> void:
 
 # Called when the character is right-clicked
 func _on_right_click() -> void:
+	if await K2.postava(self, "prohlednout"):
+		return
 	await C.player.face_clicked()
 	if R.current.script_name == "Chaloupka":
 		# Na plotě: prototyp říká obě repliky najednou
@@ -59,6 +63,8 @@ func _on_middle_click() -> void:
 
 # Called when the character is clicked while an inventory item is selected
 func _on_item_used(_item: PopochiuInventoryItem) -> void:
+	if await K2.postava(self, "predmet", _item):
+		return
 	# Matice předmětů: káva ★ (kocour pohrdá), ostatní výchozí reakce
 	match _item:
 		I.Kava:

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/room_hangar_state.gd" id="1_6s3pb"]
+
+[resource]
+resource_name = "Hangar"
+script = ExtResource("1_6s3pb")
+script_name = "Hangar"
+scene = "res://game/rooms/hangar/room_hangar.tscn"

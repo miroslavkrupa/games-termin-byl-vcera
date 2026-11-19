@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/room_hospoda.gd" id="1_shsgg"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/props/background/prop_background.tscn" id="2_6pokr"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/walkable_areas/podlaha/walkable_area_podlaha.tscn" id="2_p83q5"]
+[ext_resource type="Texture2D" path="res://grafika/skici/hospoda.png" id="3_p83q5"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/dvere/hotspot_dvere.tscn" id="5_74dgd"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/regions/hloubka/region_hloubka.tscn" id="5_xm0ri"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/tabule_odhad/hotspot_tabule_odhad.tscn" id="6_j01qm"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/sazky/hotspot_sazky.tscn" id="7_57ks5"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/inzerat/hotspot_inzerat.tscn" id="8_a5ona"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/viklavy_stul/hotspot_viklavy_stul.tscn" id="9_ftxob"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/vycep/hotspot_vycep.tscn" id="10_jn4db"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/automat/hotspot_automat.tscn" id="11_x5k4u"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/hasicak/hotspot_hasicak.tscn" id="12_ee742"]
+[ext_resource type="PackedScene" path="res://game/rooms/hospoda/hotspots/lavice/hotspot_lavice.tscn" id="13_r8eh2"]
+
+[node name="RoomHospoda" type="Node2D" unique_id=1159795179]
+script = ExtResource("1_shsgg")
+script_name = "Hospoda"
+width = 1536
+height = 1024
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1367547854]
+
+[node name="Podlaha" parent="WalkableAreas" unique_id=1071539686 instance=ExtResource("2_p83q5")]
+
+[node name="Props" type="Node2D" parent="." unique_id=480510334]
+
+[node name="Background" parent="Props" unique_id=1914395362 instance=ExtResource("2_6pokr")]
+position = Vector2(768, 512)
+texture = ExtResource("3_p83q5")
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1852650962]
+
+[node name="Dvere" parent="Hotspots" unique_id=1222174858 instance=ExtResource("5_74dgd")]
+walk_to_point = Vector2(140, 800)
+
+[node name="TabuleOdhad" parent="Hotspots" unique_id=1792893337 instance=ExtResource("6_j01qm")]
+walk_to_point = Vector2(265, 770)
+
+[node name="Sazky" parent="Hotspots" unique_id=417494177 instance=ExtResource("7_57ks5")]
+walk_to_point = Vector2(530, 770)
+
+[node name="Inzerat" parent="Hotspots" unique_id=1502361728 instance=ExtResource("8_a5ona")]
+walk_to_point = Vector2(735, 770)
+
+[node name="ViklavyStul" parent="Hotspots" unique_id=2001904829 instance=ExtResource("9_ftxob")]
+walk_to_point = Vector2(725, 790)
+
+[node name="Vycep" parent="Hotspots" unique_id=1114293533 instance=ExtResource("10_jn4db")]
+walk_to_point = Vector2(980, 770)
+
+[node name="Automat" parent="Hotspots" unique_id=1637329872 instance=ExtResource("11_x5k4u")]
+walk_to_point = Vector2(1205, 770)
+
+[node name="Hasicak" parent="Hotspots" unique_id=571864048 instance=ExtResource("12_ee742")]
+walk_to_point = Vector2(1310, 770)
+
+[node name="Lavice" parent="Hotspots" unique_id=1170669113 instance=ExtResource("13_r8eh2")]
+walk_to_point = Vector2(1440, 790)
+
+[node name="Regions" type="Node2D" parent="." unique_id=1983603019]
+
+[node name="Hloubka" parent="Regions" unique_id=1437422801 instance=ExtResource("5_xm0ri")]
+scaling = true
+scale_top = 0.3
+scale_bottom = 0.56
+
+[node name="Markers" type="Node2D" parent="." unique_id=2125846742]
+
+[node name="Characters" type="Node2D" parent="." unique_id=588337158]

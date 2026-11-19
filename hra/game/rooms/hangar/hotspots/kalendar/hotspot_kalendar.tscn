@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/hotspots/kalendar/hotspot_kalendar.gd" id="1_vo4yr"]
+
+[node name="Kalendar" type="Area2D" unique_id=434857913]
+script = ExtResource("1_vo4yr")
+script_name = "Kalendar"
+description = "ch2_hs_kalendar"
+cursor = 1
+interaction_polygon = PackedVector2Array(1060, 320, 1150, 320, 1150, 450, 1060, 450)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=50118991]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

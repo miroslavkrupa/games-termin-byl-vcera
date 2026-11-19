@@ -9,12 +9,16 @@ var state: Data = load("res://game/inventory_items/propiska/inventory_item_propi
 #region Virtual ####################################################################################
 # Called when the item is clicked in the inventory
 func _on_click() -> void:
+	if await K2.predmet(self, "pouzit"):
+		return
 	# Vybere propisku, aby šla použít na něco ve scéně
 	set_active()
 
 
 # Called when the item is right-clicked in the inventory
 func _on_right_click() -> void:
+	if await K2.predmet(self, "prohlednout"):
+		return
 	await C.player.say("predmet_propiska_prohlednout")
 
 
@@ -26,6 +30,8 @@ func _on_middle_click() -> void:
 
 # Called when the item is clicked while another inventory item is selected
 func _on_item_used(item: PopochiuInventoryItem) -> void:
+	if await K2.predmet(self, "predmet", item):
+		return
 	if item == I.Kava:
 		await namocit()
 	else:

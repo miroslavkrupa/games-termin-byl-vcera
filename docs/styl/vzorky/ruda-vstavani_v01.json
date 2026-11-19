@@ -1,0 +1,14 @@
+{
+  "id": "ruda-vstavani",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "docs/styl/vzorky/ruda-skok-podle-hry_v01.png",
+    "tools/vzorky/predlohy/ruda_ve_hre.png"
+  ],
+  "datum": "2026-11-19",
+  "zadani": "The first image is an animation sheet for a 2D point-and-click comedy adventure game: four slapstick jump poses of the main character on a flat magenta background; in the last pose he sits flat on the ground after a hard landing, seen from the front. The second image shows five frames of the same character taken straight from the game (standing front view, standing side view, walking, crouching, reaching).\nDraw three more frames of the same animation set in one row, from left to right: the character getting up from the ground after that sitting pose, seen from the front, ending just before the standing front view of the second image. He is exactly the same drawing as in both reference images: the same large head and face, the same hair, the same sturdy proportions, shirt with rolled-up sleeves, red striped tie, belt, blue trousers, yellow socks, brown shoes, clipboard and cream mug, the same outline thickness and shading, and drawn at exactly the same scale as the figures in the first image (the head is the same size).\nFrame 1: still low on the ground, leaning forward, legs pulled in with knees up, the hand with the clipboard pushed flat against the ground to lift himself, bottom just leaving the ground, teeth clenched with effort, the other arm holding the mug high and perfectly upright.\nFrame 2: half-way up in a deep wobbly squat, knees bent wide outward, back hunched, arms out for balance, the mug still perfectly upright, dizzy eyes and a crooked grin.\nFrame 3: almost upright, knees only slightly bent, feet together on the ground, brushing dust off his shirt with the clipboard hand, the mug held in front at chest height, upright, smug half-closed eyes returning.\nEach figure is complete and separate, none touching another, feet of all three on the same invisible ground line. Flat pure magenta (#FF00FF) background everywhere, no ground line, no shadows, no dust clouds, no motion lines, no text",
+  "cena_usd": 0.0668
+}

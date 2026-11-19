@@ -8,6 +8,8 @@ extends PopochiuHotspot
 #region Virtual ####################################################################################
 # When the hotspot is clicked
 func _on_click() -> void:
+	if await K2.misto(self, "pouzit"):
+		return
 	await C.player.walk_to_clicked()
 	await C.player.face_clicked()
 	D.PanZmena.start()
@@ -24,6 +26,8 @@ func _on_double_click() -> void:
 
 # When the hotspot is right clicked
 func _on_right_click() -> void:
+	if await K2.misto(self, "prohlednout"):
+		return
 	await C.player.face_clicked()
 	await C.player.say("ch1_stanek_prohlednout")
 	await C.player.say("ch1_stanek_plakat")
@@ -38,6 +42,8 @@ func _on_middle_click() -> void:
 
 # Called when the hotspot is clicked and there is an inventory item selected
 func _on_item_used(item: PopochiuInventoryItem) -> void:
+	if await K2.misto(self, "predmet", item):
+		return
 	match item:
 		I.KavovePero:
 			await C.player.walk_to_clicked()

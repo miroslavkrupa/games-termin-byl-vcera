@@ -39,6 +39,10 @@ const BARVA_REZ := Color("c9743a")
 
 
 var _koren: Control
+## Obrazovka paměti jiné kapitoly než první (ukaz_pamet): nadpis, klíče vět a titulek další kapitoly
+var _nadpis := "ch1_pamet_nadpis"
+var _vety: Array = []
+var _dalsi := "ch2_ui_kapitola"
 ## Jen závěrečná obrazovka bez sekvence (ladění: parametr konec_obrazovka=1)
 var _jen_obrazovka := false
 
@@ -67,6 +71,17 @@ static func spust() -> void:
 static func ukaz_obrazovku() -> void:
 	var okno: CanvasLayer = load("res://game/obrazovky/konec_kapitoly.gd").new()
 	okno._jen_obrazovka = true
+	PopochiuUtils.e.get_tree().root.add_child(okno)
+
+
+## Obrazovka paměti a „Pokračování příště“ pro další kapitoly (kapitola 2: game/kapitola2/konec2.gd):
+## [param nadpis] a [param vety] jsou klíče textů, [param dalsi] titulek příští kapitoly
+static func ukaz_pamet(nadpis: String, vety: Array, dalsi: String) -> void:
+	var okno: CanvasLayer = load("res://game/obrazovky/konec_kapitoly.gd").new()
+	okno._jen_obrazovka = true
+	okno._nadpis = nadpis
+	okno._vety = vety
+	okno._dalsi = dalsi
 	PopochiuUtils.e.get_tree().root.add_child(okno)
 
 
@@ -168,9 +183,9 @@ func _postav_obrazovku() -> void:
 	sloupec.add_theme_constant_override("separation", 14)
 	okraj.add_child(sloupec)
 
-	sloupec.add_child(_popisek(tr("ch1_pamet_nadpis"), 46, HORIZONTAL_ALIGNMENT_CENTER))
+	sloupec.add_child(_popisek(tr(_nadpis), 46, HORIZONTAL_ALIGNMENT_CENTER))
 	# „Pokračování příště“ (poslední řádek paměti) má vlastní závěrečnou obrazovku
-	for klic: String in pamet_kapitoly():
+	for klic: String in (pamet_kapitoly() if _vety.is_empty() else _vety):
 		if klic == "ch1_pamet_pokracovani":
 			continue
 		sloupec.add_child(_popisek(tr(klic), 28, HORIZONTAL_ALIGNMENT_LEFT))
@@ -223,7 +238,7 @@ func _pokracovani() -> void:
 	nadpis.add_theme_constant_override("outline_size", 18)
 	nadpis.add_theme_color_override("font_outline_color", Styl.OBRYS)
 	sloupec.add_child(nadpis)
-	sloupec.add_child(Styl.popisek("ch2_ui_kapitola", 46, Styl.ZLUTA))
+	sloupec.add_child(Styl.popisek(_dalsi, 46, Styl.ZLUTA))
 	var mezera := Control.new()
 	mezera.custom_minimum_size = Vector2(0, 40)
 	sloupec.add_child(mezera)
@@ -232,6 +247,13 @@ func _pokracovani() -> void:
 	tlacitka.alignment = BoxContainer.ALIGNMENT_CENTER
 	tlacitka.add_theme_constant_override("separation", 30)
 	sloupec.add_child(tlacitka)
+	# Kapitola 2 navazuje hned (stav dohrané hry); průchod kapitolou 1 končí dál v hlavním menu.
+	# Po kapitole 2 zatím nic nenavazuje.
+	if _dalsi == "ch2_ui_kapitola":
+		var dalsi := Styl.tlacitko("ui_pokracovat_kapitolou", 34, Styl.ZLUTA, false)
+		dalsi.custom_minimum_size.x = 300
+		dalsi.pressed.connect(_dalsi_kapitola)
+		tlacitka.add_child(dalsi)
 	var titulky := Styl.tlacitko("ui_menu_titulky", 34, Styl.PETROLEJ)
 	titulky.custom_minimum_size.x = 300
 	titulky.pressed.connect(func(): Titulky.ukaz())
@@ -245,6 +267,12 @@ func _pokracovani() -> void:
 	_koren.modulate = Color(1, 1, 1, 0)
 	create_tween().tween_property(_koren, "modulate", Color.WHITE, 0.8)
 	print("[konec kapitoly] pokračování příště")
+
+
+## Pokračování kapitolou 2 se stavem, se kterým hráč kapitolu 1 dohrál (game/kapitola2/k2.gd)
+func _dalsi_kapitola() -> void:
+	queue_free()
+	K2.zacni()
 
 
 ## Do hlavního menu; tahle obrazovka se zavře spolu s ostatními překryvy rámce

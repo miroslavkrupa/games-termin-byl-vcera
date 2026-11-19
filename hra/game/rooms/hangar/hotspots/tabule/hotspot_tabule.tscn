@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/hotspots/tabule/hotspot_tabule.gd" id="1_iisj7"]
+
+[node name="Tabule" type="Area2D" unique_id=2056981724]
+script = ExtResource("1_iisj7")
+script_name = "Tabule"
+description = "ch2_hs_tabule"
+cursor = 1
+interaction_polygon = PackedVector2Array(1270, 150, 1510, 150, 1510, 440, 1270, 440)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=201952329]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

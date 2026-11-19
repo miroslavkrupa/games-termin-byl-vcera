@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/namesti/hotspots/ulice_hospoda/hotspot_ulice_hospoda.gd" id="1_t51xt"]
+
+[node name="UliceHospoda" type="Area2D" unique_id=1611988620]
+script = ExtResource("1_t51xt")
+script_name = "UliceHospoda"
+description = "ch2_hs_ulice_hospoda"
+cursor = 1
+interaction_polygon = PackedVector2Array(1940, 540, 2130, 540, 2130, 770, 1940, 770)
+metadata/vychod = true
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1441232750]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

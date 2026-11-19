@@ -7,7 +7,7 @@ monitorable = false
 script = ExtResource("1_iorls")
 script_name = "Hloubka"
 description = "Hloubka"
-interaction_polygon = PackedVector2Array(0, 640, 1536, 640, 1536, 1024, 0, 1024)
+interaction_polygon = PackedVector2Array(-345, 640, 1880, 640, 1880, 1024, -345, 1024)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=644955387]
 visible = false

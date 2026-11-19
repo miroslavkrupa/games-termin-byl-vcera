@@ -27,6 +27,9 @@ const HUDBA := {
 	"Namesti": "tema_mesto", "Chaloupka": "tema_mesto",
 	"Vestibul": "tema_radnice", "Pracovna": "tema_radnice",
 	"Komise": "tema_komise", "Archiv": "tema_archiv",
+	# Kapitola 2: nové místnosti hrají zatím stávající aranže, vlastní přijdou s finální grafikou
+	"Staveniste": "tema_mesto", "MlznaPlan": "tema_mesto",
+	"Hangar": "tema_radnice", "Hospoda": "tema_radnice",
 }
 ## Hlasitost hudby v dB: skladby jsou vyrovnané na stejnou hlasitost, ve hře hrají tiše pod řečí
 const HLASITOST_HUDBY_VSE := -10.0
@@ -38,17 +41,26 @@ const HLASITOST_EFEKTU := {
 }
 ## Zvuk při přechodu mezi místnostmi: "odkud>kam" -> efekt (obousměrné dvojice jsou zapsané dvakrát)
 const PRECHODY := {
-	"Byt>Namesti": "skluz",
 	"Namesti>Vestibul": "dvere", "Vestibul>Namesti": "dvere",
 	"Namesti>Chaloupka": "dvere", "Chaloupka>Namesti": "dvere",
 	"Vestibul>Pracovna": "vytah", "Pracovna>Vestibul": "vytah",
 	"Vestibul>Komise": "vytah", "Komise>Vestibul": "vytah",
 	"Pracovna>Komise": "vytah", "Komise>Pracovna": "vytah",
+	# Kapitola 2
+	"Namesti>Komise": "vytah", "Komise>Namesti": "vytah",
+	"Namesti>Hospoda": "dvere", "Hospoda>Namesti": "dvere",
+	"Staveniste>Hangar": "dvere", "Hangar>Staveniste": "dvere",
+	"Hangar>MlznaPlan": "dvere", "MlznaPlan>Hangar": "dvere",
 }
 const PROLNUTI := 1.2
 const TICHO := -60.0
 ## Nahrávka repliky: jazyk a klíč textu
 const DABING_CESTA := "res://zvuk/%s/%s.mp3"
+## Zvukové sběrnice (default_bus_layout.tres): hudba, zvuky a dabing mají v nastavení každá
+## svůj posuvník hlasitosti, všechny vedou do hlavní („Celkem“)
+const SBERNICE_HUDBA := &"Hudba"
+const SBERNICE_ZVUKY := &"Zvuky"
+const SBERNICE_DABING := &"Dabing"
 ## O kolik dB ustoupí hudba, když někdo mluví
 const USTUP_HUDBY := -7.0
 
@@ -116,6 +128,7 @@ func efekt(nazev: String) -> AudioStreamPlayer:
 	if _efekty[nazev] == null:
 		return null
 	var p := AudioStreamPlayer.new()
+	p.bus = SBERNICE_ZVUKY
 	p.stream = _efekty[nazev]
 	p.volume_db = HLASITOST_EFEKTU.get(nazev, 0.0)
 	add_child(p)
@@ -171,6 +184,7 @@ func hudba(nazev: String) -> void:
 	if proud is AudioStreamOggVorbis:
 		proud.loop = true
 	_hudba = AudioStreamPlayer.new()
+	_hudba.bus = SBERNICE_HUDBA
 	_hudba.stream = proud
 	_hudba.volume_db = TICHO
 	add_child(_hudba)
@@ -187,12 +201,17 @@ func _na_repliku(postava: Node, text: String) -> void:
 	_mela_hlas = false
 	var jazyk := TranslationServer.get_locale().substr(0, 2)
 	var klic := _klic_textu(jazyk, text, postava)
-	if klic == "":
-		return
+	if klic != "":
+		_prehraj(jazyk, klic)
+
+
+# Přehraje nahrávku repliky, pokud existuje; vrátí její délku v sekundách (jinak 0)
+func _prehraj(jazyk: String, klic: String) -> float:
 	var cesta: String = DABING_CESTA % [jazyk, klic]
 	if not ResourceLoader.exists(cesta):
-		return
+		return 0.0
 	_hlas = AudioStreamPlayer.new()
+	_hlas.bus = SBERNICE_DABING
 	_hlas.stream = load(cesta)
 	add_child(_hlas)
 	_hlas.finished.connect(_konec_repliky)
@@ -202,6 +221,7 @@ func _na_repliku(postava: Node, text: String) -> void:
 	_ustup_hudby(true)
 	if _ladici:
 		print("[hlas] %s/%s" % [jazyk, klic])
+	return _hlas.stream.get_length()
 
 
 # Replika skončila (hráč ji odklepl, doběhla nebo začíná další): hlas utichne, hudba se vrátí
@@ -275,6 +295,25 @@ func _mluvci() -> Dictionary:
 	return _kdo_mluvi
 
 
+## Řekne repliku hlasem bez titulku: komentáře v oknech miniher, které text ukazují samy
+## a kvůli jedné větě se nezavírají. Vrátí, jak dlouho má text zůstat vidět: délku nahrávky,
+## a když replika nahrávku nemá, dobu na přečtení podle délky textu.
+func rekni(klic: String) -> float:
+	_konec_repliky()
+	_mela_hlas = false
+	if _ladici:
+		print("[komentář] %s: %s" % [klic, tr(klic)])
+	var delka := _prehraj(TranslationServer.get_locale().substr(0, 2), klic)
+	if delka > 0.0:
+		return delka + 0.4
+	return 1.2 + tr(klic).length() * 0.05
+
+
+## Utne právě hrající hlas (okno minihry se zavírá nebo hráč komentář odklepl)
+func umlc() -> void:
+	_konec_repliky()
+
+
 ## Kolik replik má v daném jazyce nahrávku, kterou hra najde a umí načíst (kontrola exportu)
 func nahravky(jazyk: String) -> String:
 	var puvodni := TranslationServer.get_locale()
@@ -308,7 +347,9 @@ func replika_s_hlasem() -> bool:
 
 func _na_novy_uzel(uzel: Node) -> void:
 	if uzel is BaseButton:
-		uzel.pressed.connect(_klik)
+		# tlačítko přesunuté jinam ve stromu (karty miniher) přijde znovu: nepřipojovat dvakrát
+		if not uzel.pressed.is_connected(_klik):
+			uzel.pressed.connect(_klik)
 	elif uzel is CanvasLayer and uzel.get_script() != null \
 			and String(uzel.get_script().resource_path).begins_with("res://game/minihry/"):
 		efekt("okno_otevrit")

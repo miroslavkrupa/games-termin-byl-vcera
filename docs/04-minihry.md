@@ -69,7 +69,9 @@ před plánováním sprintu (V13), aby zbylo místo pro minihry, které nesou hl
   podstrkují své nesmysly.
 - **Mechanika:** skládání listiny ze střípků do kolonek (cíl, rozsah, mimo rozsah, kritéria úspěchu,
   sponzor, rozpočet, termín). Část útržků jsou nesmysly („cíl: aby to bylo hezký“) nebo nejsou
-  měřitelné.
+  měřitelné. Hotový papír se dává **přečíst** lidem, kteří v něm hledají díru (Pan Změna,
+  starosta, Bára): každý vágní útržek zneužijí po svém. V kapitole 1 je to pět kolonek a tři
+  čtení (D99).
 - **Výsledek:** kvalita charteru ovlivní důvěru stakeholderů a dostupné argumenty v kap. 4.
 - **Riziko návrhu:** může působit jako formulář → potřebuje silný humor v útržcích.
 
@@ -77,7 +79,8 @@ před plánováním sprintu (V13), aby zbylo místo pro minihry, které nesou hl
 - **Příběh:** Ruda musí zjistit, koho přesvědčit, aby se stavba vůbec rozjela.
 - **Mechanika:** postavy (i ty, které hráč potkal jen mimochodem) se umísťují do mřížky
   vliv × zájem. Některé vlastnosti zná hráč jen tehdy, když s postavou mluvil. Babičku odhalí
-  jen hráč, který dával pozor.
+  jen hráč, který dával pozor. Co o postavě ví, najde hráč v Rudově zápisníku (dvě poznámky,
+  ke každé ose jedna) a každou položenou kartu hned okomentuje Pembok (D99).
 - **Výsledek:** odemkne strategie dialogu a rozhodnutí R1.2.
 - **Riziko návrhu:** „správné“ umístění musí jít odvodit ze hry, ne z teorie.
 

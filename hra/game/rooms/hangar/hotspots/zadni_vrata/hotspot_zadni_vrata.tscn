@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/hotspots/zadni_vrata/hotspot_zadni_vrata.gd" id="1_l5e3a"]
+
+[node name="ZadniVrata" type="Area2D" unique_id=1455720426]
+script = ExtResource("1_l5e3a")
+script_name = "ZadniVrata"
+description = "ch2_hs_zadni_vrata"
+cursor = 1
+interaction_polygon = PackedVector2Array(110, 290, 300, 290, 300, 640, 110, 640)
+metadata/vychod = true
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=295521366]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

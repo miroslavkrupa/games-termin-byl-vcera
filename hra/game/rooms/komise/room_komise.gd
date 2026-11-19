@@ -10,6 +10,14 @@ const Data := preload('room_komise_state.gd')
 const Papir := preload("res://game/minihry/papir/papir.gd")
 ## Titulková karta („Hraješ za Rudu“, cedule)
 const Karta := preload("res://game/obrazovky/karta.gd")
+## Rozložení Komise (překresleno po připomínkách z hraní, D102): místnost je širší než obrazovka
+## a posouvá se; zleva doprava jdou kroky žadatele: pult s formuláři a nástěnkou, fronta na frontu
+## s turniketem, okénko Předsedy s razítkem. Pozadí je vystředěné na x = 768, takže levý okraj
+## místnosti je na −341.
+## Kde Ruda vystoupí z výtahu
+const PRICHOD := Vector2(258, 735)
+## Kam si žadatel stoupne k okénku Předsedy (bod postavy Předsedy, kam se k němu chodí)
+const U_PREDSEDY := Vector2(-72, 104)
 
 var state: Data = load("res://game/rooms/komise/room_komise.tres")
 
@@ -18,18 +26,26 @@ var state: Data = load("res://game/rooms/komise/room_komise.tres")
 # Called when Popochiu loads the room. At this point the room is in the scene tree but not yet
 # visible.
 func _on_room_entered() -> void:
+	if K2.je():
+		K2.obsluha("komise2").vstup(self)
+		return
+	K2.predseda_stoji(false)
+	C.get_character("Predseda").walk_to_point = U_PREDSEDY
 	if C.player.last_room == "Archiv":
 		# Po úseku za Báru je Ruda na řadě: stojí u fronty
 		C.player.position = get_hotspot("Fronta").walk_to_point
 		C.player.face_up()
 	else:
-		# Ruda vystoupí z výtahu (zadní stěna vlevo od přepážek)
-		C.player.position = Vector2(215, 775)
+		# Ruda vystoupí z výtahu (zadní stěna mezi pultem pro žadatele a frontou)
+		C.player.position = PRICHOD
 		C.player.face_down()
 
 
 # Called after the room transition completes; the room is now visible.
 func _on_room_transition_finished() -> void:
+	if K2.je():
+		await K2.obsluha("komise2").po_prichodu(self)
+		return
 	if not state.navstivena:
 		state.navstivena = true
 		await C.player.say("ch1_komise_prichod")

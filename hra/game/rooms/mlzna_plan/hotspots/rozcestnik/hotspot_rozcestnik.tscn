@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/mlzna_plan/hotspots/rozcestnik/hotspot_rozcestnik.gd" id="1_uodyp"]
+
+[node name="Rozcestnik" type="Area2D" unique_id=1831774760]
+script = ExtResource("1_uodyp")
+script_name = "Rozcestnik"
+description = "ch2_hs_rozcestnik"
+cursor = 1
+interaction_polygon = PackedVector2Array(300, 360, 410, 360, 410, 780, 300, 780)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=167848293]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

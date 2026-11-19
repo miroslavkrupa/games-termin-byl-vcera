@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/hotspots/rampa/hotspot_rampa.gd" id="1_qntub"]
+
+[node name="Rampa" type="Area2D" unique_id=664482999]
+script = ExtResource("1_qntub")
+script_name = "Rampa"
+description = "ch2_hs_rampa"
+cursor = 1
+interaction_polygon = PackedVector2Array(60, 50, 1360, 50, 1360, 250, 60, 250)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1611112100]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

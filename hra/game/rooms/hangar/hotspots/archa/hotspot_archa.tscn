@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hangar/hotspots/archa/hotspot_archa.gd" id="1_xcoc3"]
+
+[node name="Archa" type="Area2D" unique_id=1518491840]
+script = ExtResource("1_xcoc3")
+script_name = "Archa"
+description = "ch2_hs_archa"
+cursor = 1
+interaction_polygon = PackedVector2Array(420, 170, 1020, 170, 1020, 650, 420, 650)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1227059655]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

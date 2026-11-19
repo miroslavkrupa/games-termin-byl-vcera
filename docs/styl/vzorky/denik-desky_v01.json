@@ -1,0 +1,13 @@
+{
+  "id": "denik-desky",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1280",
+  "paleta": null,
+  "reference": [
+    "docs/styl/vzorky/denik-zapisnik_v01.png"
+  ],
+  "datum": "2026-11-19",
+  "zadani": "The reference image shows a user interface background of a 2D point-and-click comedy adventure game: a project manager's worn leather notebook lying open, seen straight from above. Draw the very same notebook closed, seen exactly straight from above, flat, not rotated, not tilted, portrait format, filling almost the whole image with a small even margin, in exactly the same drawing style, line work, colors and leather texture as the reference. The front cover is the same scuffed brown leather with the same stitching along the edges and rounded worn corners. The dark metal binder rings are visible along the left edge (the spine is on the left). In the upper half of the cover there is a large empty rectangular label of old cream paper in a thin brass frame, completely blank so that a title can be placed on it later. A few scratches, one coffee ring stain on the leather, the short pencil tucked in its leather loop on the right edge, the thin red ribbon bookmark hanging out at the bottom. No text, no letters, no numbers, no emblem.\nFlat pure magenta (#FF00FF) background everywhere around the notebook, no shadows",
+  "cena_usd": 0.0588
+}

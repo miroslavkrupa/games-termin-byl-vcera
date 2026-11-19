@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/hotspots/slon/hotspot_slon.gd" id="1_styg3"]
+
+[node name="Slon" type="Area2D" unique_id=996875857]
+script = ExtResource("1_styg3")
+script_name = "Slon"
+description = "ch2_hs_slon"
+cursor = 1
+interaction_polygon = PackedVector2Array(-740, 400, -470, 400, -470, 780, -740, 780)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1514148678]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

@@ -7,7 +7,8 @@ extends PopochiuHotspot
 
 func _on_click() -> void:
 	await C.player.walk_to_clicked()
-	await C.player.face_clicked()
+	# Ruda stojí vlevo od dveří a mluví k nim: je otočený doprava
+	await C.player.face_right()
 	if I.is_item_in_inventory("Dekret"):
 		await C.player.say("ch1_byt_dvere_pouzit")
 		return

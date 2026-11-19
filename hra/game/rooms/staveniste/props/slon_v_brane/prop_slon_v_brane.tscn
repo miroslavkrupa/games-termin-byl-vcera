@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/props/slon_v_brane/prop_slon_v_brane.gd" id="1_40uca"]
+
+[node name="SlonVBrane" type="Area2D" unique_id=1122464403]
+input_pickable = false
+script = ExtResource("1_40uca")
+script_name = "SlonVBrane"
+description = "Slon V Brane"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=448220505]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=530764927]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=304893019]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1125244519]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

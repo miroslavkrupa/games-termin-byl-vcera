@@ -1,0 +1,15 @@
+{
+  "id": "denik-zapisnik",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/okno.png",
+    "hra/grafika/predmety/pembok.png",
+    "hra/grafika/mistnosti/archiv.png"
+  ],
+  "datum": "2026-11-19",
+  "zadani": "A user interface background for a 2D point-and-click comedy adventure game: a project manager's worn pocket notebook lying open, seen exactly straight from above, flat, not rotated, not tilted, filling almost the whole image with a small even margin, drawn in exactly the painting style of the reference images: bold dark-brown outlines with varying weight, rich hand-painted shading with soft gradients, visible texture, muted warm color palette, comic caricature proportions. A scuffed brown leather cover is visible as a border all around the pages, with rounded worn corners and stitching. Two large page areas, left and right, of old cream paper, both completely empty and clean in the middle (no lines, no writing, no drawings) so that text can be placed on them later, with only slightly yellowed edges and one faint coffee ring in the bottom left corner of the left page. Down the middle a row of dark metal binder rings holds the pages. A thin red ribbon bookmark hangs out at the bottom. A short pencil is tucked in a leather loop at the left edge of the cover. The right edge of the cover is straight and free, with nothing sticking out. No tabs, no stickers, no text, no letters, no numbers.\nFlat pure magenta (#FF00FF) background everywhere around the notebook, no shadows",
+  "cena_usd": 0.0601
+}

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/characters/krystof/character_krystof_state.gd" id="1_joqvh"]
+
+[resource]
+resource_name = "Krystof"
+script = ExtResource("1_joqvh")
+script_name = "Krystof"
+scene = "res://game/characters/krystof/character_krystof.tscn"

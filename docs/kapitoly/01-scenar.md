@@ -9,19 +9,19 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 
 | Scéna | Repliky | Volby | Popisky |
 |---|---|---|---|
-| Úvod: Rudův byt | 46 | 4 | 6 |
+| Úvod: Rudův byt | 47 | 4 | 6 |
 | Náměstí | 122 | 11 | 9 |
 | Vestibul radnice | 45 | 5 | 5 |
-| Archiv | 54 | 10 | 13 |
+| Archiv | 62 | 10 | 15 |
 | Archiv: úsek za Báru | 28 | 3 | 2 |
 | Starostova pracovna a M03 | 62 | 3 | 7 |
-| Kancelář Komise, M01 a M02 | 100 | 13 | 30 |
+| Kancelář Komise, M01 a M02 | 136 | 13 | 56 |
 | Babiččina chaloupka | 36 | 9 | 6 |
 | Nápovědy Prof. Pemboka | 41 | 0 | 0 |
 | Předměty a kombinace | 22 | 0 | 15 |
 | Konec kapitoly | 3 | 0 | 17 |
 | Výchozí reakce, postavy a GUI | 11 | 0 | 22 |
-| **Celkem** | **570** | **58** | **132** |
+| **Celkem** | **615** | **58** | **160** |
 
 ## Úvod: Rudův byt
 
@@ -50,6 +50,7 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_byt_dvere_pouzit` | Ruda | rozhodně | Tudy ne. Za dveřmi jsou věřitelé a za věřiteli výtah, který jezdí do tři a půl. | Not that way. Behind the door are creditors, and behind them an elevator that only goes to floor three and a half. | chybný pokus P1.0 |
 | `ch1_hs_byt_skvira` |  |  | Škvíra pode dveřmi | Gap under the door | popisek aktivního místa |
 | `ch1_byt_skvira_prohlednout` | Ruda | suše | Škvíra pode dveřmi. Chodí sem účty, upomínky a průvan. | The gap under the door. Bills, reminders and draughts come through here. |  |
+| `ch1_byt_skvira_dopis` | Ruda | pobaveně | Doporučený dopis z radnice. S pečetí. Takhle slavnostně mi ještě nikdo nenadával. | A registered letter from Town Hall. With a seal. Nobody has ever told me off this formally. | byt: škvíra pode dveřmi, když pod ní leží dopis (připomínka z hraní) |
 | `ch1_hs_byt_dira` |  |  | Díra ve zdi | Hole in the wall | popisek aktivního místa (východ) |
 | `ch1_byt_dira_prohlednout` | Ruda | suše | Chybějící stěna. „Byt s výhledem,“ říkal makléř. Dole vede skluz rovnou na suť. | The missing wall. 'A flat with a view,' said the estate agent. Below, a chute leads straight down to the rubble. | stopa P1.0 |
 | `ch1_byt_dira_bez_kavy` | Ruda | rozhodně | Bez kávy nikam. | Not without my coffee. | P1.0: chybí káva |
@@ -346,21 +347,29 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_lumir_pozadavek` | Lumír | uznale | Podepsaný požadavek. Vzácný kus. Až skončí, rád ho založím. | A signed request. A rare specimen. When it's done, I'd be glad to file it. | požadavek na Lumíra ★ |
 | `ch1_lumir_zadani` | Lumír | monotónně | Vy jste ho našel. Leželo tam od roku 1994. Já ho jen zakládal. Čtení není moje oddělení. | You found it. It's been there since 1994. I only filed it. Reading isn't my department. | zadání na Lumíra ★ |
 | `ch1_lumir_karta_vratit` | Lumír | monotónně | Ještě ne. Poučení se vrací, až když se použije. | Not yet. A lesson only comes back once it's been used. | karta poučení na Lumíra ★ |
-| `ch1_kartoteka_razeni_uvod` | Ruda | přemýšlivě | Pět lístků a na všech „příští rok“. Podle čeho je seřadit? | Five cards, all saying 'next year'. How do I sort them? | P1.5, začátek řazení |
-| `ch1_listek_most` |  |  | Most přes řeku. Zahájen 1974. Plánované dokončení: příští rok. Pozn.: viz poučení. | Bridge over the River. Started 1974. Planned completion: next year. Note: see lesson. | lístek k řazení |
-| `ch1_listek_leseni` |  |  | Lešení radnice. Zahájeno 1986. Pozn.: lešení se stalo součástí stavby. | Town Hall Scaffolding. Started 1986. Note: the scaffolding is now part of the building. | lístek k řazení |
-| `ch1_listek_vytah` |  |  | Modernizace výtahu. Zahájena 1987. Krabice 87/3. | Elevator Modernisation. Started 1987. Box 87/3. | lístek k řazení; číslo krabice pro P1.6 |
-| `ch1_listek_kasna` |  |  | Voda v kašně. Zahájeno 1994. Fáze 2. | Water in the Fountain. Started 1994. Phase two. | lístek k řazení |
-| `ch1_listek_archa` |  |  | Archa. Zahájena 1994. Pozn.: viz zadání. | The Ark. Started 1994. Note: see brief. | lístek k řazení |
+| `ch1_kartoteka_razeni_uvod` | Ruda | přemýšlivě | Šest lístků a na všech „příští rok“. Podle čeho je seřadit? | Six cards, all saying 'next year'. How do I sort them? | P1.5, začátek řazení |
+| `ch1_kartoteka_navod` |  |  | Každý projekt tu začal kvůli jinému. Seřaď lístky od příčiny k následku. Kterým to začalo, ví Lumírova kniha. | Every project here started because of another one. Put the cards in order from cause to effect. Lumír's ledger knows which came first. | návod v okně řazení kartotéky (P1.5, D99) |
+| `ch1_listek_most` |  |  | Most přes řeku. Plánované dokončení: příští rok. Pozn.: viz poučení. | Bridge over the River. Planned completion: next year. Note: see lesson. | lístek k řazení; začátek řetězu (D99) |
+| `ch1_listek_leseni` |  |  | Lešení radnice. Postaveno k římse, která spadla při stavbě mostu. Pozn.: lešení se stalo součástí stavby. | Town Hall Scaffolding. Put up for the cornice that fell off while the bridge was being built. Note: the scaffolding is now part of the building. | lístek k řazení; navazuje na most (D99) |
+| `ch1_listek_vytah` |  |  | Modernizace výtahu. Zahájena, když se úředníkům přestalo chtít lézt do patra po lešení. Krabice 87/3. | Elevator Modernisation. Started when the clerks got tired of climbing the scaffolding to the upper floor. Box 87/3. | lístek k řazení; navazuje na lešení; číslo krabice pro P1.6 |
+| `ch1_listek_rozhlas` |  |  | Městský rozhlas. První hlášení: „Výtah dnes nejede.“ Pozn.: hlásí to dodnes. | Town Loudspeaker. First announcement: 'The elevator is out of service today.' Note: still announcing it. | lístek k řazení; navazuje na výtah (D99) |
+| `ch1_listek_kasna` |  |  | Voda v kašně. Zahájeno, když vodu z kašny odčerpali na chlazení hangáru. Fáze 2. | Water in the Fountain. Started when the fountain was drained to cool the hangar. Phase two. | lístek k řazení; navazuje na Archu (D99) |
+| `ch1_listek_archa` |  |  | Archa. Zahájena den poté, co rozhlas ohlásil kometu. Pozn.: viz zadání. | The Ark. Started the day after the loudspeaker announced the comet. Note: see brief. | lístek k řazení; navazuje na rozhlas (D99) |
 | `ch1_kartoteka_abecedne` | Lumír | monotónně | Abecedně? Jsme archiv, ne telefonní seznam. | Alphabetically? We're an archive, not a phone book. | chybný pokus P1.5 |
-| `ch1_kartoteka_spatne` | Ruda | zamračeně | Tohle pořadí nedává smysl. Ani podle mých standardů. | That order makes no sense. Not even by my standards. | jiné špatné pořadí |
-| `ch1_kartoteka_stejny_rok` | Ruda | přemýšlivě | Kašna i Archa: 1994. Rozhodne měsíc. | Fountain and Ark: both 1994. The month will decide. |  |
-| `ch1_kartoteka_hotovo_1` | Ruda | vzrušeně | Podle skutečného data… a za lístkem Archy je složený papír. | By the real start dates... and behind the Ark's card there's a folded sheet. | řešení P1.5 |
+| `ch1_kartoteka_zacatek` | Lumír | monotónně | Tímhle to nezačalo. První zápis v knize je jiný. | This is not where it began. The first entry in the ledger is a different one. | řazení: nahoře není most |
+| `ch1_kartoteka_zlom_vytah` | Lumír | monotónně | Výtah? Ten se pořizoval, až když se úředníkům nechtělo po lešení. Lešení nad ním nevidím. | The elevator? That came when the clerks got tired of the scaffolding. I don't see the scaffolding above it. | řazení: výtah moc brzo |
+| `ch1_kartoteka_zlom_rozhlas` | Lumír | monotónně | Rozhlas neměl co hlásit, dokud nebyl výtah, který nejede. Výtah nad ním nevidím. | The loudspeaker had nothing to announce until there was an elevator that didn't run. I don't see the elevator above it. | řazení: rozhlas moc brzo |
+| `ch1_kartoteka_zlom_archa` | Lumír | monotónně | Archa začala den po hlášení o kometě. Rozhlas nad ní nevidím. | The Ark began the day after the comet announcement. I don't see the loudspeaker above it. | řazení: Archa moc brzo |
+| `ch1_kartoteka_zlom_kasna` | Lumír | monotónně | Kašnu vypili kvůli hangáru. A to, k čemu hangár patří, nad ní nevidím. | The fountain was drained for the hangar. And I don't see what the hangar belongs to above it. | řazení: kašna moc brzo |
+| `ch1_kartoteka_retez_1` | Lumír | monotónně | Most. Při něm spadla římsa, proto lešení. Po lešení se nikomu nechtělo, proto výtah. | The bridge. The cornice fell while they built it, hence the scaffolding. Nobody wanted to climb the scaffolding, hence the elevator. | řešení P1.5: Lumír čte řetěz |
+| `ch1_kartoteka_retez_2` | Lumír | monotónně | Výtah nejel, proto rozhlas. Rozhlas ohlásil kometu, proto Archa. A Archa vypila kašnu. | The elevator didn't run, hence the loudspeaker. The loudspeaker announced the comet, hence the Ark. And the Ark drank the fountain. | řešení P1.5: Lumír čte řetěz |
+| `ch1_kartoteka_retez_ruda` | Ruda | suše | Dvacet let opravujete to, co pokazila oprava předtím. | Twenty years of fixing whatever the previous fix broke. | řešení P1.5: pointa řetězu |
+| `ch1_kartoteka_hotovo_1` | Ruda | vzrušeně | A za lístkem Archy je složený papír. | And behind the Ark's card there's a folded sheet. | řešení P1.5 |
 | `ch1_kartoteka_hotovo_2` | Lumír | monotónně | Původní zadání. Dal jsem ho tam v devadesátém čtvrtém. Nikdo se nezeptal. | The original brief. I put it there in ninety-four. Nobody asked. | předmět původní zadání |
 | `ch1_lumir_priloha_stop` | Lumír | monotónně | Přílohy vydávám jen k lístkům, které jsou na svém místě. | I only issue attachments for cards that are in their proper place. | K1: lístek Archy bez řazení |
 | `ch1_hs_kniha` |  |  | Lumírova kniha | Lumír's ledger | popisek aktivního místa |
 | `ch1_kniha_prohlednout` | Ruda | uznale | Lumírova kniha skutečných dat zahájení. Jediný dokument ve městě, ve kterém se nic nepřeplánovalo. | Lumír's ledger of actual start dates. The only document in town where nothing got rescheduled. |  |
-| `ch1_kniha_pouzit` | Ruda | čte | Most: březen 1974. Lešení: 1986. Výtah: 1987. Archa: květen 1994. Kašna: září 1994. | Bridge: March 1974. Scaffolding: 1986. Elevator: 1987. Ark: May 1994. Fountain: September 1994. | klíč k P1.5 |
+| `ch1_kniha_pouzit` | Ruda | čte | První zápis: Most, březen 1974. Pak dvacet let pod skvrnou od kávy. Poslední zápis: Kašna, září 1994. | First entry: Bridge, March 1974. Then twenty years under a coffee stain. Last entry: Fountain, September 1994. | klíč k P1.5: kde řetěz začíná a končí (D99) |
 | `ch1_hs_regal` |  |  | Regál s krabicemi | Shelf of boxes | popisek aktivního místa |
 | `ch1_regal_prohlednout` | Ruda | suše | Krabice s čísly projektů. Kdo nezná číslo, nedozví se nic. Dokonalý systém. | Boxes labelled with project numbers. No number, no answers. A perfect system. |  |
 | `ch1_regal_pouzit` | Ruda | opatrně | Krabice vydává Lumír. Kdybych si nějakou vzal sám, založí mě. | Lumír hands out the boxes. If I took one myself, he'd file me. |  |
@@ -372,6 +381,8 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_hs_pouceni` |  |  | Krabička Poučení | Lessons box | popisek aktivního místa (K2) |
 | `ch1_pouceni_prohlednout` | Ruda | pobaveně | Krabička s nápisem „Poučení“. Uvnitř jediná karta. Lumír ji hlídá jako rodinné stříbro. | A box labelled 'Lessons'. One card inside. Lumír guards it like the family silver. | K2: karta poučení je samostatná |
 | `ch1_pouceni_pouzit` | Ruda | zamyšleně | Bez výpůjčky mi ji Lumír nedá. A výpůjčka chce podpis. | Lumír won't hand it over without a loan slip. And a loan slip needs a signature. | stopa P1.7 |
+| `ch1_pouceni_prazdna` | Ruda | suše | Krabička je prázdná. Jediné poučení města mám půjčené já. | The box is empty. I've got the town's only lesson on loan. | krabička Poučení po vypůjčení karty (připomínka z hraní) |
+| `ch1_pouceni_prohlednout_prazdna` | Ruda | pobaveně | Krabička s nápisem „Poučení“. Prázdná. Kartu mám v kapse a Lumír na ni dál dohlíží očima. | A box labelled 'Lessons'. Empty. The card is in my pocket and Lumír keeps watching it anyway. | krabička Poučení po vypůjčení karty, prohlédnutí |
 
 ## Archiv: úsek za Báru
 
@@ -493,17 +504,17 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | ID | Kdo | Emoce | Čeština | English | Poznámka |
 |---|---|---|---|---|---|
 | `ch1_komise_prichod` | Ruda | rozhlíží se | Jedna a půl patra. Kancelář Komise. Všechno je tu napůl, kromě fronty. | Floor one and a half. The Committee's office. Everything here is half-done, except the queue. | jen při prvním příchodu |
-| `ch1_hs_cedule` |  |  | Cedule | Sign | popisek aktivního místa |
+| `ch1_hs_cedule` |  |  | Postup pro žadatele | Procedure for applicants | popisek aktivního místa: tabule se třemi obrázky (papír, fronta, razítko; D102) |
 | `ch1_ui_komise_cedule` | cedule |  | Komise pro schvalování komisí. Úřední hodiny: příští fáze. | Committee for Approving Committees. Office hours: next phase. | replika z návrhu kapitoly 1; nápis na ceduli |
-| `ch1_cedule_ruda` | Ruda | suše | Úřední hodiny: příští fáze. Aspoň je to upřímné. | Office hours: next phase. Honest, at least. | po přečtení cedule |
+| `ch1_cedule_ruda` | Ruda | suše | Postup pro žadatele: sepsat papír, vystát frontu, dostat razítko. Tři kroky. Na radnici tomu říkají zrychlené řízení. | Procedure for applicants: write the page, stand in the queue, get the stamp. Three steps. At Town Hall they call that the fast track. | tabule s postupem v Komisi (D102) |
 | `ch1_hs_fronta` |  |  | Fronta na frontu | Queue for the queue | popisek aktivního místa |
-| `ch1_fronta_prohlednout` | Ruda | suše | Fronta na frontu. Stojí se tady, aby se pak mohlo stát tamhle. | The queue for the queue. You stand here so you can stand over there later. |  |
-| `ch1_fronta_bez_papiru` | Ruda | odmítavě | Bez papíru nemá smysl stát ve frontě. Ani tady. | No point queuing without the paperwork. Not even here. | fronta před M01 |
+| `ch1_fronta_prohlednout` | Ruda | suše | Fronta na frontu. Začíná u turniketu a končí u Předsedova okénka. Mezi tím je spousta času. | A queue for the queue. It starts at the turnstile and ends at the Chairman's window. With plenty of time in between. |  |
+| `ch1_fronta_bez_papiru` | Ruda | odmítavě | Bez papíru nemá smysl stát ve frontě. Nejdřív ho sepíšu u pultu pro žadatele. | No point queueing without the page. I'll write it up at the applicants' desk first. | fronta před M01 |
 | `ch1_ruda_090` | Ruda | ve frontě | Fronta na frontu. Kdyby tohle šlo vyvážet, byli bychom nejbohatší město na světě. | A queue for the queue. If we could export this, we'd be the richest town on earth. | replika z návrhu kapitoly 1 |
 | `ch1_fronta_cekani` | Ruda | odevzdaně | Čekám. Mezitím by mohl někdo dělat něco užitečného. Tak to dělá někdo jiný. | Waiting. Someone could be doing something useful in the meantime. So someone else is. | přechod na úsek za Báru |
-| `ch1_fronta_konec` | Ruda | vítězoslavně | Jsem na řadě! Ve frontě na frontu. Teď už jen ta fronta. | My turn! In the queue for the queue. Now just the actual queue. | návrat z úseku za Báru |
+| `ch1_fronta_konec` | Ruda | vítězoslavně | Jsem na řadě! Teď k Předsedovu okénku pro razítko. | My turn! Now to the Chairman's window for the stamp. | návrat z úseku za Báru |
 | `ch1_hs_razitko` |  |  | Razítko a poduška | Stamp and ink pad | popisek aktivního místa |
-| `ch1_razitko_prohlednout` | Ruda | suše | Razítko Komise a poduška. Poduška je suchá jako zápis z porady. Na štítku: „Inkoust: fáze 2“. | The Committee's stamp and ink pad. The pad is as dry as meeting minutes. The label says: 'Ink: phase two'. | stopa P1.13 |
+| `ch1_razitko_prohlednout` | Ruda | suše | Razítko Komise a poduška na Předsedově pultu. Poduška je suchá jako zápis z porady. Na štítku: „Inkoust: fáze 2“. | The Committee's stamp and ink pad on the Chairman's counter. The pad is as dry as meeting minutes. The label says: 'Ink: phase two'. | stopa P1.13 |
 | `ch1_razitko_napad` | Ruda | zamyšleně | Něco hnědého a tekutého by tu chtělo… | Something brown and runny would do the trick... | stopa P1.13; po druhém prohlédnutí |
 | `ch1_razitko_pouzit` | Ruda | zklamaně | Razítkovat sám nesmím. A i kdyby, poduška je suchá. | I'm not allowed to stamp it myself. And even if I were, the pad is dry. |  |
 | `ch1_razitko_kavove_pero` | Ruda | suše | Pero není razítko. I když v tomhle městě by to možná prošlo. | A pen isn't a stamp. Though in this town it might pass. | kávové pero na razítko ★ |
@@ -513,11 +524,11 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_razitko_kava_brzy` | Ruda | spokojeně | Poduška je mokrá. Teď ještě papír. | The pad's wet. Now I just need the page. | káva na podušku před papírem (K12); pak stačí Předseda |
 | `ch1_razitko_poduska_1` | Ruda | hrdě | Poduška od babičky Pozemkové. Šedesát let stará a pořád funguje. | Granny Plotkins' ink pad. Sixty years old and still working. | poduška na razítko ✔ (c1_razitko = poduska) |
 | `ch1_razitko_poduska_2` | Předseda | vlídně, ale ostražitě | Modré razítko. Jako za starých časů. Kde jste… ach tak. Pozemková. | A blue stamp. Like the old days. Where did you... ah. Plotkins. |  |
-| `ch1_hs_stul` |  |  | Přepážka pro žadatele | Applicants' counter | popisek aktivního místa |
-| `ch1_stul_prohlednout` | Ruda | suše | Přepážka pro žadatele. Tady se skládá jeden papír o Arše. Kdo ho nesloží, stojí ve frontě navždy. | The applicants' counter. This is where you put together the one page about the Ark. Without it, you queue forever. |  |
+| `ch1_hs_stul` |  |  | Pult pro žadatele | Applicants' desk | popisek aktivního místa: psací pult s formuláři a nástěnkou (D102) |
+| `ch1_stul_prohlednout` | Ruda | suše | Pult pro žadatele. Tady se sepisuje jeden papír o Arše. Kdo ho nesepíše, stojí ve frontě navždy. | The applicants' desk. This is where you write up the one page about the Ark. Without it, you queue forever. |  |
 | `ch1_stul_bez_podpisu` | Ruda | zklamaně | Bez podpisu starosty tu nemám co skládat. Je o půl patra výš. | Without the mayor's signature, there's nothing to put together. He's half a floor up. | stůl bez podpisu sponzora |
 | `ch1_stul_bez_zadani` | Ruda | přemýšlivě | Pořád nevím, proč se Archa vůbec staví. To bude někde v archivu. | I still don't know why the Ark is being built at all. That'll be somewhere in the archive. | stůl bez původního zadání |
-| `ch1_stul_hotovo` | Ruda | spokojeně | Papír je hotový. Už jen razítko. | The page is done. Just needs a stamp. | stůl po M01 |
+| `ch1_stul_hotovo` | Ruda | spokojeně | Papír je hotový. Teď fronta. Razítko dává Předseda, až na mě přijde řada. | The page is done. Now the queue. The Chairman hands out the stamp once it's my turn. | stůl po M01 |
 | `ch1_pembok_m02_vyzva` | Pembok | poučně | Než půjdeš ke Komisi, nakresli si, kdo tu velí. Doopravdy. | Before you face the Committee, sketch out who's in charge here. Really in charge. | u stolu před M02 |
 | `ch1_pembok_m02_ruda` | Ruda | sebevědomě | Velím tu já. | I'm in charge. |  |
 | `ch1_pembok_m02_2` | Pembok | suše | Tak se tam nakresli. Malého. | Then draw yourself in. Small. |  |
@@ -594,7 +605,9 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_framework_pozadavek` | Framework | povýšeně | Podepsaný požadavek? Zastaralé. Já požadavky mažu každé dva týdny. | A signed request? So outdated. I wipe all requests every two weeks. | požadavek na Frameworka ★ |
 | `ch1_framework_papir` | Framework | obchodnicky | Jeden papír? Já bych z toho udělal čtyřicet. Ve dvou barvách. | One page? I'd turn that into forty. In two colours. | papír o Arše na Frameworka ★ |
 | `ch1_m01_nazev` |  |  | Jeden papír o Arše | One Page About the Ark | nadpis minihry M01 |
-| `ch1_m01_navod` |  |  | Přetáhni útržky do kolonek. Ne všechny útržky dávají smysl. | Drag the scraps into the boxes. Not every scrap makes sense. | návod M01 |
+| `ch1_m01_navod` |  |  | Vyplň kolonky útržky a dej papír přečíst. Každou díru v něm někdo najde. | Fill the boxes with scraps, then have the page read. Someone will find every hole in it. | návod M01 |
+| `ch1_m01_neuplny` |  |  | Papír má ještě prázdné kolonky. | The page still has empty boxes. | M01: hláška v okně, text (nenamlouvá se) |
+| `ch1_m01_cteni_pocet` |  |  | Přečteno: %d ze %d | Read: %d of %d | M01: počet čtení vlevo od tlačítek (text) |
 | `ch1_m01_kolonka_cil` |  |  | Proč | Why | kolonka M01 |
 | `ch1_m01_kolonka_termin` |  |  | Do kdy | By when | kolonka M01 |
 | `ch1_m01_kolonka_kriteria` |  |  | Jak poznáme, že se to povedlo | How we'll know it worked | kolonka M01 |
@@ -610,18 +623,78 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_m01_utrzek_mimo_nesmysl` |  |  | Nic, všechno se tam vejde. | Nothing. It'll all fit. | nesmysl; od Rudy |
 | `ch1_m01_utrzek_kdo` |  |  | Starosta Bohumil. | Mayor Bohumil. | dobrý útržek; z podpisu sponzora |
 | `ch1_m01_utrzek_kdo_nesmysl` |  |  | Komise pro schvalování komisí, pokud schválí. | The Committee for Approving Committees, pending approval. | nesmysl; od Předsedy (ch1_predseda_kdo) |
-| `ch1_m01_reakce_dobra` | Ruda | spokojeně | Sedí. | Fits. | útržek ve správné kolonce |
-| `ch1_m01_reakce_nesmysl` | Ruda | váhavě | Vejde se to tam. Jen nevím, jestli to tam patří. | It fits. I'm just not sure it belongs. | nesmysl v kolonce |
-| `ch1_m01_reakce_spatna_kolonka` | Ruda | zamračeně | Tohle je odpověď na jinou otázku. | That answers a different question. | útržek v nesprávné kolonce |
+| `ch1_m01_utrzek_vsichni` |  |  | Všichni na palubě, než dopadne kometa. | Everyone aboard before the comet hits. | slabý útržek do tří kolonek; Rudova formulace (D99) |
+| `ch1_m01_utrzek_ridim` |  |  | Protože to řídím já. | Because I'm running it. | slabý útržek do „proč“ a „kdo rozhoduje“; Rudova formulace (D99) |
+| `ch1_m01_utrzek_patek` |  |  | Do pátku. | By Friday. | slabý útržek do „do kdy“; starostův slib (D99) |
+| `ch1_m01_reakce_spatna_kolonka` | Ruda | zamračeně | Tohle je odpověď na jinou otázku. | That answers a different question. | M01, čtení: útržek v kolonce, kam nepatří |
+| `ch1_m01_cteni_uvod` | Ruda | opatrně | Než to odevzdám: jak by to četli ti, co v tom hledají díru? | Before I hand it in: how would the people looking for holes read it? | M01: před prvním čtením |
+| `ch1_m01_cteni_oprav` | Ruda | suše | Dá se to ještě přepsat. Zatím. | It can still be rewritten. For now. | M01: po čtení s dírami |
+| `ch1_m01_cteni_dost` | Ruda | unaveně | Víc už to nepřepíšu. Odevzdávám, jak to je. | I'm not rewriting it again. Handing it in as is. | M01: po třetím čtení |
+| `ch1_m01_cte_cil_nesmysl_cil` | Pan Změna | nadšeně | „Aby to bylo hezký.“ To jsem říkal já! Tak to chci zlaté zábradlí. To je hezký. | 'Make it look nice.' That was me! Then I want golden railings. Those look nice. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_vsichni_cil` | Pan Změna | rozverně | Všichni na palubě. A proč? Na výlet? Tak to chci místo u okna. | Everyone aboard. And why? For a trip? Then I want a window seat. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_ridim_cil` | Pan Změna | rozverně | Protože to řídíte vy? Výborně. Tak to řiďte modře. Ne, zeleně. | Because you're running it? Splendid. Then run it in blue. No, green. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_mimo_nesmysl_mimo` | Pan Změna | nadšeně | Nic nepatří mimo? Píšu si: bazén. A terasu. A tu fontánu pro starostu. | Nothing's left out? I'm writing: a pool. And a deck. And that fountain for the Mayor. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_zmena_ok` | Pan Změna | zmateně | Hm. Sem není kam co připsat. To od vás není hezké. | Hm. There's no room to add anything. That's not nice of you. | M01, čtení papíru: čtenář nenašel díru |
+| `ch1_m01_cte_termin_nesmysl_termin` | Starosta | nadšeně | „Až to bude.“ Krásný termín! Ten můžu slíbit každému a nikdy nezalžu. | 'When it's done.' A lovely deadline! I can promise that to everyone and never lie. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_vsichni_termin` | Starosta | zmateně | Než dopadne kometa. A to je kdy? Ve čtvrtek stříhám pásku. | Before the comet hits. And when is that? I'm cutting a ribbon on Thursday. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_patek_termin` | Starosta | nadšeně | Do pátku! To jsem slíbil já. Jen jsem neřekl kterého. | By Friday! I promised that myself. I just never said which one. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_kdo_nesmysl_kdo` | Starosta | spokojeně | Rozhoduje Komise? Výborně. Tak já nic podepisovat nemusím. | The Committee decides? Excellent. Then I don't have to sign anything. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_ridim_kdo` | Starosta | zmateně | Rozhodujete vy? A kdo vás jmenoval? Zástupce zástupce? | You decide? And who appointed you? The deputy's deputy? | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_starosta_ok` | Starosta | zmateně | Termín, jméno, všechno jasné. To se mi nelíbí. Ale je tam můj podpis. | A date, a name, all clear. I don't like it. But that's my signature on it. | M01, čtení papíru: čtenář nenašel díru |
+| `ch1_m01_cte_kriteria_nesmysl_kriteria` | Bára | suše | Všichni spokojení. Jak to změříte? Anketou ve vzduchu? | Everyone happy. How will you measure that? A survey in mid-air? | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_vsichni_kriteria` | Bára | věcně | Všichni na palubě. A vzlétne to s nimi? To tam nepíšete. | Everyone aboard. And will it take off with them? You don't say. | M01, čtení papíru: čtenář zneužil slabý útržek |
+| `ch1_m01_cte_bara_ok` | Bára | věcně | Číslo a jasné ano, nebo ne. Tohle se dá změřit. | A number and a clear yes or no. This can be measured. | M01, čtení papíru: čtenář nenašel díru |
 | `ch1_m01_pembok_kriteria` | Pembok | nápověda | Jak poznáš, že se to povedlo? Někdo ve městě to spočítal. Škoda, žes ho neposlouchal. | How will you know it worked? Someone in town worked that out. Shame you didn't listen. | chybí Bářina kritéria |
 | `ch1_m01_hotovo` | Ruda | hrdě | Papír je hotový. Všechno podstatné na jedné straně. | The page is done. Everything that matters, on one side. | c1_charter_kvalita = 3 |
 | `ch1_m01_hotovo_slabe` | Ruda | nejistě | Hotovo. Vypadá to jako papír. Na první pohled. | Done. It looks like a proper page. At first glance. | c1_charter_kvalita < 3 |
 | `ch1_m02_nazev` |  |  | Kdo tu vlastně velí | Who's Really in Charge | nadpis minihry M02 |
-| `ch1_m02_navod` |  |  | Rozmísti postavy. Nahoru ty, kdo můžou Archu zastavit. Doprava ty, komu na ní záleží. | Place the characters. Up top: those who can stop the Ark. To the right: those who care about it. | návod M02 |
+| `ch1_m02_navod` |  |  | Rozmísti postavy. Nahoru ty, kdo můžou Archu zastavit. Doprava ty, komu na ní záleží. Klepni na kartu a podívej se do zápisníku. | Place the characters. Up top: those who can stop the Ark. To the right: those who care about it. Tap a card and check the notebook. | návod M02 |
 | `ch1_m02_osa_vliv` |  |  | Může Archu zastavit | Can stop the Ark | svislá osa M02 (vliv, D26) |
 | `ch1_m02_osa_zajem` |  |  | Záleží mu na ní | Cares about it | vodorovná osa M02 (zájem, D26) |
 | `ch1_m02_obyvatele` |  |  | Obyvatelé | Residents | karta postavy M02 (vrátný, Lumír a ostatní) |
 | `ch1_m02_neznamy` |  |  | Někdo pod rampou? | Someone under the ramp? | karta babičky bez mapy a obojku |
+| `ch1_m02_zapisnik` |  |  | Rudův zápisník | Rudy's notebook | M02: nadpis zápisníku |
+| `ch1_m02_zapisnik_prazdny` |  |  | Klepni na kartu a přečti si, co o té postavě víš. | Tap a card to read what you know about that character. | M02: zápisník bez vybrané karty |
+| `ch1_m02_pole_0` |  |  | Nenaštvat | Don't upset them | M02: popis pole vlevo nahoře (může zastavit, nezáleží mu) |
+| `ch1_m02_pole_1` |  |  | Dohodnout se | Strike a deal | M02: popis pole vpravo nahoře (může zastavit, záleží mu) |
+| `ch1_m02_pole_2` |  |  | Stačí občas mrknout | A glance now and then | M02: popis pole vlevo dole |
+| `ch1_m02_pole_3` |  |  | Říkat jim, co se děje | Tell them what's going on | M02: popis pole vpravo dole |
+| `ch1_m02_zapis_starosta_vliv` |  |  | „Bez mého podpisu se tu nepostaví ani lavička.“ | 'Not even a bench gets built here without my signature.' | M02: zápisník, starosta, osa vliv (text, nenamlouvá se) |
+| `ch1_m02_zapis_starosta_zajem` |  |  | „A přidejte tam fontánu. Na fotkách vypadá dobře.“ | 'And add a fountain. Looks good in photos.' | M02: zápisník, starosta, osa zajem (text, nenamlouvá se) |
+| `ch1_m02_zapis_predseda_vliv` |  |  | Bez razítka Komise nikdo klíč od hangáru nedá. | Without the Committee's stamp, nobody hands over the hangar key. | M02: zápisník, predseda, osa vliv (text, nenamlouvá se) |
+| `ch1_m02_zapis_predseda_zajem` |  |  | Archu má na programu každé úterý. Už dvacet let. | The Ark has been on his agenda every Tuesday. For twenty years. | M02: zápisník, predseda, osa zajem (text, nenamlouvá se) |
+| `ch1_m02_zapis_babicka_vliv` |  |  | Katastr: parcela pod rampou, vlastník B. Pozemková. | Land registry: the plot under the ramp, owner G. Plotkins. | M02: zápisník, babicka, osa vliv (text, nenamlouvá se) |
+| `ch1_m02_zapis_babicka_vliv_obojek` |  |  | Obojek kocoura: „Majitelka: Pozemková, pozemek pod rampou.“ | The cat's collar: 'Owner: Plotkins, the plot under the ramp.' | M02: zápisník, babička, osa vliv, když Ruda nemá mapu a viděl jen obojek |
+| `ch1_m02_zapis_babicka_zajem` |  |  | V papírech o Arše její jméno není. Nikdo se jí nikdy na nic neptal. | Her name is in none of the Ark's papers. Nobody ever asked her anything. | M02: zápisník, babička, osa zájem (text, nenamlouvá se) |
+| `ch1_m02_zapis_zmena_vliv` |  |  | „Já jen prodávám. Rozhodují jiní.“ | 'I just sell things. Others decide.' | M02: zápisník, zmena, osa vliv (text, nenamlouvá se) |
+| `ch1_m02_zapis_zmena_zajem` |  |  | „Chci Archu modrou. Ne, zelenou. A s bazénem!“ | 'I want the Ark blue. No, green. And with a pool!' | M02: zápisník, zmena, osa zajem (text, nenamlouvá se) |
+| `ch1_m02_zapis_bara_vliv` |  |  | „Mě se na nic neptají. Já jen měřím.“ | 'Nobody asks me anything. I just measure.' | M02: zápisník, bara, osa vliv (text, nenamlouvá se) |
+| `ch1_m02_zapis_bara_zajem` |  |  | „Byla jsem v původním týmu Archy.“ Má ji změřenou celou. | 'I was on the original Ark team.' She has measured all of it. | M02: zápisník, bara, osa zajem (text, nenamlouvá se) |
+| `ch1_m02_zapis_obyvatele_vliv` |  |  | Nikdo se jich nikdy na nic nezeptal. | Nobody has ever asked them anything. | M02: zápisník, obyvatele, osa vliv (text, nenamlouvá se) |
+| `ch1_m02_zapis_obyvatele_zajem` |  |  | Mají na Arše letět. Všichni. | They're supposed to fly on the Ark. All of them. | M02: zápisník, obyvatele, osa zajem (text, nenamlouvá se) |
+| `ch1_m02_zapis_vratny_vliv` |  |  | Sedí u dveří. Pustí každého, kdo má číslo. | Sits by the door. Lets in anyone with a number. | M02: zápisník, vratny, osa vliv (text, nenamlouvá se) |
+| `ch1_m02_zapis_vratny_zajem` |  |  | „Archa? Mám křížovku.“ | 'The Ark? I've got a crossword.' | M02: zápisník, vratny, osa zajem (text, nenamlouvá se) |
+| `ch1_m02_k_starosta_ok` | Pembok | uznale | Starosta. Bez jeho podpisu se nehne nic a Archu chce mít na fotkách. S tím se musíš dohodnout. | The Mayor. Nothing moves without his signature, and he wants the Ark in his photos. Him you have to strike a deal with. | M02: komentář po položení karty (starosta, správně) |
+| `ch1_m02_k_starosta_vliv` | Pembok | pobaveně | Starosta dole? Čí podpis máš v kapse? | The Mayor at the bottom? Whose signature is in your pocket? | M02: komentář po položení karty (starosta, špatně na ose vliv) |
+| `ch1_m02_k_starosta_zajem` | Pembok | pobaveně | Že mu na Arše nezáleží? Chce na ni fontánu. Kvůli fotkám, ale chce. | He doesn't care about the Ark? He wants a fountain on it. For the photos, but he wants it. | M02: komentář po položení karty (starosta, špatně na ose zajem) |
+| `ch1_m02_k_predseda_ok` | Pembok | uznale | Předseda. Razítko má on a Archu projednává dvacet let. Toho neobejdeš. | The Chairman. He holds the stamp and has been discussing the Ark for twenty years. No way around him. | M02: komentář po položení karty (predseda, správně) |
+| `ch1_m02_k_predseda_vliv` | Pembok | pobaveně | Předseda dole? Zkus si vzít klíč od hangáru bez razítka. | The Chairman at the bottom? Try getting the hangar key without a stamp. | M02: komentář po položení karty (predseda, špatně na ose vliv) |
+| `ch1_m02_k_predseda_zajem` | Pembok | pobaveně | Že ho Archa nezajímá? Projednává ji každé úterý. Je to jeho nejmilejší bod. | The Ark doesn't interest him? He discusses it every Tuesday. It's his favourite agenda item. | M02: komentář po položení karty (predseda, špatně na ose zajem) |
+| `ch1_m02_k_babicka_ok` | Pembok | uznale | Babička. Archa je jí ukradená, ale rampa stojí na jejím. Takové lidi je radno nenaštvat. | Granny. She couldn't care less about the Ark, but the ramp stands on her land. People like that you don't want to upset. | M02: komentář po položení karty (babicka, správně) |
+| `ch1_m02_k_babicka_vliv` | Pembok | suše | Stará paní se zahrádkou, neškodná. To si mysleli i ti, co kreslili rampu. | An old lady with a garden, harmless. That's what the people who drew the ramp thought, too. | M02: komentář po položení karty (babicka, špatně na ose vliv) |
+| `ch1_m02_k_babicka_zajem` | Pembok | pobaveně | Že jí na Arše záleží? Záleží jí na rajčatech. Archa jim jen stíní. | She cares about the Ark? She cares about her tomatoes. The Ark just blocks their sun. | M02: komentář po položení karty (babicka, špatně na ose zajem) |
+| `ch1_m02_k_zmena_ok` | Pembok | uznale | Pan Změna. Chce od Archy všechno a rozhodnout nemůže nic. Tomu stačí říkat, co se děje. | Mr. Change. Wants everything from the Ark and can decide nothing. Just keep telling him what's going on. | M02: komentář po položení karty (zmena, správně) |
+| `ch1_m02_k_zmena_vliv` | Pembok | pobaveně | Pan Změna že zastaví Archu? Nezastaví ani vlastní větu. | Mr. Change, stopping the Ark? He can't even stop his own sentence. | M02: komentář po položení karty (zmena, špatně na ose vliv) |
+| `ch1_m02_k_zmena_zajem` | Pembok | pobaveně | Že mu na Arše nezáleží? Už ji chtěl modrou, zelenou a s bazénem. | He doesn't care about the Ark? He's already wanted it blue, green and with a pool. | M02: komentář po položení karty (zmena, špatně na ose zajem) |
+| `ch1_m02_k_bara_ok` | Pembok | uznale | Bára. Rozhodovat ji nenechají, ale Archu zná do posledního šroubu. Té se vyplatí naslouchat. | Barb. They won't let her decide, but she knows the Ark down to the last bolt. She's worth listening to. | M02: komentář po položení karty (bara, správně) |
+| `ch1_m02_k_bara_vliv` | Pembok | suše | Bára nahoře? Kéž by. Kdyby rozhodovala ona, bylo by dávno hotovo. | Barb at the top? If only. If she were deciding, it would have been finished long ago. | M02: komentář po položení karty (bara, špatně na ose vliv) |
+| `ch1_m02_k_bara_zajem` | Pembok | pobaveně | Že je jí Archa jedno? Přeměřila ji celou. Dvakrát. | She doesn't care about the Ark? She measured all of it. Twice. | M02: komentář po položení karty (bara, špatně na ose zajem) |
+| `ch1_m02_k_obyvatele_ok` | Pembok | uznale | Obyvatelé. Nikdo se jich neptá, a přitom jde o ně. Těm se má říkat pravda. Aspoň občas. | The residents. Nobody asks them, and yet it's all about them. They should be told the truth. At least now and then. | M02: komentář po položení karty (obyvatele, správně) |
+| `ch1_m02_k_obyvatele_vliv` | Pembok | suše | Obyvatelé nahoře? V Nedostavěnici se jich nezeptali ani na most. | The residents at the top? In this town nobody even asked them about the bridge. | M02: komentář po položení karty (obyvatele, špatně na ose vliv) |
+| `ch1_m02_k_obyvatele_zajem` | Pembok | pobaveně | Že jim na Arše nezáleží? Mají na ní letět. | They don't care about the Ark? They're supposed to fly on it. | M02: komentář po položení karty (obyvatele, špatně na ose zajem) |
+| `ch1_m02_k_vratny_ok` | Pembok | pobaveně | Vrátný. Archu nezastaví a je mu jedno. Konečně někdo, koho nemusíš přesvědčovat. | The Porter. Can't stop the Ark and doesn't care. Finally someone you don't have to convince. | M02: komentář po položení karty (vratny, správně) |
+| `ch1_m02_k_vratny_vliv` | Pembok | pobaveně | Vrátný že zastaví Archu? Nezastavil ani tebe. | The Porter, stopping the Ark? He couldn't even stop you. | M02: komentář po položení karty (vratny, špatně na ose vliv) |
+| `ch1_m02_k_vratny_zajem` | Pembok | pobaveně | Že mu na Arše záleží? Záleží mu na křížovce. Tajenka má sedm písmen. | He cares about the Ark? He cares about his crossword. The answer has seven letters. | M02: komentář po položení karty (vratny, špatně na ose zajem) |
 | `ch1_m02_predseda_stred` | Pembok | nápověda | Předseda uprostřed? Jsi si jistý? Vzpomeň si, přes koho všechno musí projít. | The Chairman in the middle? Are you sure? Think about who everything has to go through. | Předseda na špatném místě |
 | `ch1_m02_babicka_chybi` | Pembok | nápověda | Pod rampou je něčí pozemek. Kdo by mohl rampu zastavit? | The land under the ramp belongs to somebody. Who could stop the ramp? | babička chybí nebo je neznámá |
 | `ch1_m02_malo` | Pembok | nápověda | O téhle postavě víš málo. Promluv si s ní. | You don't know much about this one. Go and talk to them. | postava, se kterou hráč nemluvil |
@@ -712,7 +785,7 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_pembok_rada_archiv_2` | Pembok | nápověda | Bez čísla projektu tě Lumír nepustí. To na dekretu je pod kávou. | Lumír won't let you in without a project number. The one on your letter is under coffee. | P1.4, 2. stupeň; 3. stupeň podle stavu: ch1_pembok_rada_bara, ch1_pembok_rada_stanek, ch1_pembok_rada_archiv |
 | `ch1_pembok_rada_kartoteka_1` | Pembok | nápověda | Kartotéka lže. Plány tu lhaly vždycky. | The card index lies. Plans here always have. | P1.5, 1. stupeň |
 | `ch1_pembok_rada_kartoteka_2` | Pembok | nápověda | Kdy projekty doopravdy začaly? To jediné se přeplánovat nedá. | When did the projects actually start? That's the one thing you can't reschedule. | P1.5, 2. stupeň |
-| `ch1_pembok_rada_kartoteka_3` | Pembok | nápověda | Seřaď lístky podle Lumírovy knihy skutečných dat zahájení. | Sort the cards by the real start dates in Lumír's ledger. | P1.5, 3. stupeň |
+| `ch1_pembok_rada_kartoteka_3` | Pembok | nápověda | Každý lístek říká, kvůli čemu projekt začal. Seřaď je od příčiny k následku. První je most. | Every card says why its project started. Sort them from cause to effect. The bridge comes first. | P1.5, 3. stupeň |
 | `ch1_pembok_rada_tlacitko_1` | Pembok | nápověda | Výtahy se tu modernizují dlouho. | Elevators get modernised slowly around here. | P1.6, 1. stupeň |
 | `ch1_pembok_rada_tlacitko_2` | Pembok | nápověda | V archivu je projekt Modernizace výtahu. Co v té krabici asi zbylo? | There's an Elevator Modernisation project in the archive. What might be left in its box? | P1.6, 2. stupeň |
 | `ch1_pembok_rada_tlacitko_3` | Pembok | nápověda | Najdi v kartotéce číslo krabice výtahu a řekni si o ni Lumírovi. | Find the elevator box number in the card index and ask Lumír for it. | P1.6, 3. stupeň |
@@ -727,9 +800,9 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_pembok_rada_babicka_2` | Pembok | nápověda | Pozemek pod rampou je něčí. A ten někdo možná ani neví, že na něm záleží. | The land under the ramp belongs to someone. Someone who may not know they matter. | P1.10, 2. stupeň |
 | `ch1_pembok_rada_babicka_3` | Pembok | nápověda | Zajdi uličkou k rampě za babičkou Pozemkovou. A poslouchej ji. | Head down the alley to the ramp and visit Granny Plotkins. And listen to her. | P1.10, 3. stupeň |
 | `ch1_pembok_rada_papir_1` | Pembok | nápověda | Komise chce jeden papír. Proč, pro koho a do kdy. | The Committee wants one page. Why, for whom and by when. | P1.11, 1. stupeň |
-| `ch1_pembok_rada_papir_2` | Pembok | nápověda | Podpis starosty i zadání z archivu už máš. Zastav se u přepážky pro žadatele. | You've got the mayor's signature and the brief from the archive. Stop by the applicants' counter. | P1.11, 2. stupeň |
-| `ch1_pembok_rada_papir_3` | Pembok | nápověda | U přepážky pro žadatele slož papír z útržků, které jsi posbíral. | At the applicants' counter, put the page together from the scraps you've collected. | P1.11, 3. stupeň |
-| `ch1_pembok_rada_fronta` | Pembok | nápověda | Papír máš. Teď se postav do fronty. Do té před frontou. | You've got the page. Now join the queue. The one before the queue. | P1.11 po M01 |
+| `ch1_pembok_rada_papir_2` | Pembok | nápověda | Podpis starosty i zadání z archivu už máš. Zastav se u pultu pro žadatele. | You've got the mayor's signature and the brief from the archive. Stop by the applicants' desk. | P1.11, 2. stupeň |
+| `ch1_pembok_rada_papir_3` | Pembok | nápověda | U pultu pro žadatele sepiš papír z útržků, které jsi posbíral. | At the applicants' desk, write up the page from the scraps you've collected. | P1.11, 3. stupeň |
+| `ch1_pembok_rada_fronta` | Pembok | nápověda | Papír máš. Teď se postav do fronty na frontu. Začíná u turniketu a končí u Předsedova okénka. | You have the page. Now join the queue for the queue. It starts at the turnstile and ends at the Chairman's window. | P1.11 po M01 |
 | `ch1_pembok_rada_razitko_1` | Pembok | nápověda | Razítko bez barvy nic neorazítkuje. | A stamp without ink stamps nothing. | P1.13, 1. stupeň |
 | `ch1_pembok_rada_razitko_2` | Pembok | nápověda | Co máš u sebe hnědého a tekutého? | What have you got on you that's brown and runny? | P1.13, 2. stupeň (cesta kávou) |
 | `ch1_pembok_rada_razitko_2_babicka` | Pembok | nápověda | Kdo ve městě má něco dokončeného? Třeba i fungující podušku. | Who in this town has anything finished? A working ink pad, maybe. | P1.13, 2. stupeň (cesta poduškou), když c1_babicka = odhalena nebo prehlizena |

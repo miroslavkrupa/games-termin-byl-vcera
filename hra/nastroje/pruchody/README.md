@@ -2,14 +2,19 @@
 
 Každý soubor `<jméno>.txt` projde jednu kapitolu od nové hry po konec, krok za krokem v jednom
 běhu hry a bez podstrkování stavu. Kroky vycházejí z průchodu kapitoly
-([kapitola 1](../../../docs/kapitoly/01-pruchod.md)). Spuštění z kořene repozitáře:
+([kapitola 1](../../../docs/kapitoly/01-pruchod.md), [kapitola 2](../../../docs/kapitoly/02-pruchod.md)).
+Kapitola 2 navazuje na kapitolu 1: její základní varianta proto napřed odehraje celou kapitolu 1
+(krok `vloz`) a pokračuje tlačítkem na závěrečné obrazovce; ostatní varianty začínají krokem
+`kapitola2` se stavem kapitoly 1 podle průchodu, aby běh netrval zbytečně dlouho.
+Spuštění z kořene repozitáře:
 
 ```bash
 sh hra/nastroje/pruchod.sh
 ```
 
 Jeden soubor nebo jen vybrané varianty: `sh hra/nastroje/pruchod.sh kapitola1 A E`. Hra běží bez
-okna, čtyřikrát zrychleně a všechny varianty najednou; kapitola 1 trvá asi čtyři minuty.
+okna, čtyřikrát zrychleně a všechny varianty najednou; kapitola 1 trvá asi čtyři minuty,
+kapitola 2 asi osm.
 `RYCHLOST=1` pustí hru skutečnou rychlostí. Výpisy her jsou v `hra/export/pruchody/`.
 
 Průchod projde, když hra dojde až do hlavního menu za koncem kapitoly, všechny kontroly sedí
@@ -34,6 +39,9 @@ nikdo nemluví ani nejde a GUI není blokované. Čeká nejvýš 120 sekund hry.
 | `ma Predmet` / `nema Predmet` | kontrola inventáře postavy, za kterou se hraje, víc oddělených čárkou |
 | `vidi Postava` / `nevidi Postava` | kontrola: postava je / není v aktuální místnosti vidět, víc oddělených čárkou |
 | `konec klic,klic` | počká na obrazovku paměti kapitoly, porovná paměť (klíče bez `ch1_pamet_` a bez `pokracovani`) a tlačítky dojde do hlavního menu |
+| `konec2 klic,klic` | totéž na konci kapitoly 2 (klíče bez `ch2_pamet_`) |
+| `kapitola2 dobra` / `kapitola2 spatna` | začne kapitolu 2 se stavem z kapitoly 1 podle průchodu (`K2.PREDVOLBY`): příznaky `c1_*` a co má Ruda v kapsách; úvod na náměstí se odehraje |
+| `vloz kapitola1 B` | provede kroky jiného souboru v dané variantě bez jeho kroku `konec`, takže další kapitola naváže na skutečně odehranou předchozí |
 
 Když místo klidu čeká nabídka voleb, krok skončí chybou, protože v souboru chybí `volby`.
 Tlačítko se hledá podle textu, takže úprava textu v `texty.csv` test nerozbije.

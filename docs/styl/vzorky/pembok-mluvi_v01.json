@@ -1,0 +1,14 @@
+{
+  "id": "pembok-mluvi",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/predmety/pembok.png",
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png"
+  ],
+  "datum": "2026-11-19",
+  "zadani": "The first image is a small icon of a character from a 2D point-and-click comedy adventure game: a living old leather-bound book, Professor Pembok, with a face on its front cover (thick eyebrows, two big round eyes, a wide mouth) and a red ribbon bookmark hanging out of the mouth like a tongue. The second image shows the painting style of the game. Paint this same book character large and in full detail three times in one row, evenly spaced, not touching, each copy the same size, seen from the same angle and with exactly the same shape, eyes and eyebrows, drawn in exactly the painting style of the reference: bold dark-brown outlines with varying weight, rich hand-painted shading with soft gradients, visible texture, muted warm color palette, comic caricature proportions: worn brown leather cover with a ribbed spine on the left, cream page edges on top, brass corner pieces, small cracks and scuffs. Only the mouth differs between the three copies, like three frames of a talking animation: left copy with the mouth closed in a dry, knowing smile; middle copy with the mouth half open while speaking; right copy with the mouth wide open while speaking, showing a dark inside. In all three the red ribbon bookmark hangs from the lower lip like a tongue. The eyes look slightly to the right with a wise, amused, professor-like expression.\nFlat pure magenta (#FF00FF) background everywhere, no shadows, no text, no letters",
+  "cena_usd": 0.0481
+}

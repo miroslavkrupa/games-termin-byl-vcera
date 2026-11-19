@@ -10,6 +10,10 @@ const PRChaloupka := preload("res://game/rooms/chaloupka/room_chaloupka.gd")
 const PRKomise := preload("res://game/rooms/komise/room_komise.gd")
 const PRByt := preload("res://game/rooms/byt/room_byt.gd")
 const PRMenu := preload("res://game/rooms/menu/room_menu.gd")
+const PRStaveniste := preload("res://game/rooms/staveniste/room_staveniste.gd")
+const PRHangar := preload("res://game/rooms/hangar/room_hangar.gd")
+const PRHospoda := preload("res://game/rooms/hospoda/room_hospoda.gd")
+const PRMlznaPlan := preload("res://game/rooms/mlzna_plan/room_mlzna_plan.gd")
 # ---- classes
 
 # nodes ----
@@ -21,6 +25,10 @@ var Chaloupka: PRChaloupka : get = get_Chaloupka
 var Komise: PRKomise : get = get_Komise
 var Byt: PRByt : get = get_Byt
 var Menu: PRMenu : get = get_Menu
+var Staveniste: PRStaveniste : get = get_Staveniste
+var Hangar: PRHangar : get = get_Hangar
+var Hospoda: PRHospoda : get = get_Hospoda
+var MlznaPlan: PRMlznaPlan : get = get_MlznaPlan
 # ---- nodes
 
 # functions ----
@@ -32,5 +40,9 @@ func get_Chaloupka() -> PRChaloupka: return get_runtime_room("Chaloupka")
 func get_Komise() -> PRKomise: return get_runtime_room("Komise")
 func get_Byt() -> PRByt: return get_runtime_room("Byt")
 func get_Menu() -> PRMenu: return get_runtime_room("Menu")
+func get_Staveniste() -> PRStaveniste: return get_runtime_room("Staveniste")
+func get_Hangar() -> PRHangar: return get_runtime_room("Hangar")
+func get_Hospoda() -> PRHospoda: return get_runtime_room("Hospoda")
+func get_MlznaPlan() -> PRMlznaPlan: return get_runtime_room("MlznaPlan")
 # ---- functions
 

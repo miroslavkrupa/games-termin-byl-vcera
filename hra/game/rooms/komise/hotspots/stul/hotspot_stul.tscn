@@ -8,7 +8,7 @@ script_name = "Stul"
 description = "ch1_hs_stul"
 walk_to_point = Vector2(585, 770)
 cursor = 1
-interaction_polygon = PackedVector2Array(380, 360, 790, 360, 790, 637, 380, 637)
+interaction_polygon = PackedVector2Array(-254, 168, -6, 168, -6, 400, 236, 492, 236, 850, -172, 850, -172, 470, -254, 470)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=297769805]
 visible = false

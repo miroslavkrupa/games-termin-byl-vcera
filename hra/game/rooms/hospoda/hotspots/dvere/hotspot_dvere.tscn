@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/hotspots/dvere/hotspot_dvere.gd" id="1_k8qua"]
+
+[node name="Dvere" type="Area2D" unique_id=1222174858]
+script = ExtResource("1_k8qua")
+script_name = "Dvere"
+description = "ch2_hs_dvere_hospody"
+cursor = 1
+interaction_polygon = PackedVector2Array(0, 300, 120, 300, 120, 720, 0, 720)
+metadata/vychod = true
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=232569106]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

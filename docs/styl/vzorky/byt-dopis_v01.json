@@ -1,0 +1,14 @@
+{
+  "id": "byt-dopis",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/mistnosti/byt.png",
+    "hra/grafika/predmety/dekret.png"
+  ],
+  "datum": "2026-11-19",
+  "zadani": "One small prop for a 2D point-and-click comedy adventure game, drawn large in the middle of the image, in exactly the drawing style, line work and coloring of the first reference image (a finished background from the same game; the second image shows how small objects of this game are painted): an official registered letter that has just been pushed under a door, lying flat on the floor and seen from the front slightly from above, like the papers lying on the floor in the first image. A long clean bright cream-white envelope lying landscape, with a big round red wax seal in the middle of its flap and a red-and-blue striped registered-mail border, and a cheap blue ballpoint pen lying across its right end. The envelope is clearly brighter and cleaner than old paper. Bold thick dark-brown outlines, flat colors with simple soft shading and subtle hand-painted texture. No text, no letters, no numbers.\nFlat pure magenta (#FF00FF) background everywhere, no floor, no shadows",
+  "cena_usd": 0.0661
+}

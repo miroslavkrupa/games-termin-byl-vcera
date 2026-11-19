@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/obalka/inventory_item_obalka_state.gd" id="1_napkt"]
+
+[resource]
+resource_name = "Obalka"
+script = ExtResource("1_napkt")
+script_name = "Obalka"
+scene = "res://game/inventory_items/obalka/inventory_item_obalka.tscn"

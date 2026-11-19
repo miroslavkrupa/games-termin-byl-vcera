@@ -64,6 +64,9 @@ func _ready() -> void:
 	if posledni > 0:
 		_pridej(sloupec, "ui_menu_pokracovat", _pokracovat.bind(posledni), Styl.PETROLEJ)
 	_pridej(sloupec, "ui_menu_nova_hra", _nova_hra)
+	# Začátek kapitoly 2 se ukládá sám po dohrání kapitoly 1 (K2.uloz_zacatek)
+	if Ramec.nacitelna(K2.POZICE_ZACATKU):
+		_pridej(sloupec, "ch2_ui_kapitola", _pokracovat.bind(K2.POZICE_ZACATKU), Styl.PETROLEJ)
 	var nacist := _pridej(sloupec, "ui_menu_nacist", _nacist)
 	nacist.disabled = not range(1, Ramec.POZIC + 1).any(
 		func(i): return FileAccess.file_exists(Ramec.SOUBOR % i))

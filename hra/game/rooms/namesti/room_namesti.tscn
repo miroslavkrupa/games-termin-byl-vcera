@@ -17,12 +17,15 @@
 [ext_resource type="PackedScene" path="res://game/rooms/namesti/props/lampa_popredi/prop_lampa_popredi.tscn" id="9_use6x"]
 [ext_resource type="Texture2D" path="res://grafika/mistnosti/namesti_den_lampa_popredi.png" id="10_18pl4"]
 [ext_resource type="PackedScene" path="res://game/characters/pan_zmena/character_pan_zmena.tscn" id="10_j80a0"]
+[ext_resource type="PackedScene" path="res://game/rooms/namesti/props/stit_hospody/prop_stit_hospody.tscn" id="11_aojau"]
+[ext_resource type="Texture2D" path="res://grafika/skici/namesti_stit_hospody.png" id="12_hrfg8"]
 [ext_resource type="PackedScene" path="res://game/rooms/namesti/hotspots/ulicka/hotspot_ulicka.tscn" id="12_ynjll"]
 [ext_resource type="PackedScene" path="res://game/rooms/namesti/hotspots/amplion/hotspot_amplion.tscn" id="13_pkldj"]
 [ext_resource type="PackedScene" path="res://game/characters/bara/character_bara.tscn" id="14_cmmcn"]
 [ext_resource type="PackedScene" path="res://game/characters/kocour/character_kocour.tscn" id="16_jqb03"]
 [ext_resource type="PackedScene" path="res://game/rooms/namesti/hotspots/vyveska/hotspot_vyveska.tscn" id="18_18pl4"]
 [ext_resource type="PackedScene" path="res://game/rooms/namesti/hotspots/zastavka/hotspot_zastavka.tscn" id="19_paisd"]
+[ext_resource type="PackedScene" path="res://game/rooms/namesti/hotspots/ulice_hospoda/hotspot_ulice_hospoda.tscn" id="20_pguig"]
 
 [node name="RoomNamesti" type="Node2D" unique_id=1362046152]
 script = ExtResource("1_xhamq")
@@ -48,13 +51,17 @@ obstacle_polygon = [Vector2(307, 94), Vector2(292, 105), Vector2(248, 115), Vect
 
 [node name="KosPopredi" parent="Props" unique_id=1126508199 instance=ExtResource("7_r3fd5")]
 position = Vector2(1468, 812)
-baseline = 76
 texture = ExtResource("8_8sqo4")
+baseline = 76
 
 [node name="LampaPopredi" parent="Props" unique_id=2023199372 instance=ExtResource("9_use6x")]
 position = Vector2(1545, 673)
-baseline = 142
 texture = ExtResource("10_18pl4")
+baseline = 142
+
+[node name="StitHospody" parent="Props" unique_id=1817753788 instance=ExtResource("11_aojau")]
+position = Vector2(2035, 475)
+texture = ExtResource("12_hrfg8")
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1536900053]
 
@@ -83,6 +90,9 @@ walk_to_point = Vector2(-540, 905)
 
 [node name="Zastavka" parent="Hotspots" unique_id=167446681 instance=ExtResource("19_paisd")]
 walk_to_point = Vector2(2270, 905)
+
+[node name="UliceHospoda" parent="Hotspots" unique_id=1611988620 instance=ExtResource("20_pguig")]
+walk_to_point = Vector2(2010, 800)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1128713920]
 

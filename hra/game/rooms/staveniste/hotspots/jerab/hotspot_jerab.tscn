@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/hotspots/jerab/hotspot_jerab.gd" id="1_yhsv4"]
+
+[node name="Jerab" type="Area2D" unique_id=2041492795]
+script = ExtResource("1_yhsv4")
+script_name = "Jerab"
+description = "ch2_hs_jerab"
+cursor = 1
+interaction_polygon = PackedVector2Array(520, 270, 760, 270, 760, 780, 520, 780)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=234937726]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

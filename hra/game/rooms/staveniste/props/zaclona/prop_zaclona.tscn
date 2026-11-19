@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/props/zaclona/prop_zaclona.gd" id="1_8axfl"]
+
+[node name="Zaclona" type="Area2D" unique_id=557905837]
+input_pickable = false
+script = ExtResource("1_8axfl")
+script_name = "Zaclona"
+description = "Zaclona"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=7599305]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1357978675]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=171619497]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1538713884]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

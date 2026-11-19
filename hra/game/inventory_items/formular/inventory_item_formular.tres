@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/formular/inventory_item_formular_state.gd" id="1_w02ot"]
+
+[resource]
+resource_name = "Formular"
+script = ExtResource("1_w02ot")
+script_name = "Formular"
+scene = "res://game/inventory_items/formular/inventory_item_formular.tscn"

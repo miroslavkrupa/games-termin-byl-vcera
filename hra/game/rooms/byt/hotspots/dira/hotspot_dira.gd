@@ -1,6 +1,8 @@
 # @popochiu-docs-ignore-class
 @tool
 extends PopochiuHotspot
+
+const SkokRudy := preload("res://game/spolecne/skok_rudy.gd")
 # Díra ve zdi (prototyp byt.dira, P1.0): východ skluzem na suť na náměstí, jen jednou a jen
 # s kávou, knihou a dekretem. Přistání a další úvod jsou v místnosti Namesti.
 
@@ -19,21 +21,48 @@ func _on_click() -> void:
 		return
 	G.block()
 	await C.player.say("ch1_byt_dira_pouzit")
-	# Skluz: Ruda zmizí v díře („Jůůů…“) a místnost se přepne na náměstí
-	var t := create_tween().set_parallel()
-	t.tween_method(_skok.bind(C.player.position, C.player.scale), 0.0, 1.0, 0.7) \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	t.tween_property(C.player, "modulate:a", 0.0, 0.3).set_delay(0.45)
-	await C.player.say("ch1_byt_skluz")
+	await _skok_dirou()
 	R.goto_room("Namesti")
 
 
-# Skok do díry obloukem: nahoru a dopředu, postava se přitom zmenšuje a naklání (k = 0–1).
-# Natočení a velikost vrátí náměstí při přistání.
-func _skok(k: float, odkud: Vector2, meritko: Vector2) -> void:
-	C.player.position = odkud + Vector2(60.0 * k, -230.0 * k + 110.0 * k * k)
-	C.player.scale = meritko * lerpf(1.0, 0.6, k)
-	C.player.rotation = 0.5 * k
+# Skok dírou: nápřah jako plavec na bloku, pak let šipkou obloukem do díry, kde Ruda zmizí
+# („Jůůů…“). Hráčova postava je po tu dobu neviditelná; velikost a natočení jí vrátí náměstí.
+func _skok_dirou() -> void:
+	var odkud: Vector2 = C.player.position
+	var figura := SkokRudy.nova("naprah", C.player.scale.y)
+	figura.position = odkud
+	R.current.add_child(figura)
+	C.player.modulate.a = 0.0
+	var zaklad: Vector2 = figura.scale
+	# nápřah: přidřepnutí a krátké zhoupnutí
+	var napr := create_tween()
+	napr.tween_property(figura, "scale", zaklad * Vector2(1.06, 0.9), 0.28) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	napr.tween_property(figura, "scale", zaklad * Vector2(0.96, 1.05), 0.12)
+	await napr.finished
+	# let: šipkou nahoru k díře, v díře se zmenší a zmizí
+	figura.nastav("let")
+	figura.scale = zaklad
+	Zvuk.efekt("skluz")
+	var let := create_tween().set_parallel()
+	let.tween_method(_let.bind(figura, odkud, zaklad), 0.0, 1.0, 0.85) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	let.tween_property(figura, "modulate:a", 0.0, 0.22).set_delay(0.63)
+	await C.player.say("ch1_byt_skluz")
+	if let.is_running():
+		await let.finished
+	figura.queue_free()
+
+
+# Dráha letu (k = 0–1): od chodidel obloukem doprava nahoru do středu díry; cestou se figura
+# napřímí do vodorovna a ke konci se vzdaluje (zmenšuje)
+func _let(k: float, figura: Sprite2D, odkud: Vector2, zaklad: Vector2) -> void:
+	var cil := Vector2(1010, 470)
+	var vrchol := Vector2(lerpf(odkud.x, cil.x, 0.45), 250)
+	figura.position = odkud.lerp(vrchol, k).lerp(vrchol.lerp(cil, k), k)
+	figura.rotation = lerpf(-0.55, 0.3, k)
+	figura.scale = zaklad * lerpf(1.0, 0.5, smoothstep(0.55, 1.0, k))
+
 
 
 func _on_right_click() -> void:

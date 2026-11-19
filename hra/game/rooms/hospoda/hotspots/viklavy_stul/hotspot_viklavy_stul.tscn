@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/hospoda/hotspots/viklavy_stul/hotspot_viklavy_stul.gd" id="1_4qcs1"]
+
+[node name="ViklavyStul" type="Area2D" unique_id=2001904829]
+script = ExtResource("1_4qcs1")
+script_name = "ViklavyStul"
+description = "ch2_hs_viklavy_stul"
+cursor = 1
+interaction_polygon = PackedVector2Array(640, 590, 810, 590, 810, 710, 640, 710)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1516367565]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

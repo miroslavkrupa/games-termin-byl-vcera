@@ -25,14 +25,15 @@ pod ikonou v horní liště.
 | `addons/popochiu/` | doplněk Popochiu (neupravovat, při aktualizaci se přepíše) |
 | `grafika/mistnosti/` | pozadí místností (kopie schválených vzorků z `docs/styl/vzorky/`) |
 | `grafika/postavy/` | postavy vyříznuté z referenčních listů, s průhledným pozadím |
-| `texty/` | tabulka řetězců CS/EN |
+| `texty/` | tabulka řetězců CS/EN; `mluvci.json` (kdo říká kterou repliku, píše `nastroje/mluvci.py`) |
 | `nastroje/` | pomocné skripty |
 | `game/` | místnosti, postavy a předměty Popochiu (vytvoří průvodce nastavením) |
-| `game/minihry/` | minihry jako překryvná okna (řazení kartotéky, M01–M03) |
+| `game/minihry/` | minihry jako překryvná okna (řazení kartotéky, M01–M03; kapitola 2: slon M04, tabule R2.2, krabice M07, mapa M06) |
+| `game/kapitola2/` | logika kapitoly 2: autoload `K2` (`k2.gd`), obsluhy společných místností a kandidátů, společné skripty míst, postav, předmětů a oken (D100) |
 | `game/obrazovky/` | hlavní menu, karty, konec kapitoly, titulky, ukládání a nová hra (`ramec.gd`) |
 | `game/spolecne/` | skripty sdílené postavami (kostra, stín) |
 | `grafika/predmety/` | ikony předmětů 128 px |
-| `grafika/skici/` | zástupná grafika jako SVG skici v paletě stylové bible |
+| `grafika/skici/` | zástupná grafika v paletě stylové bible (kapitola 2: obrázky kreslí `tools/grafika/skici_kap2.py`) |
 
 ## Nástroje
 
@@ -56,6 +57,13 @@ godot --path hra -- snimek=/tmp/snimek.png jazyk=en cekej=3 akce=DvereRadnice:po
 Ladicí běh menu přeskočí a začne na náměstí. Další parametry (výchozí místnost, příznaky,
 předměty, klepnutí do miniher, ukládání a načítání, úvod přes `start=Byt`, výpis stavů) popisuje
 hlavička `nastroje/ladeni.gd`.
+
+Hraní rovnou od kapitoly 2 (bez snímku, se stavem kapitoly 1 podle průchodu; `spatna` místo
+`dobra` dá špatně dohranou kapitolu 1, `uvod=0` přeskočí úvodní scénu):
+
+```bash
+godot --path hra -- kapitola2=dobra
+```
 
 Automatický průchod kapitolou 1 od nové hry po konec, nejkratší cestou i ve variantách
 z průchodu kapitoly. Hra běží bez okna a zrychleně, trvá to asi čtyři minuty. Kroky a jejich

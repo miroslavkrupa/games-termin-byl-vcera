@@ -24,16 +24,16 @@ Formát: `č. scéna · kdo · akce → výsledek · příznak`. Akce: *prohléd
 11. S3 · Ruda · mluv Lumír → „94/017“ → vstup · archiv_navstiven
 12. S3 · Ruda · použij Kartotéka → lístek Modernizace výtahu, krabice č. 87/3
 13. S3 · Ruda · mluv Lumír → „Krabici 87/3, prosím.“ → tlačítko „2“
-14. S3 · Ruda · prohlédni Lumírova kniha → skutečná data zahájení
-15. S3 · Ruda · použij Kartotéka → seřadit 5 lístků podle knihy → Lumír vydá přílohu: původní zadání
+14. S3 · Ruda · použij Lumírova kniha → první zápis most, poslední kašna (D99)
+15. S3 · Ruda · použij Kartotéka → seřadit 6 lístků od příčiny k následku (D99) → Lumír vydá přílohu: původní zadání
 16. S3 · Ruda · použij Kávové pero na Lumír → výpůjčka z krabičky Poučení → karta poučení
 17. S3 · Ruda · vezmi Mapník → katastrální mapa
 18. S3 · Ruda · jdi Schody → S2
 19. S2 · Ruda · použij Tlačítko „2“ na Výtah → výtah do 2. patra → S4
 20. S4 · Ruda · mluv Starosta → M03 Souboj argumenty, dobré repliky (zadání, karta, kritéria) → 4–5 vyhraných kol z 5 → podpis sponzora, termín 30 dní · c1_slib_vseho=0
 21. S4 · Ruda · použij Výtah → 1½ → S5
-22. S5 · Ruda · použij Stůl pro žadatele → Pembok: „Nejdřív si nakresli, kdo tu velí.“ → M02, babička umístěna podle mapy · c1_babicka=odhalena (bez návštěvy S6 na konci `prehlizena`)
-23. S5 · Ruda · použij Stůl pro žadatele → M01 Charter z trosek (cíl, termín, kritéria) → charter · c1_charter_kvalita=3
+22. S5 · Ruda · použij Stůl pro žadatele → Pembok: „Nejdřív si nakresli, kdo tu velí.“ → M02 (7 karet, zápisník, Pembokovy komentáře; D99), babička umístěna podle mapy · c1_babicka=odhalena (bez návštěvy S6 na konci `prehlizena`)
+23. S5 · Ruda · použij Stůl pro žadatele → M01 Charter z trosek (cíl, termín, kritéria; papír se dává přečíst, D99) → charter · c1_charter_kvalita=3
 24. S5 · Ruda · použij Fronta na frontu → Ruda čeká, Framework nabízí „frontu 2.0“
 25. S3 · Bára · prohlédni Hluboký regál → „Zvenku je delší.“
 26. S3 · Bára · použij Metr na Hluboký regál → skrytá přihrádka → seznam pasažérů · c1_seznam_pasazeru

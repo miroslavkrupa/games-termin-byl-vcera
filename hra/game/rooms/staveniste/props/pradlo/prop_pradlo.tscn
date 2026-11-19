@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/rooms/staveniste/props/pradlo/prop_pradlo.gd" id="1_pieau"]
+
+[node name="Pradlo" type="Area2D" unique_id=417758711]
+input_pickable = false
+script = ExtResource("1_pieau")
+script_name = "Pradlo"
+description = "Pradlo"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=978775336]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2088348867]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=341592381]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1045921175]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

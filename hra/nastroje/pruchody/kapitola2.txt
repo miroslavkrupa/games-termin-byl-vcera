@@ -1,0 +1,216 @@
+# Kapitola 2: automatický průchod podle docs/kapitoly/02-pruchod.md (formát v README.md vedle).
+# zaklad je nejkratší cesta a napřed odehraje celou kapitolu 1 (její varianta B: Bára vyslechnutá,
+# babička spojenkyně, modré razítko), takže ověřuje i přenos stavu a tlačítko Pokračovat kapitolou 2.
+# Ostatní varianty začínají rovnou kapitolou 2 se stavem podle průchodu (krok kapitola2):
+# S špatná kapitola 1 (nesmysly na tabuli, formulář, fáze 2, obálka na úsměv, „železo k Rudovi“);
+# A Gantt na všechno; B krabice na všechno; D kotva „dva dny“; E tým z kamarádů;
+# I přeskočené minihry. Čísla v poznámkách jsou kroky průchodu.
+varianty zaklad S A B D E I
+
+vloz kapitola1 B                                                         @zaklad
+klepni ui_dal; ui_pokracovat_kapitolou                                   @zaklad
+kapitola2 dobra                                                          @A,B,D,E,I
+kapitola2 spatna                                                         @S
+mistnost Namesti
+priznak kapitola=2,dny=27,k2_uvod=1
+ma Pembok,Kava,Klic
+ma KavovePero                                                            @!S
+ma Propiska                                                              @S
+nema Dekret,Papir
+# stav přenesený z odehrané kapitoly 1
+priznak c1_bara_vyslechnuta=3,c1_babicka=spojenec,c1_razitko=poduska,c1_faze2=0,c1_charter_kvalita=3     @zaklad
+nevidi Bara,Kocour
+vidi Obyvatele,PanZmena
+
+# S1 → S4 hospoda: křída, tácky, zkoušky a výběr čtyř (2–8)
+akce UliceHospoda:pouzit
+mistnost Hospoda
+akce TabuleOdhad:pouzit,Vycep:pouzit
+ma Kreda,Tacky
+akce Pepa:pouzit
+volby Zkouska,Tym,Konec
+akce Vera:pouzit
+volby Zkouska,Tym,Konec
+akce Norbert:pouzit                                                      @!E
+volby Zkouska,Tema,Tym,Konec                                             @!E
+akce Klara:pouzit                                                        @!E
+volby Zkouska,Tema,Tym,Konec                                             @!E
+akce Zdenda:pouzit
+# pátého už Ruda nevezme („Čtyři. Víc lidí jen víc porad.“)
+volby Tym,Konec                                                          @!E
+# E: tým z kamarádů, Zdenda a Kryštof místo Norberta a Kláry; Zdenda prozradí, kdo má průkaz na jeřáb
+volby Tema,Tym,Konec                                                     @E
+akce Krystof:pouzit                                                      @E
+volby Zkouska,Tym,Konec                                                  @E
+priznak k2_kandidati=pepa-vera-norbert-klara                             @!E
+priznak k2_kandidati=pepa-vera-zdenda-krystof,k2_vratny_stopa=1          @E
+# tým jde potvrdit až po hangáru (K2)
+akce Dvere:pouzit
+mistnost Namesti
+priznak k2_tym_potvrzen=0
+
+# S1 → S2 staveniště: klíč, slon, M04 (9–11)
+akce Ulicka:pouzit
+mistnost Staveniste
+vidi Kocour
+akce Lano:prohlednout,Plot:pouzit
+ma Buchta                                                                @!S
+nema Buchta                                                              @S
+akce Brana:pouzit
+pouzij Klic:Brana
+priznak k2_slon_videl=1
+akce Slon:prohlednout,Slon:pouzit
+pouzij Kreda:Slon
+# velký kus slon odmítne; pak všech deset kusů kamenné půlky a z mlžné jen nejbližší kousky
+klepni ch2_m04_kus_rampa_cela; ch2_m04_kus_draha; ch2_m04_kus_pilire; ch2_m04_kus_plosina; ch2_m04_kus_kostra; ch2_m04_kus_plast; ch2_m04_kus_poklopy; ch2_m04_kus_motory; ch2_m04_kus_nadrze; ch2_m04_kus_pojistky; ch2_m04_kus_vypnuti     @!I,S
+klepni ch2_m04_mlha_rizeni_daleko; ch2_m04_mlha_rizeni_blizko; ch2_m04_mlha_aplikace_blizko; ch2_m04_mlha_nastup_blizko; ch2_m04_mlha_interier_blizko; ui_m04_odvezte     @!I,S
+# S: jedna mezera (chybí nádrže) a jeden překryv (pilíře a motory)
+klepni ch2_m04_kus_draha; ch2_m04_kus_pilire; ch2_m04_kus_plosina; ch2_m04_kus_kostra; ch2_m04_kus_plast; ch2_m04_kus_poklopy; ch2_m04_kus_motory; ch2_m04_kus_pilire_motory; ch2_m04_kus_pojistky; ch2_m04_kus_vypnuti; ui_m04_odvezte     @S
+# I: přeskočení, Pembok naporcuje slona „tak nějak“
+klepni ui_preskocit                                                      @I
+priznak c2_rozpad=0                                                      @!I,S
+priznak c2_rozpad=2                                                      @S
+priznak c2_rozpad=3                                                      @I
+priznak k2_m04_hotovo=1
+nema Kreda,Klic
+akce Brana:pouzit
+mistnost Hangar
+
+# S3 hangár: Gantt na stěně, krabice, lístky krysy a úsměv (12–15)
+vidi Bara,Predseda
+nevidi Framework
+priznak k2_hangar_videl=1
+# S: Předseda kvůli hnědému razítku rovnou předá formulář (P2.6)
+ma Formular                                                              @S
+nema Formular                                                            @!S
+akce Kokpit:pouzit
+ma Krabice,Obalka
+akce Kabely:prohlednout,Predseda:prohlednout
+priznak k2_listky=krysy-usmev
+# se dvěma lístky krabice otevřít nejde; tabule bez týmu taky ne, ale přijde Framework
+akce Stul:pouzit
+akce Tabule:pouzit
+vidi Framework
+priznak k2_r22_hotovo=0,k2_m07_hotovo=0
+akce Bara:pouzit
+volby Cesta,Tym,Konec
+akce Kalendar:pouzit                                                     @S
+ma ListKalendare                                                         @S
+akce Brana:pouzit
+mistnost Staveniste
+# lístek lano (17) a zpět do hospody (18)
+akce Lano:prohlednout
+priznak k2_listky=krysy-usmev-lano
+akce Ulicka:pouzit
+mistnost Namesti
+akce UliceHospoda:pouzit
+mistnost Hospoda
+
+# R2.1 potvrzení týmu u dveří (19–20)
+akce Dvere:pouzit
+volby Plati
+priznak k2_tym_potvrzen=1,c2_tym=vera-pepa-norbert-klara,c2_tym_pokryti=3     @!E
+priznak k2_tym_potvrzen=1,c2_tym=vera-pepa-zdenda-krystof,c2_tym_pokryti=2    @E
+mistnost Hospoda
+# P2.3: štamgasti kotví „dva dny“ (21); tácky jen týmu (22)
+akce Sazky:pouzit
+volby Vsichni,Ne                                                         @!D
+# D: Ruda kotvu přijme
+volby Kotva                                                              @D
+pouzij Tacky:Stamgasti                                                   @!D
+pouzij Tacky:Zdenda                                                      @!D,E
+pouzij Tacky:Norbert                                                     @E
+pouzij Tacky:Vera,Tacky:Pepa,Tacky:Norbert,Tacky:Klara                   @!D,E
+pouzij Tacky:Vera,Tacky:Pepa,Tacky:Zdenda,Tacky:Krystof                  @E
+priznak c2_odhad=realny                                                  @!D
+priznak c2_odhad=kotva                                                   @D
+ma Odhad
+nema Tacky
+# S: formulář podepíšou tři z týmu (P2.6); Zdenda v týmu není
+pouzij Formular:Zdenda,Formular:Vera,Formular:Pepa,Formular:Norbert      @S
+priznak k2_formular_podepsan=1                                           @S
+akce Dvere:pouzit
+mistnost Namesti
+akce Ulicka:pouzit
+akce Brana:pouzit
+mistnost Hangar
+
+# tým přišel z hospody (23), tabule R2.2 (24–25)
+vidi Vera,Pepa
+vidi Norbert,Klara                                                       @!E
+vidi Zdenda,Krystof                                                      @E
+akce Tabule:pouzit
+# část po části: rampa napřed omylem k Báře, Věra namítne a magnet se vrátí doprostřed
+klepni ui_tabule_rozdelit; ch2_magnet_rampa; pole:bara; ch2_magnet_trup; pole:ruda; ch2_magnet_pohon; pole:ruda; ch2_magnet_bezpecnost; pole:ruda; ch2_magnet_rizeni; pole:bara; ch2_magnet_aplikace; pole:bara; ch2_magnet_nastup; pole:bara; ch2_magnet_interier; pole:bara; ui_tabule_potvrdit     @zaklad,D,E,I
+klepni ch2_magnet_rampa; pole:ruda; ui_tabule_potvrdit                   @zaklad,D,E,I
+# S: „železo k Rudovi, software k Báře“ (výjimky obráceně) a nesmysly od starosty; fontána
+# napřed zůstane na tabuli a Pembok ji vrátí
+klepni ui_tabule_rozdelit; ch2_magnet_rampa; pole:ruda; ch2_magnet_trup; pole:ruda; ch2_magnet_pohon; pole:ruda; ch2_magnet_interier; pole:ruda; ch2_magnet_rizeni; pole:bara; ch2_magnet_aplikace; pole:bara; ch2_magnet_nastup; pole:bara; ch2_magnet_bezpecnost; pole:bara; ch2_magnet_fontana; pole:ruda; ch2_magnet_bazen; pole:pryc; ch2_magnet_terasa; pole:pryc; ui_tabule_potvrdit     @S
+klepni ch2_magnet_fontana; pole:pryc; ui_tabule_potvrdit                 @S
+# A: nechat Gantt na všechno; B: Frameworkova krabice
+klepni ui_tabule_nechat                                                  @A
+klepni ui_tabule_krabice                                                 @B
+priznak c2_rozdeleni=povaha,c2_vyjimky=2,c2_bezpecnost=ruda,c2_interier=bara     @zaklad,D,E,I
+priznak c2_rozdeleni=povaha,c2_vyjimky=0,c2_bezpecnost=bara,c2_interier=ruda     @S
+priznak c2_rozdeleni=gantt,c2_vyjimky=0                                  @A
+priznak c2_rozdeleni=krabice,c2_vyjimky=0                                @B
+priznak k2_r22_hotovo=1
+nevidi Predseda,Framework
+# M07: obálka na jeden lístek (26)
+pouzij Krabice:Stul
+klepni ch2_m07_listek_lano; ui_m07_obalka                                @zaklad,D,E,I
+klepni ch2_m07_listek_usmev; ui_m07_obalka                               @S
+klepni ch2_m07_listek_krysy; ui_m07_obalka                               @A,B
+priznak c2_riziko_predem=lano                                            @zaklad,D,E,I
+priznak c2_riziko_predem=usmev                                           @S
+priznak c2_riziko_predem=krysy                                           @A,B
+priznak c2_rizika_zapsana=krysy-usmev-lano,k2_m07_hotovo=1
+nema Obalka
+akce ZadniVrata:pouzit
+mistnost MlznaPlan
+
+# S5 Mlžná pláň: M06 s Bárou (27–28)
+vidi Bara
+akce Kamen:pouzit
+# napřed chyba (mlhavý bod cesty a podrobná řeka), pak tři mosty správně
+klepni ch2_m06_cesta_trup_mlhava; ch2_m06_reka_rizeni_podrobna; ui_m06_mlha     @zaklad,E
+klepni ch2_m06_cesta_trup; ch2_m06_reka_rizeni_hruba; ui_m06_mlha; ch2_m06_cesta_rampa; ch2_m06_reka_nastup_hruba; ui_m06_mlha; ch2_m06_cesta_podpis; ch2_m06_reka_aplikace_hruba; ui_m06_mlha     @zaklad,E,D,S
+# A: Gantt na všechno, řeka na mapě není; B: krabice na všechno, cesta nemá pevné body
+klepni ch2_m06_cesta_trup; ui_m06_mlha; ch2_m06_cesta_rampa; ui_m06_mlha; ch2_m06_cesta_podpis; ui_m06_mlha     @A
+klepni ch2_m06_cesta_trup_mlhava; ch2_m06_reka_rizeni_hruba; ui_m06_mlha; ch2_m06_cesta_rampa_mlhava; ch2_m06_reka_nastup_hruba; ui_m06_mlha; ch2_m06_cesta_podpis_mlhava; ch2_m06_reka_aplikace_hruba; ui_m06_mlha     @B
+# I: přeskočení, Pembok nakreslí rovnou čáru
+klepni ui_preskocit                                                      @I
+priznak c2_mosty=trup-nastup-start                                       @zaklad,E
+# D: kotva, most u nástupu nemá pevný bod; S: bezpečnostní systém v řece nestihne podpis
+priznak c2_mosty=trup-start                                              @D
+priznak c2_mosty=trup-nastup                                             @S
+priznak c2_mosty=start                                                   @A,B,I
+priznak k2_m06_hotovo=1
+ma PlanCesty
+akce ZadniVrata:pouzit
+mistnost Hangar
+akce Brana:pouzit
+akce Ulicka:pouzit
+mistnost Namesti
+
+# S6 Komise: razítko na plán (30–31) a konec kapitoly (32)
+akce Pembok:pouzit
+akce DvereRadnice:pouzit
+mistnost Komise
+nevidi Framework
+akce Predseda:pouzit
+volby Mosty,Plan                                                         @!S
+# S: formulář, pak fáze 2 za start; ústně odmítnout nejde, zastaví ji list „Den dopadu“
+volby Plan                                                               @S
+priznak k2_formular_odevzdan=1,k2_faze_pozadovana=1,k2_plan_orazitkovan=0     @S
+nema Formular                                                            @S
+akce Predseda:pouzit                                                     @S
+volby Faze,Konec                                                         @S
+pouzij ListKalendare:Predseda                                            @S
+konec2 tym_3,povaha,lano,odhad_realny,mosty                              @zaklad
+konec2 tym_3,povaha_zelezo,usmev,odhad_realny,mosty                      @S
+konec2 tym_3,gantt,krysy,odhad_realny,mosty_malo                         @A
+konec2 tym_3,krabice,krysy,odhad_realny,mosty_malo                       @B
+konec2 tym_3,povaha,lano,odhad_kotva,mosty                               @D
+konec2 tym_mezera,povaha,lano,odhad_realny,mosty                         @E
+konec2 tym_3,povaha,lano,odhad_realny,mosty_malo                         @I
