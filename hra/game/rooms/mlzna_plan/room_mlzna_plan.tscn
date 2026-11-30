@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/rooms/mlzna_plan/room_mlzna_plan.gd" id="1_vahon"]
 [ext_resource type="PackedScene" path="res://game/rooms/mlzna_plan/props/background/prop_background.tscn" id="2_onre6"]
 [ext_resource type="PackedScene" path="res://game/rooms/mlzna_plan/walkable_areas/podlaha/walkable_area_podlaha.tscn" id="2_t8u60"]
-[ext_resource type="Texture2D" path="res://grafika/skici/mlzna_plan.png" id="3_t8u60"]
+[ext_resource type="Texture2D" path="res://grafika/mistnosti/mlzna_plan.png" id="3_t8u60"]
 [ext_resource type="PackedScene" path="res://game/rooms/mlzna_plan/hotspots/mlha/hotspot_mlha.tscn" id="5_4bp65"]
 [ext_resource type="PackedScene" path="res://game/rooms/mlzna_plan/regions/hloubka/region_hloubka.tscn" id="5_axb7r"]
 [ext_resource type="PackedScene" path="res://game/rooms/mlzna_plan/hotspots/zadni_vrata/hotspot_zadni_vrata.tscn" id="6_apcqi"]
@@ -29,23 +29,23 @@ texture = ExtResource("3_t8u60")
 [node name="Hotspots" type="Node2D" parent="." unique_id=1526378710]
 
 [node name="Mlha" parent="Hotspots" unique_id=267482416 instance=ExtResource("5_4bp65")]
-walk_to_point = Vector2(900, 820)
+walk_to_point = Vector2(1230, 835)
 
 [node name="ZadniVrata" parent="Hotspots" unique_id=493781543 instance=ExtResource("6_apcqi")]
-walk_to_point = Vector2(190, 860)
+walk_to_point = Vector2(140, 820)
 
 [node name="Rozcestnik" parent="Hotspots" unique_id=1831774760 instance=ExtResource("7_heyjg")]
-walk_to_point = Vector2(355, 850)
+walk_to_point = Vector2(405, 828)
 
 [node name="Kamen" parent="Hotspots" unique_id=60169296 instance=ExtResource("8_xcfam")]
-walk_to_point = Vector2(780, 870)
+walk_to_point = Vector2(820, 842)
 
 [node name="Regions" type="Node2D" parent="." unique_id=2094727839]
 
 [node name="Hloubka" parent="Regions" unique_id=310728725 instance=ExtResource("5_axb7r")]
 scaling = true
-scale_top = 0.3
-scale_bottom = 0.56
+scale_top = 0.26
+scale_bottom = 0.4
 
 [node name="Markers" type="Node2D" parent="." unique_id=207629539]
 

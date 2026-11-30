@@ -7,7 +7,7 @@ script = ExtResource("1_7uqbs")
 script_name = "Brana"
 description = "ch2_hs_brana"
 cursor = 1
-interaction_polygon = PackedVector2Array(-820, 300, -400, 300, -400, 780, -820, 780)
+interaction_polygon = PackedVector2Array(-568, 410, -168, 410, -168, 825, -568, 825)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=528437094]
 visible = false

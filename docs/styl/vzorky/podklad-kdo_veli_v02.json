@@ -1,0 +1,14 @@
+{
+  "id": "podklad-kdo_veli",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: a classic old school blackboard in a crooked wooden frame: a dark grey-green slate surface with only very faint chalk dust and eraser wipe marks. Along the bottom of the frame runs a narrow wooden ledge with three pieces of chalk (white, yellow and rust), a felt blackboard eraser and a little chalk dust lying on it. A small wet sponge hangs on a string from a nail on the right side of the frame. The whole large slate surface is empty.\nThe prop is seen exactly from the front, completely flat, with no perspective and not tilted. It fills almost the whole image as one big upright rectangle-like shape about 1440 pixels wide and 940 pixels high, with only a narrow margin of background around it. Its large inner area is EMPTY, plain, dark and evenly lit, with only a very subtle texture: game text and buttons will be placed there later, so there must be no drawings, no lines, no objects, no stains and no shadows inside it. All decoration sits only where described. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0663
+}

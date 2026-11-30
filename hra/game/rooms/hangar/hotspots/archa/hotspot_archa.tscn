@@ -7,7 +7,7 @@ script = ExtResource("1_xcoc3")
 script_name = "Archa"
 description = "ch2_hs_archa"
 cursor = 1
-interaction_polygon = PackedVector2Array(420, 170, 1020, 170, 1020, 650, 420, 650)
+interaction_polygon = PackedVector2Array(416, 335, 1081, 335, 1081, 700, 416, 700)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1227059655]
 visible = false

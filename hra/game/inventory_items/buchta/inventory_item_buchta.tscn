@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game/inventory_items/buchta/inventory_item_buchta.gd" id="1_p125x"]
 
-[ext_resource type="Texture2D" path="res://grafika/skici/predmet_buchta.png" id="2_ikona"]
+[ext_resource type="Texture2D" path="res://grafika/predmety/buchta.png" id="2_ikona"]
 
 [node name="ItemBuchta" type="TextureRect" unique_id=861191445]
 texture = ExtResource("2_ikona")

@@ -7,7 +7,7 @@ script = ExtResource("1_wt16y")
 script_name = "Kabely"
 description = "ch2_hs_kabely"
 cursor = 1
-interaction_polygon = PackedVector2Array(520, 655, 780, 655, 780, 725, 520, 725)
+interaction_polygon = PackedVector2Array(581, 690, 761, 690, 761, 762, 581, 762)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1697016806]
 visible = false

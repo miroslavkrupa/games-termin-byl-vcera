@@ -48,8 +48,11 @@ const BARVA_TEXT := Color("3a2614")
 const BARVA_VYBER := Color("e9b52a")
 const BARVA_REZ := Color("c9743a")
 const BARVA_PETROLEJ := Color("3f7d76")
-## Odstín kolonky, ve které čtenář našel díru
-const ODSTIN_DIRA := Color(1.0, 0.8, 0.7)
+## Barva linky kolonky, ve které čtenář našel díru (násobí hnědou linku), a inkoust útržku
+const BARVA_DIRA := Color(2.6, 0.9, 0.5)
+const BARVA_INKOUST := Color("2b3f7a")
+## Šířka kolonky (tečkované linky); je pevná, aby se řádky listiny při vyplňování neposouvaly
+const SIRKA_KOLONKY := 560.0
 
 ## Útržky dostupné v této hře: id → {kolonka, dobry, slabe, klic}
 var utrzky := {}
@@ -129,8 +132,13 @@ static func dostupne_utrzky() -> Dictionary:
 
 #endregion
 
+func _exit_tree() -> void:
+	Styl.sada = ""
+
+
 #region Private ####################################################################################
 func _postav() -> void:
+	Styl.sada = "papir"
 	var koren := Control.new()
 	koren.set_anchors_preset(Control.PRESET_FULL_RECT)
 	koren.theme = load("res://game/gui/resources/gui_theme.tres")
@@ -147,35 +155,39 @@ func _postav() -> void:
 	stred.set_anchors_preset(Control.PRESET_FULL_RECT)
 	stred.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	koren.add_child(stred)
+	# Papír je listina (D104): pergamen s erbem Archy, razítkem a pečetí. Na ní jsou jen kolonky
+	# a hlas čtenáře; útržky a tlačítka leží pod ní na stole.
+	var cele := VBoxContainer.new()
+	cele.add_theme_constant_override("separation", 8)
+	cele.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stred.add_child(cele)
 	_okno = PanelContainer.new()
-	_okno.add_theme_stylebox_override("panel", _ramecek(BARVA_PAPIR, BARVA_OBRYS, 6, 22))
-	_okno.custom_minimum_size = Vector2(1400, 0)
-	stred.add_child(_okno)
+	_okno.add_theme_stylebox_override("panel", Styl.podklad("papir"))
+	_okno.custom_minimum_size = Vector2(Styl.sirka_podkladu("papir"), 0)
+	cele.add_child(_okno)
 
-	var okraj := MarginContainer.new()
-	for strana in ["left", "right", "top", "bottom"]:
-		okraj.add_theme_constant_override("margin_" + strana, 18)
-	_okno.add_child(okraj)
 	var sloupec := VBoxContainer.new()
-	sloupec.add_theme_constant_override("separation", 7)
-	okraj.add_child(sloupec)
+	sloupec.add_theme_constant_override("separation", 6)
+	_okno.add_child(sloupec)
 
-	sloupec.add_child(_popisek(tr("ch1_m01_nazev"), 40, HORIZONTAL_ALIGNMENT_CENTER))
+	# Erb je v levém horním rohu listiny, nadpis proto začíná hned nahoře
+	sloupec.add_child(_popisek(tr("ch1_m01_nazev"), 42, HORIZONTAL_ALIGNMENT_CENTER))
 	sloupec.add_child(_popisek(tr("ch1_m01_navod"), 24, HORIZONTAL_ALIGNMENT_CENTER))
 
 	# Kolonky papíru: název vlevo, místo pro útržek uprostřed, vpravo značka čtenáře
 	for id in KOLONKY:
+		# Řádky jsou užší než listina: dole po stranách je razítko a pečeť
 		var radek := HBoxContainer.new()
 		radek.add_theme_constant_override("separation", 10)
+		radek.alignment = BoxContainer.ALIGNMENT_CENTER
 		sloupec.add_child(radek)
-		var nazev := _popisek(tr("ch1_m01_kolonka_%s" % id), 26, HORIZONTAL_ALIGNMENT_RIGHT)
+		var nazev := _popisek(tr("ch1_m01_kolonka_%s" % id), 27, HORIZONTAL_ALIGNMENT_RIGHT)
 		nazev.size_flags_horizontal = Control.SIZE_FILL
-		nazev.custom_minimum_size = Vector2(330, 0)
+		nazev.custom_minimum_size = Vector2(340, 0)
 		nazev.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		radek.add_child(nazev)
 		var pole := PanelContainer.new()
-		pole.custom_minimum_size = Vector2(0, 64)
-		pole.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pole.custom_minimum_size = Vector2(SIRKA_KOLONKY, 66)
 		pole.mouse_filter = Control.MOUSE_FILTER_STOP
 		pole.gui_input.connect(_vstup_pole.bind(id))
 		radek.add_child(pole)
@@ -185,20 +197,25 @@ func _postav() -> void:
 		_pole[id] = obsah
 		var znacka := _popisek("", 22, HORIZONTAL_ALIGNMENT_LEFT)
 		znacka.size_flags_horizontal = Control.SIZE_FILL
-		znacka.custom_minimum_size = Vector2(200, 0)
+		znacka.custom_minimum_size = Vector2(150, 0)
 		znacka.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		znacka.add_theme_color_override("font_color", BARVA_REZ.darkened(0.3))
 		radek.add_child(znacka)
 		_znacky[id] = znacka
 
 	# Co čtenář říká; klepnutí větu přeskočí
+	var rec_okraj := MarginContainer.new()
+	rec_okraj.add_theme_constant_override("margin_left", 160)
+	rec_okraj.add_theme_constant_override("margin_right", 160)
+	sloupec.add_child(rec_okraj)
 	var rec_ram := PanelContainer.new()
-	rec_ram.custom_minimum_size = Vector2(0, 78)
-	rec_ram.add_theme_stylebox_override("panel", Styl.malovany("listek", Vector2(20, 6)))
+	rec_ram.custom_minimum_size = Vector2(0, 74)
+	# Hlas čtenáře se píše přímo na listinu (bez podkladu, takže prázdný není vidět)
+	rec_ram.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	rec_ram.mouse_filter = Control.MOUSE_FILTER_STOP
 	rec_ram.gui_input.connect(_vstup_rec)
-	sloupec.add_child(rec_ram)
-	_rec = _popisek("", 25, HORIZONTAL_ALIGNMENT_LEFT)
+	rec_okraj.add_child(rec_ram)
+	_rec = _popisek("", 25, HORIZONTAL_ALIGNMENT_CENTER)
 	_rec.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_rec.add_theme_color_override("font_color", BARVA_PETROLEJ.darkened(0.25))
 	_rec.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -206,11 +223,12 @@ func _postav() -> void:
 
 	# Zásobník útržků (dole); klepnutí do něj vrátí vybraný útržek z kolonky
 	var zasobnik_ram := PanelContainer.new()
-	zasobnik_ram.custom_minimum_size = Vector2(0, 120)
-	zasobnik_ram.add_theme_stylebox_override("panel", _ramecek(BARVA_PAPIR.darkened(0.06), BARVA_OBRYS, 3, 12))
+	zasobnik_ram.custom_minimum_size = Vector2(0, 112)
+	# vnitřní okraj širší než malovaný rámeček, aby útržky nepřesahovaly přes jeho hranu
+	zasobnik_ram.add_theme_stylebox_override("panel", Styl.malovany("pole", Vector2(20, 16)))
 	zasobnik_ram.mouse_filter = Control.MOUSE_FILTER_STOP
 	zasobnik_ram.gui_input.connect(_vstup_pole.bind(""))
-	sloupec.add_child(zasobnik_ram)
+	cele.add_child(zasobnik_ram)
 	_zasobnik = HFlowContainer.new()
 	_zasobnik.add_theme_constant_override("h_separation", 8)
 	_zasobnik.add_theme_constant_override("v_separation", 6)
@@ -230,10 +248,13 @@ func _postav() -> void:
 
 	var tlacitka := HBoxContainer.new()
 	tlacitka.add_theme_constant_override("separation", 16)
-	tlacitka.alignment = BoxContainer.ALIGNMENT_END
-	sloupec.add_child(tlacitka)
-	_pocet = _popisek("", 24, HORIZONTAL_ALIGNMENT_LEFT)
+	tlacitka.alignment = BoxContainer.ALIGNMENT_CENTER
+	cele.add_child(tlacitka)
+	_pocet = _popisek("", 26, HORIZONTAL_ALIGNMENT_LEFT)
 	_pocet.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_pocet.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_pocet.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_pocet.add_theme_color_override("font_color", BARVA_LISTEK)
 	tlacitka.add_child(_pocet)
 	tlacitka.add_child(_tlacitko(tr("ui_zavrit"), BARVA_REZ, _zavrit))
 	_tl_hotovo = _tlacitko(tr("ui_m01_hotovo"), BARVA_REZ, _odevzdat)
@@ -254,16 +275,33 @@ func _prekresli() -> void:
 			dite.queue_free()
 		if prirazeni.has(kolonka):
 			var id: String = prirazeni[kolonka]
+			# Útržek v kolonce je text napsaný inkoustem na lince (klepnutí ho vrátí)
 			var v := Button.new()
-			v.custom_minimum_size = Vector2(0, 50)
-			v.add_theme_font_size_override("font_size", 22)
+			v.flat = true
+			v.custom_minimum_size = Vector2(0, 44)
+			v.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			v.text = tr(utrzky[id].klic)
+			# Kolonka má pevnou šířku, aby řádek při dlouhém útržku neuskočil: dlouhý text se
+			# napíše menším písmem, a kdyby se nevešel ani tak, zkrátí se třemi tečkami
+			var velikost := 26
+			var rez: Font = _okno.get_theme_default_font()
+			while velikost > 19 and rez.get_string_size(v.text, HORIZONTAL_ALIGNMENT_LEFT, -1, velikost).x > SIRKA_KOLONKY - 24:
+				velikost -= 1
+			v.add_theme_font_size_override("font_size", velikost)
+			v.clip_text = true
+			v.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			v.pressed.connect(_vratit.bind(kolonka))
-			_obarvi(v, false, false)
+			for podklad in ["normal", "hover", "pressed", "focus"]:
+				v.add_theme_stylebox_override(podklad, StyleBoxEmpty.new())
+			for pismo in ["font_color", "font_pressed_color", "font_focus_color"]:
+				v.add_theme_color_override(pismo, BARVA_INKOUST)
+			v.add_theme_color_override("font_hover_color", BARVA_REZ.darkened(0.2))
 			obsah.add_child(v)
+		# Kolonka je tečkovaná linka jako v papírovém formuláři; s dírou zčervená
 		var dira: bool = _diry.has(kolonka)
 		(obsah.get_parent() as PanelContainer).add_theme_stylebox_override("panel",
-			Styl.malovany("pole", Vector2(12, 6), ODSTIN_DIRA if dira else Color.WHITE))
+			Styl.linka(BARVA_DIRA if dira else Color.WHITE))
 		_znacky[kolonka].text = ("✎ " + tr(_diry[kolonka])) if dira else ""
 	for id in utrzky:
 		var b: Button = _tlacitka[id]

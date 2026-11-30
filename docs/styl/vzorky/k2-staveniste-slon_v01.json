@@ -1,0 +1,14 @@
+{
+  "id": "k2-staveniste-slon",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-slon.png",
+    "tools/vzorky/predlohy/k2-staveniste-slon_znacka.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: the big sliding sheet-metal gate of the hangar is now pushed half open: its two leaves have slid a little apart, leaving a wide gap in the middle about half as wide as the whole gate, dark inside. Stuck in that gap, filling it from the ground almost to the top, stands a huge 'elephant' made entirely of thirty years of unfinished paperwork: bulging bundles of yellowed files, binders, cardboard folders and rolled blueprints tied together with string and rope into the clear shape of an elephant seen from the front, slightly turned, with a trunk made of rolled blueprints, two big ears made of open folders, and thick legs made of stacked binders. It is dusty grey-beige with a few cobwebs, comically too big for the gate. Under one ear there is one short old white chalk line. The enamel plate with the red crossed-out circle stays on the left gate leaf.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+  "cena_usd": 0.0709
+}

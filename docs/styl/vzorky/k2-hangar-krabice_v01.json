@@ -1,0 +1,14 @@
+{
+  "id": "k2-hangar-krabice",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/k2-hangar-krabice.png",
+    "tools/vzorky/predlohy/k2-hangar-krabice_znacka.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: the white magnet board on the wall is now completely hidden behind a big shiny glossy consultant's gift box hung over it on its frame: a tall rectangular box in bright corporate blue with an orange lid and a huge orange ribbon bow, a few small coloured magnet tiles and sticky notes stuck on its front in a tidy grid, and a small blank conference badge on a lanyard hanging from the bow. The box is as wide and as tall as the board.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+  "cena_usd": 0.0704
+}

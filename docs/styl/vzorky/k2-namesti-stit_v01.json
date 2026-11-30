@@ -1,0 +1,14 @@
+{
+  "id": "k2-namesti-stit",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/k2-namesti-stit.png",
+    "tools/vzorky/predlohy/k2-namesti-stit_znacka.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: fixed to the corner of the yellow house, a crooked black wrought-iron bracket now sticks out over the side street, and from it hangs on two short chains an old wooden pub sign: a rounded weathered wooden board with a painted foaming beer mug and two big white chalk tally strokes next to it. The sign is clearly visible against the house and the trees, with a bold dark outline.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+  "cena_usd": 0.0703
+}

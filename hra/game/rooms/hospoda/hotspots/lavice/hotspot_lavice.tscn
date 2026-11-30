@@ -7,7 +7,7 @@ script = ExtResource("1_lt6yo")
 script_name = "Lavice"
 description = "ch2_hs_lavice"
 cursor = 1
-interaction_polygon = PackedVector2Array(1350, 500, 1536, 500, 1536, 700, 1350, 700)
+interaction_polygon = PackedVector2Array(1349, 520, 1635, 520, 1635, 752, 1349, 752)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1159743437]
 visible = false

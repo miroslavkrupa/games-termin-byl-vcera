@@ -862,6 +862,10 @@ ch1_m02_rada_doleva,"Kartu „%s“ dej doleva. Tomu, kdo na ní je, jde o něco
 ch1_m02_hotovo,"Teď víš, s kým mluvit. A koho se ptát.",Now you know who to talk to. And who to ask.,Pembok,uznale,konec M02
 ch1_m02_hotovo_ruda,A kde jsem já?,And where am I?,Ruda,zvědavě,
 ch1_m02_hotovo_pembok,Ty to kreslíš. To stačí.,You're the one drawing it. That's enough.,Pembok,suše,
+ch1_m02_vyklad_1,"Můžou Archu zastavit a záleží jim na ní. S těmi se dohodni dřív, než komukoli cokoli slíbíš.","They can stop the Ark and they care about it. Strike a deal with them before you promise anyone anything.",Pembok,výklad,"M02: výklad kvadrantu vpravo nahoře po dokončení (D107)"
+ch1_m02_vyklad_0,"Můžou ji zastavit, ale je jim ukradená. Ty hlavně nenaštvi. Znuděný úředník je horší než kometa.","They can stop it, but they couldn't care less. Just don't upset them. A bored official is worse than a comet.",Pembok,suše,"M02: výklad kvadrantu vlevo nahoře po dokončení (D107)"
+ch1_m02_vyklad_3,"Zastavit ji nemůžou, ale záleží jim na ní. Říkej jim, co se děje. Jinak si to domyslí sami, a hůř.","They can't stop it, but they care. Tell them what's going on. Otherwise they'll fill in the gaps themselves, and worse.",Pembok,výklad,"M02: výklad kvadrantu vpravo dole po dokončení (D107)"
+ch1_m02_vyklad_2,"Nemůžou nic a je jim to jedno. Stačí občas mrknout, jestli se to nezměnilo. Lidi se mění rychleji než plány.","No power and no interest. A glance now and then will do, in case that changes. People change faster than plans.",Pembok,suše,"M02: výklad kvadrantu vlevo dole po dokončení (D107)"
 ch1_konec_ruda_1,Klíč od hangáru. Mám ho. Fáze 1 je… vlastně ještě nezačala.,"The hangar key. Got it. Phase one is... actually, it hasn't started yet.",Ruda,"hrdě, pak zaváhá","konec, krok 2 (náměstí)"
 ch1_konec_kometa,Kometa je zase o kousek větší. Já taky. Trochu.,The comet's a little bigger again. So am I. A bit.,Ruda,vzhlédne,
 ch1_konec_ruda_2,"Zítra hangár. Mám plán. Teda, budu mít plán.","Tomorrow, the hangar. I have a plan. Well, I'll have a plan.",Ruda,odhodlaně,návrat k ch1_ruda_002

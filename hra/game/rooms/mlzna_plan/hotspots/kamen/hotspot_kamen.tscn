@@ -7,7 +7,7 @@ script = ExtResource("1_jjon7")
 script_name = "Kamen"
 description = "ch2_hs_kamen"
 cursor = 1
-interaction_polygon = PackedVector2Array(640, 630, 920, 630, 920, 800, 640, 800)
+interaction_polygon = PackedVector2Array(631, 625, 1011, 625, 1011, 805, 631, 805)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=543097523]
 visible = false

@@ -1,0 +1,14 @@
+{
+  "id": "k2-hangar-kulisy",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/k2-hangar-kulisy.png",
+    "tools/vzorky/predlohy/k2-hangar-kulisy_znacka.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with four red rectangles that mark four places. Edit the first image only inside the places marked by those red rectangles: In the small marked place inside the glass cockpit dome on top of the ship: an old grey-brown cardboard shoebox with a lid, tied with a string, lies on the seat. In the marked place on the floor between the ship and the wooden table: a small knee-high heap of leftover fog, a soft white ghostly lump of mist shaped vaguely like the back half of an elephant with one stubby leg and a little tail, with two or three yellowed sheets of paper poking out of it and thin wisps of mist drifting over the floor around it. In the big marked place on the bare corrugated wall: a huge, obsessively neat Gantt chart drawn directly on the metal wall with white chalk: dozens of tiny tight horizontal rows, each with a short chalk bar, the bars stepping down diagonally from the upper left to the lower right like a long staircase, with a faint grid of vertical chalk lines and a few chalk arrows between the bars; far too many rows, only lines and bars. In the marked place on the wall directly above the white magnet board: one sheet of cream paper pinned with a red pin, with a simple ink doodle of a little ship full of many tiny stick figures.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+  "cena_usd": 0.0712
+}

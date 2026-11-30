@@ -1,0 +1,15 @@
+{
+  "id": "k2-staveniste-babicka",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-babicka.png",
+    "tools/vzorky/predlohy/k2-staveniste-babicka_znacka.png",
+    "hra/grafika/postavy/babicka_stoji/babicka_stoji.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with three red rectangles that mark three places. Edit the first image only inside the places marked by those red rectangles: In the left marked place (the clothesline between the two wooden poles): laundry now hangs on the line, fixed with wooden clothespins: a white sheet, a blue apron, a striped towel and a pair of red socks. In the small middle marked place (the top of the white picket fence): a small white plate with one big round golden-brown sweet bun dusted with sugar stands balanced on top of the fence pickets. In the right marked place (the cottage window): the grandmother from the third image leans out of the open window between the teal shutters, visible from the waist up, with her flowered headscarf, knitted cardigan and blue apron, smiling warmly and waving with one raised hand.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers",
+  "cena_usd": 0.0743
+}

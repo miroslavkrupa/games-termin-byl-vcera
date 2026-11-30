@@ -3,28 +3,28 @@
 [ext_resource type="Script" path="res://game/rooms/hangar/room_hangar.gd" id="1_08ta4"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/props/background/prop_background.tscn" id="2_0mjy8"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/walkable_areas/podlaha/walkable_area_podlaha.tscn" id="2_l7w73"]
-[ext_resource type="Texture2D" path="res://grafika/skici/hangar.png" id="3_l7w73"]
+[ext_resource type="Texture2D" path="res://grafika/mistnosti/hangar.png" id="3_l7w73"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/regions/hloubka/region_hloubka.tscn" id="5_2tvkn"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/props/gantt_na_stene/prop_gantt_na_stene.tscn" id="5_8gwnj"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/archa/hotspot_archa.tscn" id="5_xl5bo"]
-[ext_resource type="Texture2D" path="res://grafika/skici/hangar_gantt_na_stene.png" id="6_k48c7"]
+[ext_resource type="Texture2D" path="res://grafika/mistnosti/hangar_gantt_na_stene.png" id="6_k48c7"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/kokpit/hotspot_kokpit.tscn" id="6_wgkga"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/props/cil_nad_tabuli/prop_cil_nad_tabuli.tscn" id="7_kmhwk"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/zebrik/hotspot_zebrik.tscn" id="7_lg6or"]
-[ext_resource type="Texture2D" path="res://grafika/skici/hangar_cil_nad_tabuli.png" id="8_2eoyu"]
+[ext_resource type="Texture2D" path="res://grafika/mistnosti/hangar_cil_nad_tabuli.png" id="8_2eoyu"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/kabely/hotspot_kabely.tscn" id="8_4gj60"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/dilna/hotspot_dilna.tscn" id="9_rbxls"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/props/mlzna_pulka/prop_mlzna_pulka.tscn" id="9_v7ofo"]
-[ext_resource type="Texture2D" path="res://grafika/skici/hangar_mlzna_pulka.png" id="10_34r0y"]
+[ext_resource type="Texture2D" path="res://grafika/mistnosti/hangar_mlzna_pulka.png" id="10_34r0y"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/zadni_vrata/hotspot_zadni_vrata.tscn" id="10_xljt5"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/props/krabice_v_kokpitu/prop_krabice_v_kokpitu.tscn" id="11_owpgi"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/vykresy/hotspot_vykresy.tscn" id="11_wd3gc"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/gantt/hotspot_gantt.tscn" id="12_31tvw"]
-[ext_resource type="Texture2D" path="res://grafika/skici/hangar_krabice_v_kokpitu.png" id="12_at6wl"]
+[ext_resource type="Texture2D" path="res://grafika/mistnosti/hangar_krabice_v_kokpitu.png" id="12_at6wl"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/kalendar/hotspot_kalendar.tscn" id="13_jytoo"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/props/krabice_na_tabuli/prop_krabice_na_tabuli.tscn" id="13_u022y"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/stul/hotspot_stul.tscn" id="14_20peo"]
-[ext_resource type="Texture2D" path="res://grafika/skici/hangar_krabice_na_tabuli.png" id="14_y133o"]
+[ext_resource type="Texture2D" path="res://grafika/mistnosti/hangar_krabice_na_tabuli.png" id="14_y133o"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/tabule/hotspot_tabule.tscn" id="15_i0lxc"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/cil/hotspot_cil.tscn" id="16_1kffn"]
 [ext_resource type="PackedScene" path="res://game/rooms/hangar/hotspots/brana/hotspot_brana.tscn" id="17_dtwdf"]
@@ -32,7 +32,7 @@
 [node name="RoomHangar" type="Node2D" unique_id=1484551305]
 script = ExtResource("1_08ta4")
 script_name = "Hangar"
-width = 1536
+width = 2218
 height = 1024
 
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=323503054]
@@ -46,72 +46,72 @@ position = Vector2(768, 512)
 texture = ExtResource("3_l7w73")
 
 [node name="GanttNaStene" parent="Props" unique_id=300347424 instance=ExtResource("5_8gwnj")]
-position = Vector2(1150, 175)
+position = Vector2(1116, 251)
 texture = ExtResource("6_k48c7")
 
 [node name="CilNadTabuli" parent="Props" unique_id=1354699794 instance=ExtResource("7_kmhwk")]
-position = Vector2(1390, 105)
+position = Vector2(1328, 233)
 texture = ExtResource("8_2eoyu")
 
 [node name="MlznaPulka" parent="Props" unique_id=1172876293 instance=ExtResource("9_v7ofo")]
-position = Vector2(955, 620)
+position = Vector2(1019, 702)
 texture = ExtResource("10_34r0y")
 
 [node name="KrabiceVKokpitu" parent="Props" unique_id=527036319 instance=ExtResource("11_owpgi")]
-position = Vector2(515, 305)
+position = Vector2(594, 312)
 texture = ExtResource("12_at6wl")
 
 [node name="KrabiceNaTabuli" parent="Props" unique_id=1842865189 instance=ExtResource("13_u022y")]
-position = Vector2(1390, 295)
+position = Vector2(1339, 400)
 texture = ExtResource("14_y133o")
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=683095582]
 
 [node name="Archa" parent="Hotspots" unique_id=1518491840 instance=ExtResource("5_xl5bo")]
-walk_to_point = Vector2(720, 790)
+walk_to_point = Vector2(700, 810)
 
 [node name="Kokpit" parent="Hotspots" unique_id=930358939 instance=ExtResource("6_wgkga")]
-walk_to_point = Vector2(500, 780)
+walk_to_point = Vector2(520, 805)
 
 [node name="Zebrik" parent="Hotspots" unique_id=162159798 instance=ExtResource("7_lg6or")]
-walk_to_point = Vector2(835, 780)
+walk_to_point = Vector2(790, 805)
 
 [node name="Kabely" parent="Hotspots" unique_id=358102213 instance=ExtResource("8_4gj60")]
-walk_to_point = Vector2(650, 790)
+walk_to_point = Vector2(660, 810)
 
 [node name="Dilna" parent="Hotspots" unique_id=1872543941 instance=ExtResource("9_rbxls")]
-walk_to_point = Vector2(130, 900)
+walk_to_point = Vector2(-40, 795)
 
 [node name="ZadniVrata" parent="Hotspots" unique_id=1455720426 instance=ExtResource("10_xljt5")]
-walk_to_point = Vector2(205, 770)
+walk_to_point = Vector2(230, 795)
 
 [node name="Vykresy" parent="Hotspots" unique_id=1600633465 instance=ExtResource("11_wd3gc")]
-walk_to_point = Vector2(360, 770)
+walk_to_point = Vector2(390, 800)
 
 [node name="Gantt" parent="Hotspots" unique_id=1145160758 instance=ExtResource("12_31tvw")]
-walk_to_point = Vector2(1150, 780)
+walk_to_point = Vector2(1100, 800)
 
 [node name="Kalendar" parent="Hotspots" unique_id=434857913 instance=ExtResource("13_jytoo")]
-walk_to_point = Vector2(1105, 780)
+walk_to_point = Vector2(1150, 800)
 
 [node name="Stul" parent="Hotspots" unique_id=1999874366 instance=ExtResource("14_20peo")]
-walk_to_point = Vector2(1160, 800)
+walk_to_point = Vector2(1240, 810)
 
 [node name="Tabule" parent="Hotspots" unique_id=2056981724 instance=ExtResource("15_i0lxc")]
-walk_to_point = Vector2(1340, 780)
+walk_to_point = Vector2(1330, 800)
 
 [node name="Cil" parent="Hotspots" unique_id=1362739204 instance=ExtResource("16_1kffn")]
-walk_to_point = Vector2(1340, 780)
+walk_to_point = Vector2(1330, 800)
 
 [node name="Brana" parent="Hotspots" unique_id=215129194 instance=ExtResource("17_dtwdf")]
-walk_to_point = Vector2(1410, 880)
+walk_to_point = Vector2(1640, 800)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1457553337]
 
 [node name="Hloubka" parent="Regions" unique_id=1899505436 instance=ExtResource("5_2tvkn")]
 scaling = true
-scale_top = 0.3
-scale_bottom = 0.56
+scale_top = 0.26
+scale_bottom = 0.4
 
 [node name="Markers" type="Node2D" parent="." unique_id=546044637]
 

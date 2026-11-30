@@ -7,7 +7,7 @@ script = ExtResource("1_8gqsa")
 script_name = "Kokpit"
 description = "ch2_hs_kokpit"
 cursor = 1
-interaction_polygon = PackedVector2Array(440, 200, 590, 200, 590, 340, 440, 340)
+interaction_polygon = PackedVector2Array(451, 238, 661, 238, 661, 350, 451, 350)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1486026125]
 visible = false

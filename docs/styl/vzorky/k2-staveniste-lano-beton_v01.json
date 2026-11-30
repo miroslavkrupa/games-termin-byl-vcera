@@ -1,0 +1,14 @@
+{
+  "id": "k2-staveniste-lano-beton",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-lano-beton.png",
+    "tools/vzorky/predlohy/k2-staveniste-lano-beton_znacka.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with two red rectangles that mark two places. Edit the first image only inside the places marked by those red rectangles: In the left marked place (the rusty cable winch on its wooden stand): the snapped frayed cable is gone; instead the drum is wound neatly with a brand-new shiny silver steel cable, whose end hangs down with a new bright yellow crane hook; the winch itself stays the same. In the right marked place (between the back of the concrete mixer truck and the wooden shed): a short metal chute now swings out from the mouth of the teal mixing drum, and thick wet light-grey concrete flows down it into an old dented wheelbarrow standing on the ground, already heaped full of wet concrete, with a few grey splashes on the ground around it.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+  "cena_usd": 0.0706
+}

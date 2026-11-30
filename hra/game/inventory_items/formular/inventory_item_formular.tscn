@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game/inventory_items/formular/inventory_item_formular.gd" id="1_8bhe2"]
 
-[ext_resource type="Texture2D" path="res://grafika/skici/predmet_formular.png" id="2_ikona"]
+[ext_resource type="Texture2D" path="res://grafika/predmety/formular.png" id="2_ikona"]
 
 [node name="ItemFormular" type="TextureRect" unique_id=662073030]
 texture = ExtResource("2_ikona")

@@ -1,0 +1,14 @@
+{
+  "id": "ikony-c",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/zapisnik_desky.png",
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The reference images show a finished user-interface prop (a leather notebook) and a finished character from a 2D point-and-click comedy adventure game. Draw a sheet of nine inventory item icons for the same game, painted by the same hand: bold dark-brown outlines of varying weight, rich hand-painted shading with soft gradients, highlights and visible material texture (paper grain, worn leather, shiny metal, wood), warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes with character. Nine separate objects in an even grid of 3 rows of 3, each object centered in its cell, large (filling about three quarters of its cell), easy to read at small size, seen in a slightly tilted three-quarter view from above, all at a similar size, objects never touching each other, no object crossing into a neighbouring cell. Do not draw the notebook or the character from the references.\nObjects, left to right, top to bottom: 1 a short worn stick of white chalk with a little chalk dust around it; 2 a neat stack of round cardboard beer mats with a rust-coloured ring printed on the top one; 3 one round cardboard beer mat with pencil tally strokes and scribbled sums on it, and a pencil stub lying across it; 4 an old kraft-cardboard shoebox with its lid on, tied with rough string, a small label with a drawing of a shoe on its side; 5 a fat brown paper envelope with a little drawing of an umbrella on it, a few banknote corners and a coin peeking out; 6 an official form with empty boxes, three signature lines and a brown round stamp mark; 7 a single torn-off page of a tear-off wall calendar with a red top strip and a little drawing of a comet falling on it; 8 a small hand-drawn route map on parchment, partly rolled, with a dotted route line, two tiny bridges and a red cross at its end; 9 a slightly fanned stack of grey photocopies, each with the same flowing signature, held together by a big paper clip.\nFlat pure magenta (#FF00FF) background everywhere, no shadows on the background, no frames around the cells, no text, no letters, no numbers except where a digit is explicitly described,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0686
+}

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game/inventory_items/krabice/inventory_item_krabice.gd" id="1_xbgkh"]
 
-[ext_resource type="Texture2D" path="res://grafika/skici/predmet_krabice.png" id="2_ikona"]
+[ext_resource type="Texture2D" path="res://grafika/predmety/krabice.png" id="2_ikona"]
 
 [node name="ItemKrabice" type="TextureRect" unique_id=1260040184]
 texture = ExtResource("2_ikona")

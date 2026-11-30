@@ -2,12 +2,16 @@
 # rozmístí sedm karet postav do čtyř polí: nahoru ty, kdo můžou Archu zastavit, doprava ty, komu
 # na ní záleží.
 # Proč která karta kam patří, se dá vyčíst ze hry:
-#   - Rudův zápisník: po výběru karty se ukážou dvě poznámky o postavě, jedna k tomu, jestli může
-#     Archu zastavit, druhá k tomu, jestli jí na ní záleží. O postavě, se kterou Ruda nemluvil,
-#     v zápisníku nic není („O téhle postavě víš málo.“).
+#   - Rudův zápisník leží vedle tabule (vypadá jako deník projektového manažera). Zavřený je,
+#     dokud není vybrané žádné jméno; po výběru se otevře na stránce se dvěma poznámkami o postavě,
+#     jedna k tomu, jestli může Archu zastavit, druhá k tomu, jestli jí na ní záleží. O postavě,
+#     se kterou Ruda nemluvil, v něm nic není („O téhle postavě víš málo.“).
 #   - Pembokův komentář: hned po položení karty řekne, proč tam patří, nebo proč ne (hlasem,
-#     okno zůstává otevřené; text je v pruhu pod zápisníkem).
-#   - Po dokončení dostane každé pole popis, co s takovými lidmi dělat.
+#     okno zůstává otevřené; text je křídou pod křížem).
+#   - Po dokončení Pembok projde kvadranty jeden po druhém: u každého se křídou objeví, co
+#     s takovými lidmi dělat, a krátký výklad proč. Dál se jde až klepnutím (tlačítko Dál nebo
+#     kamkoli na tabuli), nic nezmizí samo.
+# Tabule má pevné rozměry: kvadranty ani nabídka jmen se s počtem jmen neposouvají (D107).
 # Babička se dá umístit jen s katastrální mapou nebo po přečtení kocourova obojku (jinak je to
 # šedá karta „Někdo pod rampou?“). Tlačítko Hotovo zkontroluje všechny karty; kdyby hráč
 # komentáře přeslechl, Pembok radí jako dřív: 1. a 2. pokus obecně, 3. a 4. ukáže kartu a osu,
@@ -19,6 +23,8 @@
 extends CanvasLayer
 
 signal zavreno
+## Hráč odklepl výklad kvadrantu (tlačítko Dál nebo klepnutí na tabuli)
+signal _dal
 
 ## Karty v pořadí zásobníku a klíče jmen
 const KARTY := ["starosta", "predseda", "babicka", "zmena", "bara", "obyvatele", "vratny"]
@@ -53,6 +59,22 @@ const BARVA_LISTEK := Color("fbf3dc")
 const BARVA_POLE := Color("eddcb4")
 const BARVA_OBRYS := Color("4a2e14")
 const BARVA_TEXT := Color("3a2614")
+const BARVA_KRIDA_ZLUTA := Color("f2d98a")
+const CARA := preload("res://grafika/gui/cara_krida.png")
+## Rudův zápisník vedle tabule: desky a stránka z deníku projektového manažera
+const DESKY := preload("res://grafika/gui/zapisnik_desky.png")
+const ZAPISNIK := preload("res://grafika/gui/zapisnik.png")
+const SIRKA_ZAPISNIKU := 330.0
+## Pravá stránka otevřeného zápisníku i s kroužky (výřez obrázku) a místo pro text na ní
+const STRANKA := Rect2(690, 0, 775, 962)
+const STRANKA_TEXT := Rect2(112, 78, 540, 700)
+## Štítek na deskách (místo pro název) v bodech obrázku desek
+const DESKY_STITEK := Rect2(215, 198, 494, 250)
+## Velikost kvadrantu a nabídky jmen: pevná, aby se tabule při přidávání jmen neposouvala
+const KVADRANT := Vector2(424, 168)
+const VYSKA_NABIDKY := 104.0
+## Pořadí, ve kterém Pembok po dokončení kvadranty vykládá (od nejdůležitějších lidí)
+const PORADI_VYKLADU := [1, 0, 3, 2]
 const BARVA_VYBER := Color("e9b52a")
 const BARVA_REZ := Color("c9743a")
 const BARVA_PETROLEJ := Color("3f7d76")
@@ -74,6 +96,10 @@ var _komentar: Label
 var _stitky: Array = []
 ## Minihra je dokončená a dobíhá závěr: karty už nejdou přesouvat
 var _konec := false
+var _desky: Control
+var _stranka: Control
+var _tlacitka_hry: Array = []
+var _tl_dal: Button
 
 
 func _init() -> void:
@@ -118,8 +144,13 @@ static func u_stolu() -> bool:
 
 #endregion
 
+func _exit_tree() -> void:
+	Styl.sada = ""
+
+
 #region Private ####################################################################################
 func _postav() -> void:
+	Styl.sada = "kdo_veli"
 	var koren := Control.new()
 	koren.set_anchors_preset(Control.PRESET_FULL_RECT)
 	koren.theme = load("res://game/gui/resources/gui_theme.tres")
@@ -136,32 +167,43 @@ func _postav() -> void:
 	stred.set_anchors_preset(Control.PRESET_FULL_RECT)
 	stred.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	koren.add_child(stred)
+	# Shora: tabule a vedle ní Rudův zápisník, pod nimi tlačítka na střed
+	var cele := VBoxContainer.new()
+	cele.add_theme_constant_override("separation", 8)
+	cele.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stred.add_child(cele)
+	var vedle := HBoxContainer.new()
+	vedle.add_theme_constant_override("separation", 14)
+	vedle.alignment = BoxContainer.ALIGNMENT_CENTER
+	vedle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cele.add_child(vedle)
+
+	# Podklad (D105): černá školní tabule; osy, kříž a jména jsou psané křídou
 	_okno = PanelContainer.new()
-	_okno.add_theme_stylebox_override("panel", _ramecek(BARVA_PAPIR, BARVA_OBRYS, 6, 22))
-	_okno.custom_minimum_size = Vector2(1340, 0)
-	stred.add_child(_okno)
-
-	var okraj := MarginContainer.new()
-	for strana in ["left", "right", "top", "bottom"]:
-		okraj.add_theme_constant_override("margin_" + strana, 24)
-	_okno.add_child(okraj)
+	_okno.add_theme_stylebox_override("panel", Styl.podklad("kdo_veli"))
+	_okno.custom_minimum_size = Vector2(Styl.sirka_podkladu("kdo_veli"), 0)
+	_okno.mouse_filter = Control.MOUSE_FILTER_STOP
+	_okno.gui_input.connect(_vstup_tabule)
+	vedle.add_child(_okno)
 	var sloupec := VBoxContainer.new()
-	sloupec.add_theme_constant_override("separation", 10)
-	okraj.add_child(sloupec)
-
-	sloupec.add_child(_popisek(tr("ch1_m02_nazev"), 44, HORIZONTAL_ALIGNMENT_CENTER))
-	sloupec.add_child(_popisek(tr("ch1_m02_navod"), 26, HORIZONTAL_ALIGNMENT_CENTER))
+	sloupec.add_theme_constant_override("separation", 6)
+	sloupec.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_okno.add_child(sloupec)
+	sloupec.add_child(_kridou(_popisek(tr("ch1_m02_nazev"), 38, HORIZONTAL_ALIGNMENT_CENTER)))
+	sloupec.add_child(_kridou(_popisek(tr("ch1_m02_navod"), 22, HORIZONTAL_ALIGNMENT_CENTER)))
 
 	# Mřížka se svislou osou vlevo (otočený popisek) a vodorovnou osou pod ní
 	var radek := HBoxContainer.new()
 	radek.add_theme_constant_override("separation", 8)
+	radek.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sloupec.add_child(radek)
 	var osa_svisla := Control.new()
 	osa_svisla.custom_minimum_size = Vector2(44, 0)
 	osa_svisla.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	osa_svisla.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	radek.add_child(osa_svisla)
 	# Popisek je otočený o čtvrt kruhu doleva: nahoru v něm míří šipka „doprava“
-	var svisly := _popisek(tr("ch1_m02_osa_vliv") + "  →", 26, HORIZONTAL_ALIGNMENT_CENTER)
+	var svisly := _kridou(_popisek(tr("ch1_m02_osa_vliv") + "  →", 26, HORIZONTAL_ALIGNMENT_CENTER), BARVA_KRIDA_ZLUTA)
 	svisly.autowrap_mode = TextServer.AUTOWRAP_OFF
 	svisly.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	svisly.rotation = -PI / 2
@@ -173,77 +215,75 @@ func _postav() -> void:
 
 	var pravy := VBoxContainer.new()
 	pravy.add_theme_constant_override("separation", 6)
-	pravy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pravy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	radek.add_child(pravy)
 	var mrizka := GridContainer.new()
 	mrizka.columns = 2
-	mrizka.add_theme_constant_override("h_separation", 8)
-	mrizka.add_theme_constant_override("v_separation", 8)
+	mrizka.add_theme_constant_override("h_separation", 26)
+	mrizka.add_theme_constant_override("v_separation", 22)
+	mrizka.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pravy.add_child(mrizka)
+	# Kvadranty odděluje jen kříž nakreslený křídou (dvě čáry přes střed mřížky)
+	mrizka.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	mrizka.draw.connect(func() -> void:
+		var v: Vector2 = mrizka.size
+		mrizka.draw_texture_rect(CARA, Rect2(0, v.y / 2 - 6, v.x, 12), true)
+		mrizka.draw_set_transform(Vector2(v.x / 2 + 6, 0), PI / 2)
+		mrizka.draw_texture_rect(CARA, Rect2(0, 0, v.y, 12), true)
+		mrizka.draw_set_transform(Vector2.ZERO, 0.0)
+	)
 	for i in POLE.size():
-		var pole := PanelContainer.new()
-		pole.custom_minimum_size = Vector2(610, 136)
-		pole.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pole.add_theme_stylebox_override("panel", _ramecek(BARVA_POLE, BARVA_OBRYS, 3, 12))
+		# Kvadrant je pevně velký (ne kontejner): jména se do něj skládají, ale jeho velikost
+		# ani poloha se tím nemění
+		var pole := Control.new()
+		pole.custom_minimum_size = KVADRANT
 		pole.mouse_filter = Control.MOUSE_FILTER_STOP
 		pole.gui_input.connect(_vstup_pole.bind(i))
 		mrizka.add_child(pole)
 		var karty := HFlowContainer.new()
-		karty.add_theme_constant_override("h_separation", 8)
-		karty.add_theme_constant_override("v_separation", 8)
+		karty.position = Vector2(8, 6)
+		karty.size = KVADRANT - Vector2(16, 12)
+		karty.add_theme_constant_override("h_separation", 4)
+		karty.add_theme_constant_override("v_separation", 0)
 		karty.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		pole.add_child(karty)
 		_pole.append(karty)
-		var stitek := _popisek(tr("ch1_m02_pole_%d" % i), 28, HORIZONTAL_ALIGNMENT_RIGHT)
+		# Co s takovými lidmi dělat: objeví se při závěrečném výkladu dole v kvadrantu
+		var stitek := _popisek(tr("ch1_m02_pole_%d" % i), 30, HORIZONTAL_ALIGNMENT_RIGHT)
 		stitek.autowrap_mode = TextServer.AUTOWRAP_OFF
-		# dole v poli, pod řadou karet
-		stitek.size_flags_vertical = Control.SIZE_SHRINK_END
-		stitek.add_theme_color_override("font_color", BARVA_PETROLEJ.darkened(0.15))
+		stitek.size = Vector2(KVADRANT.x - 16, 40)
+		stitek.position = Vector2(8, KVADRANT.y - 44)
+		stitek.add_theme_color_override("font_color", BARVA_KRIDA_ZLUTA)
 		stitek.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		stitek.visible = false
 		pole.add_child(stitek)
 		_stitky.append(stitek)
-	pravy.add_child(_popisek(tr("ch1_m02_osa_zajem") + "  →", 26, HORIZONTAL_ALIGNMENT_RIGHT))
+	pravy.add_child(_kridou(_popisek(tr("ch1_m02_osa_zajem") + "  →", 26, HORIZONTAL_ALIGNMENT_RIGHT), BARVA_KRIDA_ZLUTA))
 
-	# Rudův zápisník (co o vybrané postavě ví) a pod ním Pembokův komentář k položené kartě
-	var zapisnik := PanelContainer.new()
-	zapisnik.add_theme_stylebox_override("panel", Styl.malovany("listek", Vector2(20, 8)))
-	zapisnik.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sloupec.add_child(zapisnik)
-	var zapisy := VBoxContainer.new()
-	zapisy.add_theme_constant_override("separation", 0)
-	zapisy.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	zapisnik.add_child(zapisy)
-	_zapis_jmeno = _popisek("", 26, HORIZONTAL_ALIGNMENT_LEFT)
-	_zapis_jmeno.add_theme_color_override("font_color", BARVA_REZ.darkened(0.25))
-	zapisy.add_child(_zapis_jmeno)
-	_zapis_vliv = _popisek("", 24, HORIZONTAL_ALIGNMENT_LEFT)
-	zapisy.add_child(_zapis_vliv)
-	_zapis_zajem = _popisek("", 24, HORIZONTAL_ALIGNMENT_LEFT)
-	zapisy.add_child(_zapis_zajem)
-	_komentar = _popisek("", 25, HORIZONTAL_ALIGNMENT_LEFT)
-	_komentar.add_theme_color_override("font_color", BARVA_PETROLEJ.darkened(0.2))
-	_komentar.custom_minimum_size = Vector2(0, 64)
+	# Pembokův komentář k položené kartě a výklad kvadrantů: dva řádky křídou, pevná výška
+	_komentar = _popisek("", 24, HORIZONTAL_ALIGNMENT_LEFT)
+	_komentar.add_theme_color_override("font_color", BARVA_KRIDA_ZLUTA)
+	_komentar.custom_minimum_size = Vector2(0, 66)
 	_komentar.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_komentar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sloupec.add_child(_komentar)
-	_ukaz_zapis("")
 
-	# Zásobník karet (dole); klepnutí do něj vrátí vybranou kartu z mřížky
-	var zasobnik_ram := PanelContainer.new()
-	zasobnik_ram.custom_minimum_size = Vector2(0, 84)
-	zasobnik_ram.add_theme_stylebox_override("panel", _ramecek(BARVA_PAPIR.darkened(0.06), BARVA_OBRYS, 3, 12))
+	# Nabídka jmen (dole); klepnutí do ní vrátí vybrané jméno z mřížky. Pevná výška na dva řádky.
+	var zasobnik_ram := Control.new()
+	zasobnik_ram.custom_minimum_size = Vector2(0, VYSKA_NABIDKY)
 	zasobnik_ram.mouse_filter = Control.MOUSE_FILTER_STOP
 	zasobnik_ram.gui_input.connect(_vstup_pole.bind(-1))
 	sloupec.add_child(zasobnik_ram)
 	_zasobnik = HFlowContainer.new()
-	_zasobnik.add_theme_constant_override("h_separation", 6)
-	_zasobnik.add_theme_constant_override("v_separation", 8)
+	_zasobnik.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_zasobnik.add_theme_constant_override("h_separation", 4)
+	_zasobnik.add_theme_constant_override("v_separation", 0)
 	_zasobnik.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	zasobnik_ram.add_child(_zasobnik)
 
 	for id in KARTY:
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(0, 60)
+		b.custom_minimum_size = Vector2(0, 46)
 		b.add_theme_font_size_override("font_size", 26)
 		if id == "babicka" and not znama:
 			b.text = tr("ch1_m02_neznamy")
@@ -254,12 +294,78 @@ func _postav() -> void:
 		_karty[id] = b
 		_zasobnik.add_child(b)
 
+	# Rudův zápisník vedle tabule: zavřené desky, po výběru jména otevřená stránka s poznámkami
+	var zapisnik := Control.new()
+	var meritko_desek := SIRKA_ZAPISNIKU / DESKY.get_width()
+	zapisnik.custom_minimum_size = Vector2(SIRKA_ZAPISNIKU, DESKY.get_height() * meritko_desek)
+	zapisnik.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	zapisnik.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vedle.add_child(zapisnik)
+	_desky = Control.new()
+	_desky.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	zapisnik.add_child(_desky)
+	var obal := TextureRect.new()
+	obal.texture = DESKY
+	obal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	obal.size = zapisnik.custom_minimum_size
+	obal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_desky.add_child(obal)
+	var nazev_zapisniku := _popisek(tr("ch1_m02_zapisnik"), 27, HORIZONTAL_ALIGNMENT_CENTER)
+	nazev_zapisniku.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	nazev_zapisniku.position = DESKY_STITEK.position * meritko_desek + Vector2(6, 4)
+	nazev_zapisniku.size = DESKY_STITEK.size * meritko_desek - Vector2(12, 8)
+	nazev_zapisniku.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_desky.add_child(nazev_zapisniku)
+	_stranka = Control.new()
+	_stranka.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stranka.visible = false
+	zapisnik.add_child(_stranka)
+	var meritko_stranky := SIRKA_ZAPISNIKU / STRANKA.size.x
+	var list := TextureRect.new()
+	var vyrez := AtlasTexture.new()
+	vyrez.atlas = ZAPISNIK
+	vyrez.region = STRANKA
+	list.texture = vyrez
+	list.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	list.size = STRANKA.size * meritko_stranky
+	list.position = Vector2(0, (zapisnik.custom_minimum_size.y - list.size.y) / 2)
+	list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stranka.add_child(list)
+	var zapisy := VBoxContainer.new()
+	zapisy.add_theme_constant_override("separation", 10)
+	zapisy.position = list.position + STRANKA_TEXT.position * meritko_stranky
+	zapisy.size = STRANKA_TEXT.size * meritko_stranky
+	zapisy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stranka.add_child(zapisy)
+	_zapis_jmeno = _popisek("", 27, HORIZONTAL_ALIGNMENT_LEFT)
+	_zapis_jmeno.add_theme_color_override("font_color", BARVA_REZ.darkened(0.25))
+	zapisy.add_child(_zapis_jmeno)
+	_zapis_vliv = _popisek("", 23, HORIZONTAL_ALIGNMENT_LEFT)
+	zapisy.add_child(_zapis_vliv)
+	_zapis_zajem = _popisek("", 23, HORIZONTAL_ALIGNMENT_LEFT)
+	zapisy.add_child(_zapis_zajem)
+	_ukaz_zapis("")
+
 	var tlacitka := HBoxContainer.new()
 	tlacitka.add_theme_constant_override("separation", 16)
-	tlacitka.alignment = BoxContainer.ALIGNMENT_END
-	sloupec.add_child(tlacitka)
-	tlacitka.add_child(_tlacitko(tr("ui_zavrit"), BARVA_REZ, _zavrit))
-	tlacitka.add_child(_tlacitko(tr("ui_m02_hotovo"), BARVA_PETROLEJ, _vyhodnotit))
+	tlacitka.alignment = BoxContainer.ALIGNMENT_CENTER
+	cele.add_child(tlacitka)
+	_tlacitka_hry = [_tlacitko(tr("ui_zavrit"), BARVA_REZ, _zavrit),
+		_tlacitko(tr("ui_m02_hotovo"), BARVA_PETROLEJ, _vyhodnotit)]
+	for b: Button in _tlacitka_hry:
+		tlacitka.add_child(b)
+	# Dál: jen při závěrečném výkladu kvadrantů (místo Zavřít a Hotovo)
+	_tl_dal = _tlacitko(tr("ui_dal"), BARVA_PETROLEJ, func() -> void: _dal.emit())
+	_tl_dal.visible = false
+	tlacitka.add_child(_tl_dal)
+
+
+## Klepnutí kamkoli na tabuli při závěrečném výkladu znamená Dál
+func _vstup_tabule(udalost: InputEvent) -> void:
+	var klepnuti: bool = (udalost is InputEventMouseButton and udalost.pressed
+		and udalost.button_index == MOUSE_BUTTON_LEFT) or (udalost is InputEventScreenTouch and udalost.pressed)
+	if klepnuti and _konec:
+		_dal.emit()
 
 
 ## Přesune karty do polí podle Globals.m02_umisteni a zvýrazní vybranou
@@ -274,13 +380,20 @@ func _prekresli() -> void:
 			b.get_parent().remove_child(b)
 			cil.add_child(b)
 		var vybrana: bool = id == _vybrana
+		# Jména jsou psaná křídou přímo na tabuli; vybrané je žluté a zakroužkované
 		for stav in ["normal", "hover", "pressed", "focus", "disabled"]:
-			b.add_theme_stylebox_override(stav, _ramecek(
-				BARVA_PAPIR.darkened(0.08) if stav == "disabled" else (BARVA_LISTEK.lightened(0.3) if stav == "hover" else BARVA_LISTEK),
-				BARVA_VYBER if vybrana else BARVA_OBRYS, 6 if vybrana else 3, 10))
-		for stav in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			b.add_theme_color_override(stav, BARVA_TEXT)
-		b.add_theme_color_override("font_disabled_color", BARVA_TEXT.lightened(0.45))
+			var podklad: StyleBox = Styl.krida(Vector2(16, 6), Color(BARVA_KRIDA_ZLUTA, 0.95))
+			if not vybrana:
+				podklad = StyleBoxEmpty.new()
+				podklad.content_margin_left = 16
+				podklad.content_margin_right = 16
+				podklad.content_margin_top = 6
+				podklad.content_margin_bottom = 6
+			b.add_theme_stylebox_override(stav, podklad)
+		for stav in ["font_color", "font_pressed_color", "font_focus_color"]:
+			b.add_theme_color_override(stav, BARVA_KRIDA_ZLUTA if vybrana else Styl.KRIDA)
+		b.add_theme_color_override("font_hover_color", BARVA_KRIDA_ZLUTA)
+		b.add_theme_color_override("font_disabled_color", Color(Styl.KRIDA, 0.4))
 
 
 ## Klepnutí na kartu: vybere ji, nebo výběr zruší; zápisník ukáže, co o ní Ruda ví
@@ -306,14 +419,14 @@ func _znam(id: String) -> bool:
 	return true
 
 
-## Zápisník pro vybranou kartu; bez karty jen pokyn, jak ho otevřít
+## Zápisník vedle tabule: bez vybraného jména leží zavřený, s ním se otevře na stránce
+## s poznámkami o té postavě
 func _ukaz_zapis(id: String) -> void:
+	_desky.visible = id.is_empty()
+	_stranka.visible = not id.is_empty()
 	if id.is_empty():
-		_zapis_jmeno.text = tr("ch1_m02_zapisnik")
-		_zapis_vliv.text = tr("ch1_m02_zapisnik_prazdny")
-		_zapis_zajem.text = ""
 		return
-	_zapis_jmeno.text = "%s: %s" % [tr("ch1_m02_zapisnik"), tr(NAZVY[id])]
+	_zapis_jmeno.text = tr(NAZVY[id])
 	if _znam(id):
 		var vliv := "ch1_m02_zapis_%s_vliv" % id
 		# O babičce ví Ruda jen z dokladu, který opravdu viděl: z mapy, nebo z kocourova obojku
@@ -326,7 +439,7 @@ func _ukaz_zapis(id: String) -> void:
 		_zapis_zajem.text = ""
 
 
-## Pembokova věta do pruhu pod zápisníkem a hlasem; okno zůstává otevřené. Vrátí dobu věty.
+## Pembokova věta křídou pod křížem a hlasem; okno zůstává otevřené. Vrátí dobu věty.
 func _komentuj(klic: String) -> float:
 	_komentar.text = "%s: %s" % [tr("postava_pembok"), tr(klic)]
 	return Zvuk.rekni(klic)
@@ -401,14 +514,22 @@ func _vyhodnotit() -> void:
 		Globals.m02_babicka_upozorneni = true
 		await _pembok("ch1_m02_babicka_chybi")
 		return
-	# Hotovo: pole dostanou popis, co s takovými lidmi dělat, a Pembok to shrne
+	# Hotovo: Pembok projde kvadranty jeden po druhém. U každého se křídou objeví, co s takovými
+	# lidmi dělat, a krátký výklad proč; dál se jde až klepnutím (nic nezmizí samo).
 	_konec = true
 	Zvuk.efekt("spravne")
-	for stitek in _stitky:
-		stitek.visible = true
 	_ukaz_zapis("")
-	var doba := _komentuj("ch1_m02_hotovo")
-	await get_tree().create_timer(doba + 1.6).timeout
+	for b: Button in _tlacitka_hry:
+		b.visible = false
+	_tl_dal.visible = true
+	for i: int in PORADI_VYKLADU:
+		_stitky[i].visible = true
+		_komentuj("ch1_m02_vyklad_%d" % i)
+		await _dal
+		Zvuk.umlc()
+	_komentuj("ch1_m02_hotovo")
+	await _dal
+	Zvuk.umlc()
 	visible = false
 	await C.player.say("ch1_m02_hotovo_ruda")
 	await I.Pembok.rada("ch1_m02_hotovo_pembok")
@@ -430,6 +551,12 @@ func _zavrit() -> void:
 		return
 	Zvuk.umlc()
 	zavreno.emit()
+
+
+## Popisek psaný křídou na tabuli (bílou, osy a poznámky žlutou)
+func _kridou(l: Label, barva := Styl.KRIDA) -> Label:
+	l.add_theme_color_override("font_color", barva)
+	return l
 
 
 func _popisek(text: String, velikost: int, zarovnani: HorizontalAlignment) -> Label:

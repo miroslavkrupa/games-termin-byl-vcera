@@ -1,0 +1,14 @@
+{
+  "id": "ikony-b",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/zapisnik_desky.png",
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The reference images show a finished user-interface prop (a leather notebook) and a finished character from a 2D point-and-click comedy adventure game. Draw a sheet of nine inventory item icons for the same game, painted by the same hand: bold dark-brown outlines of varying weight, rich hand-painted shading with soft gradients, highlights and visible material texture (paper grain, worn leather, shiny metal, wood), warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes with character. Nine separate objects in an even grid of 3 rows of 3, each object centered in its cell, large (filling about three quarters of its cell), easy to read at small size, seen in a slightly tilted three-quarter view from above, all at a similar size, objects never touching each other, no object crossing into a neighbouring cell. Do not draw the notebook or the character from the references.\nObjects, left to right, top to bottom: 1 an index card with a little drawing of a stone bridge broken in the middle; 2 an old folded land registry map with coloured plots, one plot hatched in red; 3 a rubber-stamp ink pad in an open dented teal tin box, the pad dark red; 4 a sheet of official paper with a few lines, a big flowing ink signature and a red wax seal in its corner; 5 a town charter: a single sheet of yellowed parchment with an inked border, a small shield with a little rocket ship at the top, and a red wax seal with two ribbon tails (teal and rust) at the bottom corner; 6 a big old rusty iron key on an iron ring; 7 a yellow wooden folding measuring rule, folded in a zigzag, with brass joints and small tick marks; 8 a long scroll of yellowed paper with many short handwritten-looking squiggle lines, its end curled; 9 a big golden-brown sweet bun dusted with sugar on a small white plate.\nFlat pure magenta (#FF00FF) background everywhere, no shadows on the background, no frames around the cells, no text, no letters, no numbers except where a digit is explicitly described,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0685
+}

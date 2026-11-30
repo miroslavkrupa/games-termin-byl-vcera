@@ -17,13 +17,15 @@ var state: Data = load("res://game/characters/bara/character_bara.tres")
 #region Virtual ####################################################################################
 # Called when the room where this character is located has finished being added to the scene tree.
 func _nastav_animace() -> void:
-	# Chůze bokem, zepředu a zezadu (úsek za Báru, D89); stání zepředu a mluvení je schválený
+	# Chůze bokem (12 fází v pózách Rudovy chůze, D107), zepředu a zezadu (D89); stání zepředu a mluvení je schválený
 	# klidový obrázek ze scény s fázemi úst
 	vzor_sad = "res://grafika/postavy/bara_%s/"
 	vyska_postavy = 250.0
 	pomer_hlavy = 3.0
 	usta_nazev = "bara"
 	mimo_hru_klid = true
+	# Stání bokem je fáze chůze, ve které má obě nohy u země (chůze bokem má 12 fází, D107)
+	stani_bok_faze = 2
 
 
 # Jako vedlejší postava stojí Bára na místě v pevné velikosti (oblast hloubky ji nemění).

@@ -65,6 +65,23 @@ Hraní rovnou od kapitoly 2 (bez snímku, se stavem kapitoly 1 podle průchodu; 
 godot --path hra -- kapitola2=dobra
 ```
 
+Hraní od vybrané situace: hra se v okně sama zrychleně a potichu dohraje podle ověřeného
+průchodu k danému místu (otevřená minihra, příchod do místnosti, konec kapitoly) a pak ji
+převezme hráč normální rychlostí a se zvukem. Bez parametru vypíše seznam situací; `en` za
+názvem přepne jazyk, písmeno vybere jinou variantu průchodu:
+
+```bash
+sh hra/nastroje/situace.sh kartoteka
+```
+
+Hraní rovnou ve vybrané místnosti s ručně podstrčeným stavem (rychlejší, ale stav si skládáš
+sám; `komise` má připravené vše pro obě minihry, frontu, úsek za Báru i razítko, `bara` pustí
+hned úsek za Báru v archivu):
+
+```bash
+sh hra/nastroje/hraj.sh komise
+```
+
 Automatický průchod kapitolou 1 od nové hry po konec, nejkratší cestou i ve variantách
 z průchodu kapitoly. Hra běží bez okna a zrychleně, trvá to asi čtyři minuty. Kroky a jejich
 formát jsou v `nastroje/pruchody/`:

@@ -27,10 +27,17 @@ var _tl_rozdelit: Button
 var _tl_potvrdit: Button
 
 
+## Barvy lepicích lístků (násobí světlý lístek) a odstín vybraného
+const BARVY_MAGNETU := [Color("ffe873"), Color("ffb2c4"), Color("b4e6a0"), Color("a4d8f2"), Color("ffc48a")]
+const ODSTIN_VYBRANEHO := Color(1.0, 0.62, 0.2)
+
+
 func _init() -> void:
 	super()
 	nazev = "ch2_tabule_nazev"
 	navod = "ch2_tabule_navod"
+	podklad = "tabule"
+	navod_okraj = 400.0
 	_magnety.assign(CASTI)
 	if Globals.c1_slib_vseho >= 3 and not Globals.c1_mimo_rozsah:
 		_magnety.append_array(NESMYSLY)
@@ -48,14 +55,23 @@ func _obsah() -> void:
 	var sloupce := HBoxContainer.new()
 	sloupce.add_theme_constant_override("separation", 12)
 	_sloupec.add_child(sloupce)
+	# Sloupce jsou na tabuli jen oddělené čarou fixou; lístky se lepí přímo na ni
 	for id: String in ["ruda", "stred", "bara"]:
 		var nadpis: String = {"ruda": "ch2_tabule_sloupec_ruda", "stred": "ui_tabule_stred",
 			"bara": "ch2_tabule_sloupec_bara"}[id]
-		var obsah := pole(tr(nadpis), sloupce, 300)
+		if id != "ruda":
+			var cara := VSeparator.new()
+			var fixa := StyleBoxLine.new()
+			fixa.color = Styl.PETROLEJ.darkened(0.25)
+			fixa.thickness = 4
+			fixa.vertical = true
+			cara.add_theme_stylebox_override("separator", fixa)
+			sloupce.add_child(cara)
+		var obsah := pole(tr(nadpis), sloupce, 290, false)
 		_pole[id] = obsah
 		_klikaci(obsah, id)
 	if _magnety.size() > CASTI.size():
-		var pryc := pole(tr("ui_tabule_pryc"), _sloupec, 80)
+		var pryc := pole(tr("ui_tabule_pryc"), _sloupec, 80, false)
 		_pole["pryc"] = pryc
 		_klikaci(pryc, "pryc")
 
@@ -75,10 +91,17 @@ func _prekresli() -> void:
 		for dite in _pole[id].get_children():
 			_pole[id].remove_child(dite)
 			dite.queue_free()
-	for m in _magnety:
+	for i in _magnety.size():
+		var m: String = _magnety[i]
 		var b := listek(tr("ch2_magnet_%s" % m), _na_magnet.bind(m), 26)
 		b.disabled = not _rozdeluje
 		obarvi(b, m == _vybrany)
+		# Části Archy jsou barevné lepicí lístky, i dokud se nedají přesouvat
+		var odstin: Color = ODSTIN_VYBRANEHO if m == _vybrany else BARVY_MAGNETU[i % BARVY_MAGNETU.size()]
+		for stav in ["normal", "hover", "pressed", "focus", "disabled"]:
+			b.add_theme_stylebox_override(stav, Styl.malovany("listek", Vector2(16, 14),
+				odstin.lightened(0.25) if stav == "hover" else odstin))
+		b.add_theme_color_override("font_disabled_color", Styl.TEXT)
 		_pole[_kde[m]].add_child(b)
 	_tl_rozdelit.visible = not _rozdeluje
 	_tl_potvrdit.visible = _rozdeluje

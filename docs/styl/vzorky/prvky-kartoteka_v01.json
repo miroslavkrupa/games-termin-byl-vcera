@@ -1,0 +1,14 @@
+{
+  "id": "prvky-kartoteka",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "docs/styl/vzorky/prvky-miniher_v01.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The reference images show finished user-interface props from a 2D point-and-click comedy adventure game. Draw one new blank interface element for the same game in exactly the same hand-painted style: bold dark-brown outlines, flat colors with soft hand-painted shading, subtle paper texture.\nThe element: the front of one hanging file folder, seen exactly from the front, flat, not tilted, drawn very large in the middle of the image: a wide horizontal rectangle of plain off-white manila card about 1300 pixels wide and 300 pixels high with slightly rounded top corners, and on its top edge at the far left one index tab sticking up, about 330 pixels wide and 90 pixels high, with rounded corners and a blank white paper label on it. The folder is a pale off-white cream all over (it will be tinted in the game), evenly lit, with only a very subtle texture and slightly worn edges, completely blank.\nFlat pure magenta (#FF00FF) background, no shadows on the background, no text, no letters, no numbers,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0661
+}

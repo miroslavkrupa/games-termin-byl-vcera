@@ -1,0 +1,64 @@
+{
+ "Hangar": {
+  "CilNadTabuli": [
+   1328,
+   233
+  ],
+  "GanttNaStene": [
+   1116,
+   251
+  ],
+  "KrabiceNaTabuli": [
+   1339,
+   400
+  ],
+  "KrabiceVKokpitu": [
+   594,
+   312
+  ],
+  "MlznaPulka": [
+   1019,
+   702
+  ]
+ },
+ "Namesti": {
+  "StitHospody": [
+   2038,
+   436
+  ]
+ },
+ "Staveniste": {
+  "BabickaMava": [
+   1944,
+   538
+  ],
+  "Beton": [
+   1202,
+   762
+  ],
+  "BranaOtevrena": [
+   -366,
+   626
+  ],
+  "Buchta": [
+   1844,
+   702
+  ],
+  "LanoNove": [
+   685,
+   680
+  ],
+  "Pradlo": [
+   1688,
+   646
+  ],
+  "SlonVBrane": [
+   -360,
+   618
+  ],
+  "Zaclona": [
+   1948,
+   542
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "prvky-kartoteka",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "docs/styl/vzorky/prvky-miniher_v01.png"
+  ],
+  "datum": "2026-11-30",
+  "zadani": "The reference images show finished user-interface props from a 2D point-and-click comedy adventure game. Draw one new blank interface element for the same game in exactly the same hand-painted style: bold dark-brown outlines, flat colors with soft hand-painted shading, subtle paper texture.\nThe element: one hanging file folder, seen from the front and very slightly from above, drawn very large in the middle of the image so that it looks like a real, solid object with thickness: a wide horizontal rectangle of thick manila card about 1320 pixels wide and 430 pixels high. It is made of two sheets of card: the back sheet stands about 16 pixels higher than the front sheet, so along the top you see the top edge of the front sheet and above it a strip of the back sheet; both top edges have a clear thickness. A thin grey metal hanging rod runs along the top edge of the back sheet and ends in a small metal hook sticking out sideways at the far left and at the far right. On the top edge of the back sheet, starting about 220 pixels from the left end, one index tab sticks up, about 330 pixels wide and 85 pixels high, with rounded corners and a blank white paper label on it. The folder is a pale off-white cream all over (it will be tinted in the game), with soft shading that makes it look three-dimensional: slightly lighter along the top edges and a little darker towards the bottom, slightly worn edges, completely blank.\nFlat pure magenta (#FF00FF) background, no shadows on the background, no text, no letters, no numbers,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0667
+}

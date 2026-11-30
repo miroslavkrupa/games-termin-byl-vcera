@@ -7,7 +7,7 @@ script = ExtResource("1_vo4yr")
 script_name = "Kalendar"
 description = "ch2_hs_kalendar"
 cursor = 1
-interaction_polygon = PackedVector2Array(1060, 320, 1150, 320, 1150, 450, 1060, 450)
+interaction_polygon = PackedVector2Array(1116, 357, 1196, 357, 1196, 475, 1116, 475)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=50118991]
 visible = false

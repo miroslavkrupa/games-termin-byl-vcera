@@ -7,7 +7,7 @@ script = ExtResource("1_iisj7")
 script_name = "Tabule"
 description = "ch2_hs_tabule"
 cursor = 1
-interaction_polygon = PackedVector2Array(1270, 150, 1510, 150, 1510, 440, 1270, 440)
+interaction_polygon = PackedVector2Array(1258, 280, 1418, 280, 1418, 520, 1258, 520)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=201952329]
 visible = false

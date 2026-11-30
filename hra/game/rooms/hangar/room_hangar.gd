@@ -6,16 +6,17 @@ extends PopochiuRoom
 # s listem „Den dopadu“ (P2.8), výkresy z roku 1994 a cíl nad tabulí (stopy R2.2). Stojí tu Bára,
 # do potvrzení R2.2 Předseda na „kontrolní návštěvě“ a po prvním použití tabule Ing. Framework;
 # potvrzený tým přijde z hospody, jakmile má odhad. Zadní vrata vedou na Mlžnou pláň.
+# Místnost je široká jako pozadí (2218 px) a posouvá se za postavou.
 # Podle docs/kapitoly/02-mistnosti.md (S3) a prototypu (prototyp/kapitola2.js, scéna hangar).
 
 const Data := preload('room_hangar_state.gd')
 const Tabule := preload("res://game/minihry/tabule/tabule.gd")
 const Krabice := preload("res://game/minihry/krabice/krabice.gd")
-const BARA := Vector2(345, 800)
-const PREDSEDA := Vector2(1365, 835)
-const FRAMEWORK := Vector2(1215, 880)
+const BARA := Vector2(585, 812)
+const PREDSEDA := Vector2(1490, 835)
+const FRAMEWORK := Vector2(1225, 885)
 ## Kde stojí čtyři lidé z týmu (v pořadí K2.KANDIDATI)
-const TYM := [Vector2(520, 925), Vector2(650, 965), Vector2(780, 925), Vector2(910, 965)]
+const TYM := [Vector2(-40, 940), Vector2(110, 965), Vector2(260, 940), Vector2(410, 965)]
 
 var state: Data = load("res://game/rooms/hangar/room_hangar.tres")
 

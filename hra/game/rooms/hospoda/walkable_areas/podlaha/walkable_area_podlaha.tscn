@@ -2,19 +2,19 @@
 
 [ext_resource type="Script" path="res://game/rooms/hospoda/walkable_areas/podlaha/walkable_area_podlaha.gd" id="1_44huv"]
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_28bvi"]
-vertices = PackedVector2Array(1500, 1010, 60, 1010, 60, 730, 1500, 730)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(60, 730, 1500, 730, 1500, 1010, 60, 1010)])
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_44huv"]
+vertices = PackedVector2Array(1520, 1010, 40, 1010, 40, 800, 150, 775, 1520, 775)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(150, 775, 1520, 775, 1520, 1010, 40, 1010, 40, 800)])
 agent_radius = 0.0
 
 [node name="Podlaha" type="Node2D" unique_id=1071539686]
 script = ExtResource("1_44huv")
 script_name = "Podlaha"
 description = "Podlaha"
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(60, 730, 1500, 730, 1500, 1010, 60, 1010)])
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(150, 775, 1520, 775, 1520, 1010, 40, 1010, 40, 800)])
 
 [node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=1131020379]
 visible = false
 modulate = Color(0, 1, 0, 1)
-navigation_polygon = SubResource("NavigationPolygon_28bvi")
+navigation_polygon = SubResource("NavigationPolygon_44huv")

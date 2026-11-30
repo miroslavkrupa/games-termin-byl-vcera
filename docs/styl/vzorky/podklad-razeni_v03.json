@@ -1,0 +1,14 @@
+{
+  "id": "podklad-razeni",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+  ],
+  "datum": "2026-11-30",
+  "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: one open drawer of an old wooden filing cabinet, pulled out towards the viewer and seen from the FRONT and only slightly from above (the viewer stands in front of the drawer and looks a little down into it). At the bottom, across the whole width of the prop, the thick wooden front panel of the drawer, about 200 pixels high, seen frontally: warm brown wood with visible grain, a brass label holder with a blank cream label in its middle and a brass cup pull handle below it. The top edge of the front panel is a straight horizontal line. Above and behind the front panel you look into the open drawer: its two wooden side walls run back and slightly inward in gentle perspective to a back wall that is a little narrower than the front panel, and a grey metal hanging rail runs along the top edge of each side wall. The inside of the drawer is dark warm-brown wood in shadow and completely EMPTY: hanging file folders will be added later as separate layers standing inside it. The inside opening is tall: it takes up about the upper two thirds of the prop.\nThe prop fills almost the whole image as one shape about 1420 pixels wide and 960 pixels high, with only a narrow margin of background around it. No folders, no papers and no objects inside the drawer. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0666
+}

@@ -1,0 +1,292 @@
+{
+ "kolo": "kapitola 2, finální grafika scén (D100, plán docs/16-plan-kapitoly-2.md)",
+ "model": "gpt-image-2",
+ "kvalita": "medium",
+ "typy": {},
+ "palety": {},
+ "vzorky": [
+  {
+   "id": "k2-hospoda",
+   "velikost": "2224x1024",
+   "reference": [
+    "tools/vzorky/predlohy/hospoda_predloha.png",
+    "hra/grafika/mistnosti/vestibul.png",
+    "hra/grafika/mistnosti/pracovna.png"
+   ],
+   "zadani": "The second and third image are finished backgrounds from a 2D point-and-click comedy adventure game. Paint a new background for the same game: exactly the same drawing style, line work, shading, hand-painted texture, color saturation, lighting and the same kind of room perspective as those two images (a real room seen slightly from above: back wall, parts of the side walls and of the ceiling visible, floor in perspective).\nThe first image is only a rough flat placement sketch for the new room. Take from it only what objects there are and where they are: keep every object at the same horizontal position, at the same height on the wall and at about the same size as in the sketch, and keep the line where the floor meets the back wall at the same height. Do not copy the flat look of the sketch: redraw every object as a crooked, bulging, hand-drawn caricature object with volume and thickness.\nThe scene: the taproom of a shabby small-town pub with no staff, in a crooked half-finished town. From left to right: on the left a rust-brown entrance door with a small glass pane and a brass knob. On the back wall a framed green chalkboard with nothing on it but two big white chalk tally strokes, and a piece of white chalk lying on its wooden ledge. Next to it a larger framed green chalkboard for bets: five rows, each row a wavy chalk scribble line that ends in two tally strokes, and every row crossed out with a red chalk line. Then a small paper notice pinned to the wall with a simple doodle of a cat's head. Below the chalkboards and the notice the floor in front of the wall stays empty (a group of guests at a round table will be added there later as a separate layer), so paint only wall and floor there. Right of it a small wobbly wooden table standing crooked, with a folded cardboard beer mat stuffed under one leg. Then a massive worn wooden bar counter with a brass beer tap and a tall wobbly stack of round cardboard beer mats on it, behind it on the wall a shelf with a few lemonade bottles, and above it a wooden sign hanging on two chains with a pictogram of a crossed-out serving tray. Then a big old rounded jukebox in rust and yellow with a softly glowing window. On the wall next to it a red fire extinguisher with a faded paper tag. On the right a four-pane window with a view of crooked town house roofs, and under the window a long worn wooden bench with a high back, nobody sitting on it. Three hanging pub lamps with yellow shades throw warm light. Ochre plaster with stains on the upper wall, a faded teal painted band with peeling patches on the lower wall, an old wooden plank floor.\nThe left and right outer sixths of the image show only walls and floor with nothing important (a coat rack on the left, a tired potted plant on the right).\nWarm muted palette of ochre, rust and faded teal with yellow accents, simplified exaggerated shapes, nothing is perfectly straight, bold thick dark-brown outlines around every object, flat colors with simple soft shading, moderate amount of detail, clear open walkable floor in the lower quarter of the image, flat even ground plane, no fisheye lens distortion, not realistic, no text, no letters, no numbers, no logos, no people"
+  },
+  {
+   "id": "k2-hangar",
+   "velikost": "2224x1024",
+   "reference": [
+    "tools/vzorky/predlohy/hangar_predloha.png",
+    "hra/grafika/mistnosti/hospoda.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The second and third image are finished backgrounds from a 2D point-and-click comedy adventure game. Paint a new background for the same game: exactly the same drawing style, line work, shading, hand-painted texture, color saturation, lighting and the same kind of room perspective as those two images (a real room seen slightly from above: back wall, parts of the side walls and of the ceiling visible, floor in perspective). This room is not an office or a pub but a big old industrial hangar, painted in the same style.\nThe first image is only a rough flat placement sketch for the new room. Take from it only what objects there are and where they are: keep every object at the same horizontal position, at the same height on the wall and at about the same size as in the sketch, and keep the line where the floor meets the back wall at the same height. Do not copy the flat look of the sketch: redraw every object as a crooked, bulging, hand-drawn caricature object with volume and thickness.\nThe scene: the inside of a big rusty hangar from 1994 in a crooked half-finished town, where an unfinished rescue ship called the Ark has been standing for thirty years. Walls of dented corrugated sheet metal with rust stains and patches, steel roof trusses, dusty skylights with soft beams of daylight, a cracked concrete floor with old oil stains and faded yellow floor markings. From left to right: on the far left of the middle part a small plain wooden side door. Next to it a tall sliding sheet-metal back gate standing half open; behind it there is nothing but thick white fog, and a little fog creeps in over the floor. On the wall right of the gate two faded blue technical blueprints pinned one above the other. The centre of the picture is the Ark: a big, comically shabby rust-brown ship hull standing on wooden trestles, patched together from riveted metal plates of different colours, with a rounded glass cockpit dome on top of its bow on the left (inside it a seat and a big bus steering wheel), three round portholes along its side, and two clumsy grey rocket engines bolted and strapped to its stern on the right. A yellow ladder leans against the side of the hull. Under the hull a few chewed, frayed dark cables hang down to the floor. Right of the ship the wall above stays completely bare (plain corrugated metal with nothing on it, something will be drawn there later). Below that bare area hangs a small tear-off wall calendar with a red top strip, and under it stands a big plain wooden work table with nothing on it. Then on the wall a large wooden-framed white magnet board divided by one vertical line into two columns: eight small coloured blank magnet tiles sit all in the left column, the right column is empty; the wall directly above the board stays bare. On the right a huge sliding hangar gate, half open, with warm daylight and a strip of construction site visible outside; the gate continues to the right beyond the middle part of the picture.\nThe left and right outer sixths of the image show only walls and floor with nothing important (stacked wooden crates and a barrel on the left, the rest of the big gate and a few oil drums on the right).\nWarm muted palette of ochre, rust and faded teal with yellow accents, simplified exaggerated shapes, nothing is perfectly straight, bold thick dark-brown outlines around every object, flat colors with simple soft shading, moderate amount of detail, clear open walkable floor in the lower quarter of the image, flat even ground plane, no fisheye lens distortion, not realistic, no text, no letters, no numbers, no logos, no people"
+  },
+  {
+   "id": "k2-staveniste",
+   "velikost": "3072x1024",
+   "reference": [
+    "tools/vzorky/predlohy/staveniste_predloha.png",
+    "hra/grafika/mistnosti/chaloupka.png",
+    "hra/grafika/mistnosti/namesti_den.png"
+   ],
+   "zadani": "The second and third image are finished outdoor backgrounds from a 2D point-and-click comedy adventure game. Paint a new, very wide outdoor background for the same game (the player will scroll through it from side to side): exactly the same drawing style, line work, shading, hand-painted texture, color saturation, daylight, sky with warm yellow clouds and the same kind of flat side view as those two images, with the objects at the same scale as in them.\nThe first image is only a rough flat placement sketch for the new scene. Take from it only what objects there are and where they are: keep every object at the same horizontal position and at about the same size as in the sketch, and keep the line where the ground begins at the same height. Do not copy the flat look of the sketch: redraw every object as a crooked, bulging, hand-drawn caricature object with volume and thickness.\nThe scene: a construction site in a crooked half-finished town, under a huge unfinished concrete launch ramp from 1994 (the same ramp as in the second image: weathered concrete slabs, wooden scaffolding). From left to right: on the left the front wall of a big old hangar of dented corrugated sheet metal with rust stains; in it a huge two-leaf sliding sheet-metal gate, completely closed, with one small blank enamel plate on it showing only a red crossed-out circle. Behind the hangar the launch ramp begins: a long straight concrete ramp on a massive concrete pillar that rises diagonally from the left to the upper right across the sky and simply ends in mid-air, unfinished, with bent rusty reinforcement bars sticking out of its broken end and a wooden scaffolding tower standing under the end. In the middle a yellow construction tower crane: its lattice tower rises up beyond the top edge of the picture, and its operator cabin sits low, right at ground level on a concrete base, with a window, a locked door and a small blank plate on the door. Right next to the crane a rusty cable winch drum on a stand; a snapped, frayed steel cable sticks up out of it; a small blank tag hangs on it. Then a short, stubby, comically old concrete mixer truck with a rust-orange cab and a big teal mixing drum with a white spiral stripe. Then a crooked wooden storage shed with a red tiled roof, a heavy closed plank door and a big brass padlock. Then a grandmother's little garden behind a white picket fence: two wooden poles with an empty clothesline between them, a few flowers and cabbages, and behind the fence the corner of a small yellow cottage with a red tiled roof (the same cottage as in the second image) with one window with open teal shutters and nobody in it; the top rail of the fence is clear, nothing lies on it. On the far right a narrow cobbled alley leads away between the cottage and a crooked old town house towards the town square.\nBehind everything, low on the horizon: crooked little town houses with red roofs, trees and a few unfinished grey panel blocks. The ground is flat packed sandy dirt with tyre tracks, a few weeds, pebbles, scattered planks and bricks near the objects, like the ground in the second image.\nWarm muted palette of ochre, rust and faded teal with yellow accents, simplified exaggerated shapes, nothing is perfectly straight, bold thick dark-brown outlines around every object, flat colors with simple soft shading, moderate amount of detail, a wide clear walkable strip of ground across the whole lower quarter of the image with nothing standing on it, flat even ground plane, no fisheye lens distortion, not realistic, no comet, no text, no letters, no numbers, no logos, no people, no animals",
+   "poznamka": "Jeden souvislý obraz 3072 × 1024 místo středu a dvou domalovaných stran (náměstí, D96): bez švů a na jeden pokus. Místnost je široká 3072 px (dvě obrazovky), místnost x = obrázek x − 768."
+  },
+  {
+   "id": "k2-mlzna-plan",
+   "velikost": "2224x1024",
+   "reference": [
+    "tools/vzorky/predlohy/mlzna_plan_predloha.png",
+    "hra/grafika/mistnosti/staveniste.png",
+    "hra/grafika/mistnosti/chaloupka.png"
+   ],
+   "zadani": "The second and third image are finished outdoor backgrounds from a 2D point-and-click comedy adventure game. Paint a new outdoor background for the same game: exactly the same drawing style, line work, shading, hand-painted texture, color saturation and the same kind of flat side view as those two images, with the objects at the same scale as in them.\nThe first image is only a rough flat placement sketch for the new scene. Take from it only what objects there are and where they are: keep every object at the same horizontal position and at about the same size as in the sketch, and keep the line where the ground begins at the same height. Do not copy the flat look of the sketch: redraw every object as a crooked, bulging, hand-drawn caricature object with volume and thickness.\nThe scene: the edge of an unknown plain behind the back of the hangar, where the town ends and nobody has ever gone further. Almost the whole picture is thick white fog: there is no sky, no sun, no horizon and no buildings in the distance, only soft pale fog with a few slightly brighter and slightly greyer wisps, faintly warm in tone. From left to right: on the left the back wall of the same big old hangar as in the second image (dented corrugated sheet metal with rust stains), continuing beyond the left edge; in it a tall sliding sheet-metal back gate standing half open, dark inside. In front of the wall a strip of rough green grass with weeds. A narrow trampled dirt footpath leads from the gate to the right and gets lost in the fog. Next to the gate stands a crooked old wooden signpost: a leaning pole with three weathered wooden boards nailed to it, all three boards are plain blunt rectangles with no arrow points, and completely blank. In the middle lies one big flat grey boulder, about waist high, with a flat smooth top like a table, a bit of moss and grass around its base. Right of the boulder there is nothing but grass that gets paler and paler and dissolves into the white fog, with a few faint tufts of grass and one or two pale ghostly thistles barely visible in the fog. The fog also creeps low over the ground from the right.\nThe grass in the foreground is clear and fully coloured; everything further back and to the right fades into white.\nMuted palette: faded green, grey, warm white, with the rust and teal-grey of the hangar on the left, simplified exaggerated shapes, nothing is perfectly straight, bold thick dark-brown outlines around the hangar, the signpost and the boulder, flat colors with simple soft shading, small amount of detail, a wide clear walkable strip of grass and dirt across the whole lower quarter of the image with nothing standing on it, flat even ground plane, no fisheye lens distortion, not realistic, no text, no letters, no numbers, no arrows, no logos, no people, no animals"
+  },
+  {
+   "id": "k2-staveniste-slon",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-slon.png",
+    "tools/vzorky/predlohy/k2-staveniste-slon_znacka.png"
+   ],
+   "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: the big sliding sheet-metal gate of the hangar is now pushed half open: its two leaves have slid a little apart, leaving a wide gap in the middle about half as wide as the whole gate, dark inside. Stuck in that gap, filling it from the ground almost to the top, stands a huge 'elephant' made entirely of thirty years of unfinished paperwork: bulging bundles of yellowed files, binders, cardboard folders and rolled blueprints tied together with string and rope into the clear shape of an elephant seen from the front, slightly turned, with a trunk made of rolled blueprints, two big ears made of open folders, and thick legs made of stacked binders. It is dusty grey-beige with a few cobwebs, comically too big for the gate. Under one ear there is one short old white chalk line. The enamel plate with the red crossed-out circle stays on the left gate leaf.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+   "poznamka": "Úprava výřezu pozadí; kulisy z ní vyřízne tools/grafika/kulisy_kap2.py (předloha a značky: kulisy_kap2.py predloha)."
+  },
+  {
+   "id": "k2-staveniste-brana",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-brana.png",
+    "tools/vzorky/predlohy/k2-staveniste-brana_znacka.png"
+   ],
+   "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: the big sliding sheet-metal gate of the hangar is now wide open: both leaves have slid apart to the sides so that only a narrow strip of each leaf is still visible at the left and right edge of the gate frame, the left strip still carrying the enamel plate with the red crossed-out circle. Through the open gate you look into the dark inside of the hangar: deep warm brown shadow, a cracked concrete floor continuing inside, a soft beam of dusty daylight falling from a skylight, and in it the dim silhouette of the rounded rust-brown hull of an old ship standing on wooden trestles.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+   "poznamka": "Úprava výřezu pozadí; kulisy z ní vyřízne tools/grafika/kulisy_kap2.py (předloha a značky: kulisy_kap2.py predloha)."
+  },
+  {
+   "id": "k2-staveniste-lano-beton",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-lano-beton.png",
+    "tools/vzorky/predlohy/k2-staveniste-lano-beton_znacka.png"
+   ],
+   "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with two red rectangles that mark two places. Edit the first image only inside the places marked by those red rectangles: In the left marked place (the rusty cable winch on its wooden stand): the snapped frayed cable is gone; instead the drum is wound neatly with a brand-new shiny silver steel cable, whose end hangs down with a new bright yellow crane hook; the winch itself stays the same. In the right marked place (between the back of the concrete mixer truck and the wooden shed): a short metal chute now swings out from the mouth of the teal mixing drum, and thick wet light-grey concrete flows down it into an old dented wheelbarrow standing on the ground, already heaped full of wet concrete, with a few grey splashes on the ground around it.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+   "poznamka": "Úprava výřezu pozadí; kulisy z ní vyřízne tools/grafika/kulisy_kap2.py (předloha a značky: kulisy_kap2.py predloha)."
+  },
+  {
+   "id": "k2-staveniste-babicka",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-babicka.png",
+    "tools/vzorky/predlohy/k2-staveniste-babicka_znacka.png",
+    "hra/grafika/postavy/babicka_stoji/babicka_stoji.png"
+   ],
+   "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with three red rectangles that mark three places. Edit the first image only inside the places marked by those red rectangles: In the left marked place (the clothesline between the two wooden poles): laundry now hangs on the line, fixed with wooden clothespins: a white sheet, a blue apron, a striped towel and a pair of red socks. In the small middle marked place (the top of the white picket fence): a small white plate with one big round golden-brown sweet bun dusted with sugar stands balanced on top of the fence pickets. In the right marked place (the cottage window): the grandmother from the third image leans out of the open window between the teal shutters, visible from the waist up, with her flowered headscarf, knitted cardigan and blue apron, smiling warmly and waving with one raised hand.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers",
+   "poznamka": "Úprava výřezu pozadí; kulisy z ní vyřízne tools/grafika/kulisy_kap2.py (předloha a značky: kulisy_kap2.py predloha)."
+  },
+  {
+   "id": "k2-staveniste-zaclona",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-zaclona.png",
+    "tools/vzorky/predlohy/k2-staveniste-zaclona_znacka.png"
+   ],
+   "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: the cottage window is now shut, and behind its glass panes a thick white lace curtain is drawn completely closed across the whole window, so nothing of the room can be seen; nobody is at the window. The window frame and the teal shutters stay the same.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+   "poznamka": "Úprava výřezu pozadí; kulisy z ní vyřízne tools/grafika/kulisy_kap2.py (předloha a značky: kulisy_kap2.py predloha)."
+  },
+  {
+   "id": "k2-hangar-kulisy",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/k2-hangar-kulisy.png",
+    "tools/vzorky/predlohy/k2-hangar-kulisy_znacka.png"
+   ],
+   "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with four red rectangles that mark four places. Edit the first image only inside the places marked by those red rectangles: In the small marked place inside the glass cockpit dome on top of the ship: an old grey-brown cardboard shoebox with a lid, tied with a string, lies on the seat. In the marked place on the floor between the ship and the wooden table: a small knee-high heap of leftover fog, a soft white ghostly lump of mist shaped vaguely like the back half of an elephant with one stubby leg and a little tail, with two or three yellowed sheets of paper poking out of it and thin wisps of mist drifting over the floor around it. In the big marked place on the bare corrugated wall: a huge, obsessively neat Gantt chart drawn directly on the metal wall with white chalk: dozens of tiny tight horizontal rows, each with a short chalk bar, the bars stepping down diagonally from the upper left to the lower right like a long staircase, with a faint grid of vertical chalk lines and a few chalk arrows between the bars; far too many rows, only lines and bars. In the marked place on the wall directly above the white magnet board: one sheet of cream paper pinned with a red pin, with a simple ink doodle of a little ship full of many tiny stick figures.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+   "poznamka": "Úprava výřezu pozadí; kulisy z ní vyřízne tools/grafika/kulisy_kap2.py (předloha a značky: kulisy_kap2.py predloha)."
+  },
+  {
+   "id": "k2-hangar-krabice",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/k2-hangar-krabice.png",
+    "tools/vzorky/predlohy/k2-hangar-krabice_znacka.png"
+   ],
+   "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: the white magnet board on the wall is now completely hidden behind a big shiny glossy consultant's gift box hung over it on its frame: a tall rectangular box in bright corporate blue with an orange lid and a huge orange ribbon bow, a few small coloured magnet tiles and sticky notes stuck on its front in a tidy grid, and a small blank conference badge on a lanyard hanging from the bow. The box is as wide and as tall as the board.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+   "poznamka": "Úprava výřezu pozadí; kulisy z ní vyřízne tools/grafika/kulisy_kap2.py (předloha a značky: kulisy_kap2.py predloha)."
+  },
+  {
+   "id": "k2-namesti-stit",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/k2-namesti-stit.png",
+    "tools/vzorky/predlohy/k2-namesti-stit_znacka.png"
+   ],
+   "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: fixed to the corner of the yellow house, a crooked black wrought-iron bracket now sticks out over the side street, and from it hangs on two short chains an old wooden pub sign: a rounded weathered wooden board with a painted foaming beer mug and two big white chalk tally strokes next to it. The sign is clearly visible against the house and the trees, with a bold dark outline.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+   "poznamka": "Úprava výřezu pozadí; kulisy z ní vyřízne tools/grafika/kulisy_kap2.py (předloha a značky: kulisy_kap2.py predloha)."
+  },
+  {
+   "id": "k2-postavy-a",
+   "velikost": "2224x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png",
+    "hra/grafika/postavy/bara_stoji/bara_stoji.png",
+    "hra/grafika/postavy/framework_stoji/framework_stoji.png"
+   ],
+   "zadani": "The reference images show three finished characters from a 2D point-and-click comedy adventure game. Draw four new figures (three new characters, the first one in two poses) for the same game, painted by the same hand: exactly the same caricature style with exaggerated cartoon proportions (big heads, big noses, small feet), the same bold dark-brown outlines with varying weight, the same rich hand-painted shading with soft gradients, visible fabric texture and folds, the same amount of detail in faces, hair, hands and shoes, and the same muted warm palette of ochre, rust and faded teal. Do not draw the reference characters themselves.\nFrom left to right:\n1. Pepa, a young programmer, slouching and relaxed: messy dark hair, three-day stubble, sleepy friendly eyes, a faded teal hoodie with the hood down, big headphones around his neck, worn grey jeans, old sneakers, an old laptop covered with stickers. Standing, of average height, the laptop tucked under one arm, the other hand raised showing two fingers, a lazy confident half-smile.\n2. The same Pepa again, exactly the same person and clothes, now sitting slouched on a tall crooked wooden bar stool, his feet on its rung, the open laptop on his knees, one hand raised showing two fingers.\n3. Vera, a structural engineer: a sturdy, serious middle-aged woman, a little shorter than Pepa, grey-brown hair in a tight bun, glasses on a chain, a yellow hard hat, an olive-green work vest with many pockets full of pencils over a checked shirt, sturdy trousers and work boots, a wooden rubber stamp hanging on a cord from her belt, three rolled technical drawings under one arm and a yellow steel tape measure pulled out between her hands, a stern, precise look.\n4. Klara, an interior designer: a slim young woman, about as tall as Vera, curly dark hair pinned up with a pencil, big round earrings, a mustard-yellow cardigan, a long patterned scarf, a rust-red skirt and teal tights, ankle boots, a shoulder bag with fabric swatches hanging out of it; in one hand she holds up a little model room glued together from round cardboard beer mats, in the other a tube of glue; she looks at the model thoughtfully, undecided, biting her lip.\nAll figures are full body, seen from the front (turned very slightly to the side, looking at the viewer), drawn large, evenly spaced in one row, far apart, never touching or overlapping, each completely inside the image with free space above the head and below the feet; all feet and chair or stool legs stand on the same invisible baseline. All figures are drawn at the same scale, like people standing next to each other; heights as described. Flat pure magenta (#FF00FF) background everywhere, no ground, no shadows, no text, no letters, no numbers"
+  },
+  {
+   "id": "k2-postavy-b",
+   "velikost": "2224x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png",
+    "hra/grafika/postavy/bara_stoji/bara_stoji.png",
+    "hra/grafika/postavy/framework_stoji/framework_stoji.png"
+   ],
+   "zadani": "The reference images show three finished characters from a 2D point-and-click comedy adventure game. Draw four new figures (three new characters, the first one in two poses) for the same game, painted by the same hand: exactly the same caricature style with exaggerated cartoon proportions (big heads, big noses, small feet), the same bold dark-brown outlines with varying weight, the same rich hand-painted shading with soft gradients, visible fabric texture and folds, the same amount of detail in faces, hair, hands and shoes, and the same muted warm palette of ochre, rust and faded teal. Do not draw the reference characters themselves.\nFrom left to right:\n1. Norbert, a certification inspector, tall, thin and stiff as a ruler: neatly side-parted black hair, thin moustache, pursed lips, small rectangular glasses, a dark navy suit buttoned all the way up, a narrow grey tie, a small blank badge on his lapel, polished black shoes, and a very thick grey binder of standards. Standing bolt upright, the tallest of all, holding the binder pressed to his chest with both arms, chin up, disapproving look.\n2. The same Norbert again, exactly the same person and clothes, now sitting bolt upright on a plain wooden chair, back perfectly straight, knees together, feet flat, holding the open binder in front of him at an exact right angle and reading it sternly.\n3. Zdenda, everybody's buddy: a cheerful, chubby man of average height with rosy cheeks, a huge friendly grin, a bushy brown moustache, a flat cap pushed back on his head, a red-and-ochre checked flannel shirt with rolled-up sleeves over a round belly, brown corduroy trousers with braces, worn boots, a big bunch of keys on his belt; he stands with one arm spread wide in welcome and the other hand raised in a big wave; his hands are empty.\n4. Krystof, an eager young assistant of a methodology consultant: a skinny young man a little shorter than Zdenda, slicked hair with one stubborn tuft, a wide over-enthusiastic smile, a shiny bright blue blazer that is two sizes too big, white sneakers, a conference lanyard with a blank badge, colourful sticky notes stuck all over his sleeves and lapels; he carries a wobbly stack of three colourful cardboard boxes of different sizes on one arm and holds out a block of sticky notes with the other hand.\nAll figures are full body, seen from the front (turned very slightly to the side, looking at the viewer), drawn large, evenly spaced in one row, far apart, never touching or overlapping, each completely inside the image with free space above the head and below the feet; all feet and chair or stool legs stand on the same invisible baseline. All figures are drawn at the same scale, like people standing next to each other; heights as described. Flat pure magenta (#FF00FF) background everywhere, no ground, no shadows, no text, no letters, no numbers"
+  },
+  {
+   "id": "k2-stamgasti",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png",
+    "hra/grafika/postavy/babicka_stoji/babicka_stoji.png",
+    "hra/grafika/postavy/starosta_stoji/starosta_stoji.png"
+   ],
+   "zadani": "The reference images show three finished characters from a 2D point-and-click comedy adventure game. Draw one group of three pub regulars sitting around a table for the same game, painted by the same hand: exactly the same caricature style with exaggerated cartoon proportions (big heads, big noses, small feet), the same bold dark-brown outlines with varying weight, the same rich hand-painted shading with soft gradients, visible fabric texture and folds, the same amount of detail in faces, hair, hands and shoes, and the same muted warm palette of ochre, rust and faded teal. Do not draw the reference characters themselves.\nThree old regulars of a small-town pub sit close together around a small round wooden pub table with three half-empty glass beer mugs, a few round cardboard beer mats and a small chalk slate with nothing but tally strokes on it. On the left chair, seen in three-quarter view: a fat old man with a walrus moustache, a flat cap and braces over a striped shirt, leaning back with his hands on his belly. Behind the table in the middle, facing the viewer: a skinny old man with big ears, a knitted vest and a pencil behind his ear, leaning on his elbows, raising one finger like an expert about to give an estimate. On the right chair, seen in three-quarter view: a stocky bald man with bushy eyebrows and a blue work coat, arms crossed, nodding wisely. They look smug and all-knowing, like people who estimate other people's work all day.\nThe whole group is one compact cluster drawn large in the middle of the image, completely inside the image with free space on all sides, seen from the front at eye level, everything standing on one invisible baseline. All faces are clearly visible, turned towards the viewer, mouths closed. Flat pure magenta (#FF00FF) background everywhere, no ground, no floor, no shadows, no text, no letters, no numbers"
+  },
+  {
+   "id": "k2-obyvatele",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png",
+    "hra/grafika/postavy/babicka_stoji/babicka_stoji.png",
+    "hra/grafika/postavy/starosta_stoji/starosta_stoji.png"
+   ],
+   "zadani": "The reference images show three finished characters from a 2D point-and-click comedy adventure game. Draw one group of four townspeople waiting with their luggage for the same game, painted by the same hand: exactly the same caricature style with exaggerated cartoon proportions (big heads, big noses, small feet), the same bold dark-brown outlines with varying weight, the same rich hand-painted shading with soft gradients, visible fabric texture and folds, the same amount of detail in faces, hair, hands and shoes, and the same muted warm palette of ochre, rust and faded teal. Do not draw the reference characters themselves.\nFour residents of a small town stand packed and ready to board a ship that does not exist yet, patiently waiting in a tight little group surrounded by their luggage. On the left: an old man in a hat and a long coat sitting on a huge old leather suitcase tied with rope, holding a walking stick. Next to him: a round woman in a flowered headscarf holding a birdcage with a canary in one hand and a bulging carpet bag in the other. Behind them: a very tall thin man in a raincoat carrying a rolled-up striped duvet under one arm and a battered suitcase in the other hand, with a floor lamp sticking out of his rucksack. In front on the right: a small child in a too-big cap sitting on a tiny suitcase, hugging a teddy bear. A few more bags, a hat box and a potted plant stand around their feet. They look patient, a little lost and hopeful.\nThe whole group is one compact cluster drawn large in the middle of the image, completely inside the image with free space on all sides, seen from the front at eye level, everything standing on one invisible baseline. All faces are clearly visible, turned towards the viewer, mouths closed. Flat pure magenta (#FF00FF) background everywhere, no ground, no floor, no shadows, no text, no letters, no numbers"
+  },
+  {
+   "id": "k2-pepa-stoji-mluveni",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/pepa_stoji_3x.png"
+   ],
+   "zadani": "This image shows the same game character three times, three identical copies side by side on a flat magenta background. Edit only the faces to make three frames of a talking animation. Left copy: mouth wide open, as if saying a loud A. Middle copy: mouth small and round, as if saying O. Right copy: mouth half open showing the upper teeth, as if saying E. His eyes stay sleepy and half closed, the stubble moves a little with the mouth.\nEverything else must stay exactly as in the input image, unchanged: the position and size of each figure, the hair, ears, nose, eyes, the headphones, hoodie, laptop and raised hand with two fingers, the whole body, clothes, hands, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figures, do not move them, do not add anything",
+   "poznamka": "Fáze úst postupem D89: předloha tools/grafika/postavy_kap2.py predlohy, složení postavy_kap2.py usta."
+  },
+  {
+   "id": "k2-pepa-sedi-mluveni",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/pepa_sedi_3x.png"
+   ],
+   "zadani": "This image shows the same game character three times, three identical copies side by side on a flat magenta background. Edit only the faces to make three frames of a talking animation. Left copy: mouth wide open, as if saying a loud A. Middle copy: mouth small and round, as if saying O. Right copy: mouth half open showing the upper teeth, as if saying E. His eyes stay sleepy and half closed, the stubble moves a little with the mouth.\nEverything else must stay exactly as in the input image, unchanged: the position and size of each figure, the hair, ears, nose, eyes, the headphones, hoodie, laptop, raised hand with two fingers and the bar stool, the whole body, clothes, hands, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figures, do not move them, do not add anything",
+   "poznamka": "Fáze úst postupem D89: předloha tools/grafika/postavy_kap2.py predlohy, složení postavy_kap2.py usta."
+  },
+  {
+   "id": "k2-vera-stoji-mluveni",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/vera_stoji_3x.png"
+   ],
+   "zadani": "This image shows the same game character three times, three identical copies side by side on a flat magenta background. Edit only the faces to make three frames of a talking animation. Left copy: mouth wide open, as if saying a loud A. Middle copy: mouth small and round, as if saying O. Right copy: mouth half open showing the upper teeth, as if saying E. Her eyebrows stay stern and her glasses stay in place.\nEverything else must stay exactly as in the input image, unchanged: the position and size of each figure, the hair, ears, nose, eyes, the yellow hard hat, glasses with chain, earrings, vest, rolled drawings and tape measure, the whole body, clothes, hands, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figures, do not move them, do not add anything",
+   "poznamka": "Fáze úst postupem D89: předloha tools/grafika/postavy_kap2.py predlohy, složení postavy_kap2.py usta."
+  },
+  {
+   "id": "k2-klara-stoji-mluveni",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/klara_stoji_3x.png"
+   ],
+   "zadani": "This image shows the same game character three times, three identical copies side by side on a flat magenta background. Edit only the faces to make three frames of a talking animation. Left copy: mouth wide open, as if saying a loud A. Middle copy: mouth small and round, as if saying O. Right copy: mouth half open showing the upper teeth, as if saying E. Her eyes keep looking at the little model in her hand.\nEverything else must stay exactly as in the input image, unchanged: the position and size of each figure, the hair, ears, nose, eyes, the curly hair with pencils, earrings, scarf, cardigan, bag, the little model and the glue tube, the whole body, clothes, hands, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figures, do not move them, do not add anything",
+   "poznamka": "Fáze úst postupem D89: předloha tools/grafika/postavy_kap2.py predlohy, složení postavy_kap2.py usta."
+  },
+  {
+   "id": "k2-norbert-stoji-mluveni",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/norbert_stoji_3x.png"
+   ],
+   "zadani": "This image shows the same game character three times, three identical copies side by side on a flat magenta background. Edit only the faces to make three frames of a talking animation. Left copy: mouth wide open, as if saying a loud A. Middle copy: mouth small and round, as if saying O. Right copy: mouth half open showing the upper teeth, as if saying E. His thin moustache moves a little with the mouth, his look stays stern and disapproving.\nEverything else must stay exactly as in the input image, unchanged: the position and size of each figure, the hair, ears, nose, eyes, the glasses, suit, tie, badge and the grey binder, the whole body, clothes, hands, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figures, do not move them, do not add anything",
+   "poznamka": "Fáze úst postupem D89: předloha tools/grafika/postavy_kap2.py predlohy, složení postavy_kap2.py usta."
+  },
+  {
+   "id": "k2-norbert-sedi-mluveni",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/norbert_sedi_3x.png"
+   ],
+   "zadani": "This image shows the same game character three times, three identical copies side by side on a flat magenta background. Edit only the faces to make three frames of a talking animation. Left copy: mouth wide open, as if saying a loud A. Middle copy: mouth small and round, as if saying O. Right copy: mouth half open showing the upper teeth, as if saying E. His thin moustache moves a little with the mouth, his eyes keep reading the binder sternly.\nEverything else must stay exactly as in the input image, unchanged: the position and size of each figure, the hair, ears, nose, eyes, the glasses, suit, tie, the open grey binder and the wooden chair, the whole body, clothes, hands, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figures, do not move them, do not add anything",
+   "poznamka": "Fáze úst postupem D89: předloha tools/grafika/postavy_kap2.py predlohy, složení postavy_kap2.py usta."
+  },
+  {
+   "id": "k2-zdenda-stoji-mluveni",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/zdenda_stoji_3x.png"
+   ],
+   "zadani": "This image shows the same game character three times, three identical copies side by side on a flat magenta background. Edit only the faces to make three frames of a talking animation. Left copy: mouth wide open, as if saying a loud A. Middle copy: mouth small and round, as if saying O. Right copy: mouth half open showing the upper teeth, as if saying E. His big moustache moves with the mouth and he keeps his cheerful rosy cheeks. In the input his mouth is open in a laugh; make the three mouth shapes clearly different from each other.\nEverything else must stay exactly as in the input image, unchanged: the position and size of each figure, the hair, ears, nose, eyes, the flat cap, checked shirt, braces, keys and both arms, the whole body, clothes, hands, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figures, do not move them, do not add anything",
+   "poznamka": "Fáze úst postupem D89: předloha tools/grafika/postavy_kap2.py predlohy, složení postavy_kap2.py usta."
+  },
+  {
+   "id": "k2-krystof-stoji-mluveni",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/krystof_stoji_3x.png"
+   ],
+   "zadani": "This image shows the same game character three times, three identical copies side by side on a flat magenta background. Edit only the faces to make three frames of a talking animation. Left copy: mouth wide open, as if saying a loud A. Middle copy: mouth small and round, as if saying O. Right copy: mouth half open showing the upper teeth, as if saying E. He keeps his wide-eyed over-enthusiastic look.\nEverything else must stay exactly as in the input image, unchanged: the position and size of each figure, the hair, ears, nose, eyes, the lanyard with the badge, blue blazer with sticky notes, the stack of coloured boxes and the block of sticky notes, the whole body, clothes, hands, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figures, do not move them, do not add anything",
+   "poznamka": "Fáze úst postupem D89: předloha tools/grafika/postavy_kap2.py predlohy, složení postavy_kap2.py usta."
+  },
+  {
+   "id": "k2-stamgasti-stoji-mluveni-1",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/stamgasti_stoji_1x.png"
+   ],
+   "zadani": "This image shows a group of characters from a 2D point-and-click comedy adventure game on a flat magenta background. Edit only the mouths to make one frame of a talking animation: the left man with the walrus moustache has his mouth wide open as if saying a loud A; the man in the middle has his mouth half open showing his teeth; the bald man on the right keeps his mouth closed. Change nothing but the mouths and the skin right around them (moustaches move a little with the mouth).\nEverything else must stay exactly as in the input image, unchanged: the position and size of every figure and object, the hair, hats, ears, noses, eyes and eyebrows, the bodies, clothes, hands, the table, mugs, slate and chairs, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle anything, do not move anything, do not add anything",
+   "poznamka": "Fáze úst skupiny: jedna velká kopie, dvě úpravy (postavy_kap2.py predlohy a usta)."
+  },
+  {
+   "id": "k2-stamgasti-stoji-mluveni-2",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/stamgasti_stoji_1x.png"
+   ],
+   "zadani": "This image shows a group of characters from a 2D point-and-click comedy adventure game on a flat magenta background. Edit only the mouths to make one frame of a talking animation: the left man with the walrus moustache keeps his mouth closed; the man in the middle has his mouth small and round as if saying O; the bald man on the right has his mouth wide open as if saying A. Change nothing but the mouths and the skin right around them (moustaches move a little with the mouth).\nEverything else must stay exactly as in the input image, unchanged: the position and size of every figure and object, the hair, hats, ears, noses, eyes and eyebrows, the bodies, clothes, hands, the table, mugs, slate and chairs, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle anything, do not move anything, do not add anything",
+   "poznamka": "Fáze úst skupiny: jedna velká kopie, dvě úpravy (postavy_kap2.py predlohy a usta)."
+  },
+  {
+   "id": "k2-obyvatele-stoji-mluveni-1",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/obyvatele_stoji_1x.png"
+   ],
+   "zadani": "This image shows a group of characters from a 2D point-and-click comedy adventure game on a flat magenta background. Edit only the mouths to make one frame of a talking animation: the old man in the bowler hat has his mouth open as if saying A; the woman in the headscarf has her mouth small and round as if saying O; the tall man and the child keep their mouths closed. Change nothing but the mouths and the skin right around them (moustaches move a little with the mouth).\nEverything else must stay exactly as in the input image, unchanged: the position and size of every figure and object, the hair, hats, ears, noses, eyes and eyebrows, the bodies, clothes, hands, the suitcases, bags, birdcage, lamp, teddy bear and plant, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle anything, do not move anything, do not add anything",
+   "poznamka": "Fáze úst skupiny: jedna velká kopie, dvě úpravy (postavy_kap2.py predlohy a usta)."
+  },
+  {
+   "id": "k2-obyvatele-stoji-mluveni-2",
+   "velikost": "1536x1024",
+   "reference": [
+    "tools/vzorky/predlohy/obyvatele_stoji_1x.png"
+   ],
+   "zadani": "This image shows a group of characters from a 2D point-and-click comedy adventure game on a flat magenta background. Edit only the mouths to make one frame of a talking animation: the old man in the bowler hat keeps his mouth closed; the woman in the headscarf has her mouth wide open as if saying A; the tall man has his mouth half open showing his teeth; the child keeps the mouth closed. Change nothing but the mouths and the skin right around them (moustaches move a little with the mouth).\nEverything else must stay exactly as in the input image, unchanged: the position and size of every figure and object, the hair, hats, ears, noses, eyes and eyebrows, the bodies, clothes, hands, the suitcases, bags, birdcage, lamp, teddy bear and plant, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle anything, do not move anything, do not add anything",
+   "poznamka": "Fáze úst skupiny: jedna velká kopie, dvě úpravy (postavy_kap2.py predlohy a usta)."
+  },
+  {
+   "id": "k2-vratny-jerabnik",
+   "velikost": "1024x1024",
+   "reference": [
+    "tools/vzorky/predlohy/vratny_jerabnik_1x.png"
+   ],
+   "zadani": "This image shows a character from a 2D point-and-click comedy adventure game on a flat magenta background: a sleepy town hall porter. Edit only his headwear: replace his uniform cap with a scuffed yellow construction hard hat that sits a little too small and crooked on his head, with a small blank white sticker on its front. A little of his hair shows under the hard hat as before.\nEverything else must stay exactly as in the input image, unchanged: the position and size of the figure, his face, sleepy half-closed eyes, big moustache, ears, the whole body, uniform jacket with brass buttons, hands, thermos flask, crossword newspaper, trousers, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figure, do not move it, do not add anything else, no text, no letters",
+   "poznamka": "Vrátný jako jeřábník na konci kapitoly 2; předloha a složení tools/grafika/postavy_kap2.py vratny."
+  }
+ ]
+}

@@ -20,11 +20,12 @@ func _init() -> void:
 	super()
 	nazev = "ch2_m07_nazev"
 	navod = "ch2_m07_navod"
-	sirka = 1200.0
+	podklad = "krabice"
 
 
 func _obsah() -> void:
-	_zasobnik = pole("", _sloupec, 200)
+	# lístky leží přímo na dně krabice
+	_zasobnik = pole("", _sloupec, 200, false)
 	for id: String in LISTKY:
 		if K2.v(Globals.k2_listky, id):
 			var b := listek("", _na_listek.bind(id), 28)

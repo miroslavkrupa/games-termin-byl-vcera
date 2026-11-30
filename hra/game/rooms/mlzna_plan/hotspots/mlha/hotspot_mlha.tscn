@@ -7,7 +7,7 @@ script = ExtResource("1_kp2g7")
 script_name = "Mlha"
 description = "ch2_hs_mlha"
 cursor = 1
-interaction_polygon = PackedVector2Array(480, 60, 1536, 60, 1536, 540, 480, 540)
+interaction_polygon = PackedVector2Array(470, 60, 1536, 60, 1536, 610, 470, 610)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1283029435]
 visible = false

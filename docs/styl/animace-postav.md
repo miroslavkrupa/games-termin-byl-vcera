@@ -194,8 +194,13 @@ model přidal do fází 3 a 4 (`odbarvi_skvrny.py`), a fáze zarovná a změří
 
 - Stání zepředu a mluvení zůstává schválený obrázek s fázemi úst; stání bokem a zezadu je
   nehybná fáze chůze.
-- Chůze má 8 fází (Ruda 12), střídají se tedy pomaleji. Když to bude ve hře působit trhaně,
-  dá se list bokem vygenerovat znovu s 12 fázemi.
+- **Chůze bokem má od D107 12 fází** (`bara-chuze-bok_v02`). Původní list s 8 fázemi měl čtyři
+  skoro stejné pózy a `sestav_faze.gd` na něm změřil krok o 60 % delší, než kolik nohy na
+  obrázcích opravdu ujdou (cyklus 1,28 výšky postavy místo 0,78), takže Bára při chůzi klouzala.
+  Nový list vznikl přes API podle Rudovy chůze: model dostal jeho 12 fází a Bářin referenční
+  list se zadáním „stejná chůze fázi po fázi, jen jiná postava“. Změřený cyklus je 0,70 výšky
+  postavy (Ruda 0,75). Chůze zepředu a zezadu zůstává 8 fází; střídá se podle průměrného kroku
+  bokem, takže se s opravou zrychlila asi třikrát.
 - Ruda i Bára používají společný skript `hra/game/spolecne/postava_faze.gd`; postava v něm
   nastaví jen cestu k sadám, výšku a poměr hlavy.
 

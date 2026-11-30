@@ -34,6 +34,7 @@
 # fungují beze změny. Další parametry:
 #   menu=1        zůstat v hlavním menu (snímek menu, klepnutí na jeho tlačítka přes kliky=)
 #   start=Byt     přeskočit menu do jiné místnosti než náměstí (úvod v bytě); bez nulování stavu;
+#                 s hrac=Bara do ní vejde jiná hráčova postava (úsek za Báru: hraj.sh bara);
 #                 funguje i bez snímku (godot --path hra -- start=Namesti); bez snímku se po
 #                 příchodu připraví i stav z priznaky=, stav= a predmety= (nastroje/hraj.sh)
 #   nova_hra=1    jako tlačítko Nová hra v menu (vynulovat stav, úvod v bytě), hned po startu
@@ -68,6 +69,10 @@
 # Kroky jsou v nastroje/pruchody/<soubor>.txt, jeden na řádku (formát v README.md vedle nich).
 # Hra začne v hlavním menu a kroky se provedou za sebou v jednom běhu, bez podstrkování stavu.
 # Běh skončí kódem 0, když všechny kontroly sedí, jinak kódem 1 s řádkem, na kterém se zasekl.
+# Dohrání do situace a předání hráči (nastroje/situace.sh): parametr "hraj=<začátek kroku>[#N]"
+# zastaví průchod před N-tým krokem, který tak začíná (třeba "hraj=klepni ui_razeni_hotovo" je
+# otevřená kartotéka), vrátí hře normální rychlost, zvuk a ruční odklikávání replik a nechá ji
+# běžet. Stav je přesně takový, jaký v tom místě dává ověřený průchod.
 extends Node
 
 
@@ -105,6 +110,10 @@ func _ready() -> void:
 			while not is_instance_valid(mistnosti.current):
 				await get_tree().process_frame
 			_priprav_priznaky(p)
+			# hrac=Bara: hráčova postava se přepne ještě v menu, do místnosti už vejde ona
+			if p.has("hrac"):
+				var postavy = get_node("/root/C")
+				postavy.player = postavy.get_character(p["hrac"])
 			while not is_instance_valid(mistnosti.current) \
 					or mistnosti.current.script_name != p["start"]:
 				await get_tree().process_frame
@@ -113,7 +122,7 @@ func _ready() -> void:
 			for nazev in p.get("predmety", "").split(",", false):
 				await inventar.get_item_instance(nazev).add()
 			inventar.is_restoring = false
-			print("[start] %s, v inventáři: %s" % [p["start"],
+			print("[start] %s, hraje %s, v inventáři: %s" % [p["start"], get_node("/root/C").player.script_name,
 				", ".join(PackedStringArray(get_node("/root/C").player.inventory.keys()))])
 		return
 	_nastav_ladici_beh()
@@ -655,6 +664,9 @@ func _pruchod(soubor: String, parametry: Array) -> void:
 		print("[průchod] soubor %s neexistuje" % cesta)
 		get_tree().quit(1)
 		return
+	var e_puvodni = get_node("/root/E")
+	var auto_puvodni: bool = e_puvodni.settings.auto_continue_text
+	var rychlost_textu_puvodni: float = e_puvodni.text_speed
 	_nastav_ladici_beh()
 	# Bez okna (--headless) má okno 64 × 64 px a překryvná okna miniher by se rozložila jinak než
 	# ve hře, takže by klepnutí mířila vedle
@@ -674,6 +686,28 @@ func _pruchod(soubor: String, parametry: Array) -> void:
 	var varianta: String = _p.get("varianta", "zaklad")
 	var radky := FileAccess.get_file_as_string(cesta).split("\n")
 	var kroku := 0
+	# hraj=<začátek kroku>[#N]: před tímhle krokem se průchod zastaví a hru převezme hráč
+	var predat: String = _p.get("hraj", "")
+	var zbyva := 1
+	# Dokud se hra dohrává sama, říká to nápis nahoře: jinak to vypadá, že začala od začátku
+	var napis: CanvasLayer = null
+	if predat != "":
+		napis = CanvasLayer.new()
+		napis.layer = 120
+		var stitek := Label.new()
+		stitek.text = "  Dohrávám hru do vybrané situace, nech ji běžet. Potrvá to od pár vteřin do dvou minut.  "
+		stitek.add_theme_font_size_override("font_size", 30)
+		stitek.add_theme_color_override("font_color", Color("fbf3dc"))
+		var podklad := StyleBoxFlat.new()
+		podklad.bg_color = Color(0.1, 0.07, 0.04, 0.88)
+		podklad.set_content_margin_all(12)
+		stitek.add_theme_stylebox_override("normal", podklad)
+		stitek.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 16)
+		napis.add_child(stitek)
+		get_tree().root.add_child(napis)
+	if predat.contains("#") and predat.get_slice("#", 1).is_valid_int():
+		zbyva = int(predat.get_slice("#", 1))
+		predat = predat.get_slice("#", 0)
 	for i in radky.size():
 		var radek := radky[i].get_slice("#", 0).strip_edges()
 		if radek.is_empty():
@@ -687,6 +721,24 @@ func _pruchod(soubor: String, parametry: Array) -> void:
 		radek = _radek_varianty(radky[i], varianta)
 		if radek.is_empty():
 			continue
+		if predat != "" and radek.begins_with(predat):
+			zbyva -= 1
+			if zbyva == 0:
+				# předchozí krok může ještě dobíhat (Ruda jde k místu, otevírá se okno minihry)
+				await _cekej_klid(5.0)
+				Engine.time_scale = 1.0
+				e_puvodni.settings.auto_continue_text = auto_puvodni
+				e_puvodni.text_speed = rychlost_textu_puvodni
+				d.dialog_options_requested.disconnect(_na_volby)
+				d.inline_dialog_requested.disconnect(_na_volby)
+				AudioServer.set_bus_mute(0, false)
+				var zvuk = get_node("/root/Zvuk")
+				zvuk.set("_ladici", false)
+				zvuk.set("_cekat_na_hlas", true)
+				napis.queue_free()
+				print("[průchod] PŘEDÁNO hráči před řádkem %d (%s) po %d krocích, %d s" % [
+					i + 1, radek, kroku, (Time.get_ticks_msec() - zacatek) / 1000])
+				return
 		kroku += 1
 		print("[průchod] řádek %d: %s" % [i + 1, radek])
 		var chyba := await _krok_pruchodu(radek)
@@ -695,6 +747,10 @@ func _pruchod(soubor: String, parametry: Array) -> void:
 			_vypis("chyba")
 			get_tree().quit(1)
 			return
+	if predat != "":
+		print("[průchod] krok začínající „%s“ ve variantě %s není" % [predat, varianta])
+		get_tree().quit(1)
+		return
 	print("[průchod] HOTOVO %s, varianta %s: %d kroků, %d kontrol, %d s" % [
 		cesta.get_file(), varianta, kroku, _kontrol, (Time.get_ticks_msec() - zacatek) / 1000
 	])
@@ -949,7 +1005,8 @@ func _konec_kapitoly(ocekavana: String, kapitola := 1) -> String:
 func _cekej_tlacitko(klic: String, limit := 120.0, jen_aktivni := false) -> Button:
 	for i in int(limit * 10):
 		for n: Button in get_tree().root.find_children("*", "Button", true, false):
-			if n.is_visible_in_tree() and n.text in [klic, tr(klic)] and not (jen_aktivni and n.disabled):
+			# tlačítko podle textu, nebo podle značky „klic“ (složky a šipky kartotéky nemají text klíče)
+			if n.is_visible_in_tree() and (n.text in [klic, tr(klic)] or n.get_meta("klic", "") == klic) and not (jen_aktivni and n.disabled):
 				return n
 		await get_tree().create_timer(0.1).timeout
 	return null

@@ -75,13 +75,14 @@ func _postav() -> void:
 	stred.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	koren.add_child(stred)
 	_okno = PanelContainer.new()
-	_okno.add_theme_stylebox_override("panel", _ramecek(BARVA_PAPIR, BARVA_OBRYS, 6, 22))
-	_okno.custom_minimum_size = Vector2(1100, 0)
+	# Podklad (D104): titulní strana městských novin, starostova námitka je její titulek
+	_okno.add_theme_stylebox_override("panel", Styl.podklad("souboj"))
+	_okno.custom_minimum_size = Vector2(Styl.sirka_podkladu("souboj"), 0)
 	stred.add_child(_okno)
 
 	var okraj := MarginContainer.new()
 	for strana in ["left", "right", "top", "bottom"]:
-		okraj.add_theme_constant_override("margin_" + strana, 28)
+		okraj.add_theme_constant_override("margin_" + strana, 0)
 	_okno.add_child(okraj)
 	var sloupec := VBoxContainer.new()
 	sloupec.add_theme_constant_override("separation", 14)

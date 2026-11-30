@@ -16,12 +16,90 @@ const TEMA := "res://game/gui/resources/gui_theme.tres"
 const GUI := "res://grafika/gui/%s.png"
 ## Okraje devítidílné textury v pixelech: rohy se neroztahují (připínáčky, nýty, ohnutý roh)
 const OKRAJE := {"okno": 62, "listek": 10, "pole": 18, "stitek_rez": 18, "stitek_petrolej": 18,
-	"tlacitko": 26}
+	"tlacitko": 26, "listek_karta": [10, 22, 10, 8], "listek_utrzek": 12, "listek_stitek": 12}
+## Lístky miniher podle podkladu (D104): minihra při otevření nastaví Styl.sada a obyčejný
+## „lístek“ se v ní pak kreslí jako kartotéční lístek, útržek nebo barevný lepicí lístek.
+## Při zavření okna ji vrátí na "".
+const LISTKY_SAD := {"razeni": "listek_karta", "papir": "listek_utrzek", "krabice": "listek_utrzek",
+	"kdo_veli": "listek_utrzek", "tabule": "listek_stitek"}
+static var sada := ""
 ## Odstíny stavů tlačítka (násobí barvu textury)
 const ODSTIN_NAJETI := Color(1.1, 1.1, 1.1)
 const ODSTIN_STISK := Color(0.85, 0.85, 0.85)
 const ODSTIN_VYPNUTO := Color(0.82, 0.8, 0.76, 0.6)
 const ODSTIN_VYBER := Color(1.0, 0.86, 0.45)
+
+
+## Malované podklady miniher (D104): každá minihra má místo společného papíru vlastní předmět
+## (grafika/minihry/<název>.png, tools/grafika/podklady_miniher.py). Obrázek je široký jako okno,
+## takže se vodorovně neroztahuje; svisle se roztahuje jen prostý střed mezi horním a dolním
+## pásem s ozdobami.
+##   pasy  = [nahoře, dole]: výška pásů, které se neroztahují
+##   obsah = [vlevo, nahoře, vpravo, dole]: odsazení textu a tlačítek od okraje obrázku
+const PODKLAD := "res://grafika/minihry/%s.png"
+const PODKLADY := {
+	"papir": {pasy = [260, 250], obsah = [72, 58, 72, 74]},
+	"souboj": {pasy = [190, 80], obsah = [64, 190, 64, 74]},
+	"kdo_veli": {pasy = [66, 90], obsah = [70, 56, 124, 92]},
+	"slon": {pasy = [200, 200], obsah = [64, 150, 72, 48]},
+	"tabule": {pasy = [180, 135], obsah = [72, 106, 72, 132]},
+	"krabice": {pasy = [350, 200], obsah = [96, 158, 112, 84]},
+	"mapa": {pasy = [172, 172], obsah = [112, 178, 112, 86]},
+}
+
+
+## Podklad okna minihry [param nazev] jako textura s pevnými pásy nahoře a dole
+static func podklad(nazev: String) -> StyleBoxTexture:
+	var p: Dictionary = PODKLADY[nazev]
+	var s := StyleBoxTexture.new()
+	s.texture = load(PODKLAD % nazev)
+	s.texture_margin_left = 60
+	s.texture_margin_right = 60
+	s.texture_margin_top = p.pasy[0]
+	s.texture_margin_bottom = p.pasy[1]
+	s.content_margin_left = p.obsah[0]
+	s.content_margin_top = p.obsah[1]
+	s.content_margin_right = p.obsah[2]
+	s.content_margin_bottom = p.obsah[3]
+	return s
+
+
+## Šířka okna minihry: stejná jako šířka jejího podkladu
+static func sirka_podkladu(nazev: String) -> float:
+	return (load(PODKLAD % nazev) as Texture2D).get_width()
+
+
+## Křída na černé tabuli (text a rámečky minihry „Kdo tu vlastně velí“)
+const KRIDA := Color("f4f1e6")
+
+
+## Tečkovaná linka papírového formuláře: text leží na lince, žádný rámeček (kolonky listiny).
+## Linka je dlaždice kladená vedle sebe (grafika/gui/linka.png), [param odstin] ji přebarví.
+static func linka(odstin := Color.WHITE, obsah := Vector2(8, 4)) -> StyleBoxTexture:
+	var s := StyleBoxTexture.new()
+	s.texture = load(GUI % "linka")
+	s.texture_margin_bottom = s.texture.get_height()
+	s.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	s.draw_center = false
+	s.modulate_color = odstin
+	s.content_margin_left = obsah.x
+	s.content_margin_right = obsah.x
+	s.content_margin_top = obsah.y
+	s.content_margin_bottom = obsah.y + 6
+	return s
+
+
+## Rámeček nakreslený křídou, uvnitř průhledný (pole na černé tabuli)
+static func krida(obsah := Vector2(16, 14), odstin := Color.WHITE) -> StyleBoxTexture:
+	var s := StyleBoxTexture.new()
+	s.texture = load(GUI % "pole_krida")
+	s.set_texture_margin_all(28)
+	s.modulate_color = odstin
+	s.content_margin_left = obsah.x
+	s.content_margin_right = obsah.x
+	s.content_margin_top = obsah.y
+	s.content_margin_bottom = obsah.y
+	return s
 
 
 ## Rámeček s výplní a obrysem (podklad oken a tlačítek)
@@ -42,9 +120,20 @@ static func ramecek(vypln: Color, obrys: Color, sirka := 4, zaobleni := 14,
 ## Malovaný podklad z grafika/gui/<název>.png jako devítidílná textura; [param obsah] je
 ## vnitřní okraj textu, [param odstin] násobí barvu (stavy tlačítek, výběr).
 static func malovany(nazev: String, obsah := Vector2(18, 8), odstin := Color.WHITE) -> StyleBoxTexture:
+	if nazev == "listek" and LISTKY_SAD.has(sada):
+		nazev = LISTKY_SAD[sada]
 	var s := StyleBoxTexture.new()
 	s.texture = load(GUI % nazev)
-	s.set_texture_margin_all(OKRAJE.get(nazev, 16))
+	var okraje: Variant = OKRAJE.get(nazev, 16)
+	if okraje is Array:
+		s.texture_margin_left = okraje[0]
+		s.texture_margin_top = okraje[1]
+		s.texture_margin_right = okraje[2]
+		s.texture_margin_bottom = okraje[3]
+		# text nesmí přes okraj lístku
+		obsah.x = maxf(obsah.x, okraje[0] + 2.0)
+	else:
+		s.set_texture_margin_all(okraje)
 	s.modulate_color = odstin
 	s.content_margin_left = obsah.x
 	s.content_margin_right = obsah.x

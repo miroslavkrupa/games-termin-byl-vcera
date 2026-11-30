@@ -7,7 +7,7 @@ script = ExtResource("1_gn33p")
 script_name = "Zebrik"
 description = "ch2_hs_zebrik"
 cursor = 1
-interaction_polygon = PackedVector2Array(800, 380, 870, 380, 870, 670, 800, 670)
+interaction_polygon = PackedVector2Array(764, 400, 858, 400, 858, 760, 764, 760)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1781632991]
 visible = false

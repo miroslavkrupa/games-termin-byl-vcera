@@ -15,13 +15,13 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | Archiv | 62 | 10 | 15 |
 | Archiv: úsek za Báru | 28 | 3 | 2 |
 | Starostova pracovna a M03 | 62 | 3 | 7 |
-| Kancelář Komise, M01 a M02 | 136 | 13 | 56 |
+| Kancelář Komise, M01 a M02 | 140 | 13 | 56 |
 | Babiččina chaloupka | 36 | 9 | 6 |
 | Nápovědy Prof. Pemboka | 41 | 0 | 0 |
 | Předměty a kombinace | 22 | 0 | 15 |
 | Konec kapitoly | 3 | 0 | 17 |
 | Výchozí reakce, postavy a GUI | 11 | 0 | 22 |
-| **Celkem** | **615** | **58** | **160** |
+| **Celkem** | **619** | **58** | **160** |
 
 ## Úvod: Rudův byt
 
@@ -708,6 +708,10 @@ Repliky = mluvené texty bez voleb dialogu. Popisky = názvy aktivních míst, p
 | `ch1_m02_hotovo` | Pembok | uznale | Teď víš, s kým mluvit. A koho se ptát. | Now you know who to talk to. And who to ask. | konec M02 |
 | `ch1_m02_hotovo_ruda` | Ruda | zvědavě | A kde jsem já? | And where am I? |  |
 | `ch1_m02_hotovo_pembok` | Pembok | suše | Ty to kreslíš. To stačí. | You're the one drawing it. That's enough. |  |
+| `ch1_m02_vyklad_1` | Pembok | výklad | Můžou Archu zastavit a záleží jim na ní. S těmi se dohodni dřív, než komukoli cokoli slíbíš. | They can stop the Ark and they care about it. Strike a deal with them before you promise anyone anything. | M02: výklad kvadrantu vpravo nahoře po dokončení (D107) |
+| `ch1_m02_vyklad_0` | Pembok | suše | Můžou ji zastavit, ale je jim ukradená. Ty hlavně nenaštvi. Znuděný úředník je horší než kometa. | They can stop it, but they couldn't care less. Just don't upset them. A bored official is worse than a comet. | M02: výklad kvadrantu vlevo nahoře po dokončení (D107) |
+| `ch1_m02_vyklad_3` | Pembok | výklad | Zastavit ji nemůžou, ale záleží jim na ní. Říkej jim, co se děje. Jinak si to domyslí sami, a hůř. | They can't stop it, but they care. Tell them what's going on. Otherwise they'll fill in the gaps themselves, and worse. | M02: výklad kvadrantu vpravo dole po dokončení (D107) |
+| `ch1_m02_vyklad_2` | Pembok | suše | Nemůžou nic a je jim to jedno. Stačí občas mrknout, jestli se to nezměnilo. Lidi se mění rychleji než plány. | No power and no interest. A glance now and then will do, in case that changes. People change faster than plans. | M02: výklad kvadrantu vlevo dole po dokončení (D107) |
 
 ## Babiččina chaloupka
 

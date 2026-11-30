@@ -1,0 +1,15 @@
+{
+  "id": "ikony-a",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/zapisnik_desky.png",
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png",
+    "hra/grafika/gui/pembok_mluvi_1.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The reference images show a finished user-interface prop (a leather notebook) and a finished character from a 2D point-and-click comedy adventure game. Draw a sheet of nine inventory item icons for the same game, painted by the same hand: bold dark-brown outlines of varying weight, rich hand-painted shading with soft gradients, highlights and visible material texture (paper grain, worn leather, shiny metal, wood), warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes with character. Nine separate objects in an even grid of 3 rows of 3, each object centered in its cell, large (filling about three quarters of its cell), easy to read at small size, seen in a slightly tilted three-quarter view from above, all at a similar size, objects never touching each other, no object crossing into a neighbouring cell. Do not draw the notebook or the character from the references.\nObjects, left to right, top to bottom: 1 an official certificate on thick paper with an ornamental border and a round stamp mark, ruined by a big brown coffee stain over its middle; 2 a chunky white coffee mug full of black coffee with a curl of steam; 3 a cheap teal-and-white ballpoint pen; 4 the same ballpoint pen dripping brown coffee from its tip instead of ink, with two coffee drops below it; 5 a thick old leather-bound book with a friendly smug face on its front cover (two big cartoon eyes and a wide mouth) and a red ribbon bookmark hanging out like a tongue; 6 an old rolled-up poster, half unrolled, showing a painted rusty rocket ship; 7 a small crumpled sheet of paper with one big scribbled ink signature on it; 8 an old brass elevator button in a square brass plate with screws, the round button showing the large digit 2; 9 a bundle of yellowed folded documents tied crosswise with a string. Object 5 is the talking book from the third reference image: keep its face and colours.\nFlat pure magenta (#FF00FF) background everywhere, no shadows on the background, no frames around the cells, no text, no letters, no numbers except where a digit is explicitly described,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0734
+}

@@ -1,0 +1,119 @@
+{
+ "kolo": "malované podklady miniher obou kapitol (D104)",
+ "model": "gpt-image-2",
+ "kvalita": "medium",
+ "typy": {},
+ "palety": {},
+ "vzorky": [
+  {
+   "id": "podklad-razeni",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: one open drawer of an old wooden filing cabinet, pulled out towards the viewer and seen from the FRONT and only slightly from above (the viewer stands in front of the drawer and looks a little down into it). At the bottom, across the whole width of the prop, the thick wooden front panel of the drawer, about 200 pixels high, seen frontally: warm brown wood with visible grain, a brass label holder with a blank cream label in its middle and a brass cup pull handle below it. The top edge of the front panel is a straight horizontal line. Above and behind the front panel you look into the open drawer: its two wooden side walls run back and slightly inward in gentle perspective to a back wall that is a little narrower than the front panel, and a grey metal hanging rail runs along the top edge of each side wall. The inside of the drawer is dark warm-brown wood in shadow and completely EMPTY: hanging file folders will be added later as separate layers standing inside it. The inside opening is tall: it takes up about the upper two thirds of the prop.\nThe prop fills almost the whole image as one shape about 1420 pixels wide and 960 pixels high, with only a narrow margin of background around it. No folders, no papers and no objects inside the drawer. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people",
+   "poznamka": "Podklad minihry razeni; výřez a okraje tools/grafika/podklady_miniher.py. v01 byla řada malých zásuvek, v02 jeden šuplík přesně shora (složky v něm vypadaly oříznuté); v03 je šuplík zepředu a jen trochu shora, složky z něj vykukují přes sebe (připomínka autora). Přední deska se vyřízne zvlášť a kreslí se přes složky."
+  },
+  {
+   "id": "podklad-souboj",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: the front page of an old small-town newspaper: a big sheet of yellowed newsprint with slightly ragged, worn edges and dog-eared corners. Along the top a masthead band about 150 pixels high: in the middle the town crest (a crooked little town hall under a comet) between two decorative double rules, on the left a tiny engraved illustration of giant ceremonial scissors cutting a ribbon, on the right a tiny engraved illustration of an old microphone on a stand; under the masthead a thick double rule across the page. Along the bottom edge a narrow band about 60 pixels high with a thin rule and a row of tiny grey squiggles suggesting small print. Everything between the masthead and the bottom band is empty newsprint.\nThe prop is seen exactly from the front, completely flat, with no perspective and not tilted. It fills almost the whole image as one big upright rectangle-like shape about 1440 pixels wide and 940 pixels high, with only a narrow margin of background around it. Its large inner area is EMPTY, plain, light-coloured and evenly lit, with only a very subtle texture: game text and buttons will be placed there later, so there must be no drawings, no lines, no objects, no stains and no shadows inside it. All decoration sits only where described. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people",
+   "poznamka": "Podklad minihry souboj; výřez a okraje tools/grafika/podklady_miniher.py."
+  },
+  {
+   "id": "podklad-papir",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: an official town charter document: a large sheet of thick yellowed parchment with slightly curled, worn corners and an ornate hand-inked double border with flourishes in the corners running all around near its edge. In the top-LEFT corner, just inside the border, a small coat of arms about 120 pixels wide and 120 pixels high: a little shield with a rusty rocket ship and a short ribbon under it. The rest of the top of the sheet is free: there is NO decoration at the top centre, because the title will be written there. In the bottom-right corner a shiny red wax seal with two ribbon tails (one faded teal, one rust) hanging down over the edge, and in the bottom-left corner a round rubber-stamp mark in faded teal ink with a blank centre; the seal and the stamp mark stay small, in the lowest 220 pixels of the sheet. Everything else inside the border is empty parchment.\nThe prop is seen exactly from the front, completely flat, with no perspective and not tilted. It fills almost the whole image as one big upright rectangle-like shape about 1440 pixels wide and 940 pixels high, with only a narrow margin of background around it. Its large inner area is EMPTY, plain, light-coloured and evenly lit, with only a very subtle texture: game text and buttons will be placed there later, so there must be no drawings, no lines, no objects, no stains and no shadows inside it. All decoration sits only where described. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people",
+   "poznamka": "Podklad minihry papir; výřez a okraje tools/grafika/podklady_miniher.py. v01 měl erb přes čtvrtinu výšky, v02 erb uprostřed nad nadpisem; v03 má erb v levém horním rohu (připomínka autora), aby nadpis začínal hned nahoře."
+  },
+  {
+   "id": "podklad-kdo_veli",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: a classic old school blackboard in a crooked wooden frame: a dark grey-green slate surface with only very faint chalk dust and eraser wipe marks. Along the bottom of the frame runs a narrow wooden ledge with three pieces of chalk (white, yellow and rust), a felt blackboard eraser and a little chalk dust lying on it. A small wet sponge hangs on a string from a nail on the right side of the frame. The whole large slate surface is empty.\nThe prop is seen exactly from the front, completely flat, with no perspective and not tilted. It fills almost the whole image as one big upright rectangle-like shape about 1440 pixels wide and 940 pixels high, with only a narrow margin of background around it. Its large inner area is EMPTY, plain, dark and evenly lit, with only a very subtle texture: game text and buttons will be placed there later, so there must be no drawings, no lines, no objects, no stains and no shadows inside it. All decoration sits only where described. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people",
+   "poznamka": "Podklad minihry kdo_veli; výřez a okraje tools/grafika/podklady_miniher.py. v01 byla korková nástěnka; autor chtěl tabuli, na které se píše křídou (v02)."
+  },
+  {
+   "id": "podklad-slon",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: a wide tablet made of two halves joined exactly in the middle. The left half is a solid slab of light warm-grey stone made of a few big fitted stone blocks, with a chiselled rim. The right half is a thick pale cloud of white fog, painted as a solid cartoon cloud with a clear dark outline and puffy scalloped outer edges. At the top centre, standing exactly over the joint of the two halves, a chalk drawing of ONE compact, chubby, properly proportioned elephant seen from the side: about as tall as it is long, with a big round body, a big head with one large ear, a curled trunk and four short thick legs. The elephant is small: only about 260 pixels wide and 200 pixels high. Its head, trunk and front legs lie on the stone half, its rump, hind legs and tail on the fog half. Left and right of the elephant the top of both halves is empty. In the bottom-left corner, sitting on the bottom rim of the stone half and not reaching into the inner area, a small wooden wheelbarrow with a few stone pieces. The large inner area of the stone half (plain light stone) and of the fog half (plain near-white fog) is empty.\nThe prop is seen exactly from the front, completely flat, with no perspective and not tilted. It fills almost the whole image as one big upright rectangle-like shape about 1440 pixels wide and 940 pixels high, with only a narrow margin of background around it. Its large inner area is EMPTY, plain, light-coloured and evenly lit, with only a very subtle texture: game text and buttons will be placed there later, so there must be no drawings, no lines, no objects, no stains and no shadows inside it. All decoration sits only where described. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people",
+   "poznamka": "Podklad minihry slon; výřez a okraje tools/grafika/podklady_miniher.py. v01 měl slona roztaženého přes celou šířku (autor: „jezevčík“); v02 má malého kompaktního slona nahoře uprostřed."
+  },
+  {
+   "id": "podklad-tabule",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: an office magnet board in a crooked wooden frame, hanging by a wire from two nails that are visible above its top edge. Its surface is glossy cream-white enamel, completely empty. Along the bottom of the frame runs a narrow wooden ledge with three felt-tip markers (with rust, teal and yellow caps), a grey felt eraser and four round coloured magnets lying on it. Two small round magnets are stuck in the two top corners of the board.\nThe prop is seen exactly from the front, completely flat, with no perspective and not tilted. It fills almost the whole image as one big upright rectangle-like shape about 1440 pixels wide and 940 pixels high, with only a narrow margin of background around it. Its large inner area is EMPTY, plain, light-coloured and evenly lit, with only a very subtle texture: game text and buttons will be placed there later, so there must be no drawings, no lines, no objects, no stains and no shadows inside it. All decoration sits only where described. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people",
+   "poznamka": "Podklad minihry tabule; výřez a okraje tools/grafika/podklady_miniher.py."
+  },
+  {
+   "id": "podklad-krabice",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: an open old cardboard shoebox seen exactly from above: its four cardboard walls form a thick frame around the bottom of the box, which is the big empty inner area of plain light kraft cardboard. The corners of the box are reinforced with yellowed paper tape. The lid of the box lies tucked under the top wall so that a strip of it about 100 pixels high with a blank cream label and a small drawing of a shoe is visible along the top. A loop of rough string hangs over the right wall, and one crumpled paper slip and an old bus ticket stick out over the bottom-left corner of the frame. The bottom of the box is empty.\nThe prop is seen exactly from the front, completely flat, with no perspective and not tilted. It fills almost the whole image as one big upright rectangle-like shape about 1440 pixels wide and 940 pixels high, with only a narrow margin of background around it. Its large inner area is EMPTY, plain, light-coloured and evenly lit, with only a very subtle texture: game text and buttons will be placed there later, so there must be no drawings, no lines, no objects, no stains and no shadows inside it. All decoration sits only where described. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people",
+   "poznamka": "Podklad minihry krabice; výřez a okraje tools/grafika/podklady_miniher.py."
+  },
+  {
+   "id": "podklad-mapa",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "hra/grafika/mistnosti/vestibul.png"
+   ],
+   "zadani": "The first reference image is a finished user-interface prop from a 2D point-and-click comedy adventure game (an open notebook), the second is a background from the same game. Paint one new user-interface prop for the same game in exactly the same hand-painted style: bold dark-brown outlines of varying weight, flat colors with soft hand-painted shading, subtle paper, wood or stone texture, warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes.\nThe prop: an old hand-drawn map sheet, unrolled: a wide sheet of yellowed map parchment whose left and right ends are still rolled up into scrolls with small wooden roller knobs at top and bottom; the top and bottom edges are worn and slightly torn. Along the top edge a narrow decoration band about 120 pixels high: a compass rose in the top-right corner, a dotted route line with a few tiny bridges and trees, and puffy little cartoon fog clouds creeping in at the top-left. Along the bottom edge a narrow band about 70 pixels high with a few wavy river lines and a tiny smiling sea serpent made of fog. Everything between the two bands is empty parchment.\nThe prop is seen exactly from the front, completely flat, with no perspective and not tilted. It fills almost the whole image as one big upright rectangle-like shape about 1440 pixels wide and 940 pixels high, with only a narrow margin of background around it. Its large inner area is EMPTY, plain, light-coloured and evenly lit, with only a very subtle texture: game text and buttons will be placed there later, so there must be no drawings, no lines, no objects, no stains and no shadows inside it. All decoration sits only where described. Flat pure magenta (#FF00FF) background around the prop, no shadow on the background, no text, no letters, no numbers, no people",
+   "poznamka": "Podklad minihry mapa; výřez a okraje tools/grafika/podklady_miniher.py."
+  },
+  {
+   "id": "prvky-miniher",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "docs/styl/vzorky/gui-prvky_v01.png"
+   ],
+   "zadani": "The reference images show finished user-interface props from a 2D point-and-click comedy adventure game (an open notebook, and a sheet of blank interface elements). Draw a new sheet of four blank interface elements for the same game in exactly the same hand-painted style: bold dark-brown outlines, flat colors with soft hand-painted shading, subtle paper texture, warm muted palette. The four elements are arranged in a grid of 2 rows of 2, far apart, never touching, each a wide horizontal rectangle-like shape about 560 pixels wide and 300 pixels high, seen exactly from the front, flat, not tilted, completely blank inside (text will be placed on them later):\n1 (top left) an old library index card: cream card stock with slightly worn rounded corners, one thin red line running across near its top edge and a small punched hole near the middle of its bottom edge, nothing else.\n2 (top right) a torn scrap of note paper: off-white paper with clearly ragged, torn edges all around, and nothing on it.\n3 (bottom left) a paper note card held by a pushpin: a cream paper card with slightly curled corners and one round red pushpin stuck in its top-left corner.\n4 (bottom right) a flat rectangular fridge-style magnet label: a glossy off-white enamelled magnet with rounded corners, a thick faded-teal rim and a soft highlight along its top edge.\nEvery element has a plain, evenly lit, empty inner area. Flat pure magenta (#FF00FF) background, no shadows on the background, no text, no letters, no numbers",
+   "poznamka": "Lístky miniher podle podkladu (kartotéční lístek, útržek, připíchnutá karta, magnet); výřez tools/grafika/podklady_miniher.py prvky."
+  },
+  {
+   "id": "prvky-kartoteka",
+   "velikost": "1536x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "docs/styl/vzorky/prvky-miniher_v01.png"
+   ],
+   "zadani": "The reference images show finished user-interface props from a 2D point-and-click comedy adventure game. Draw one new blank interface element for the same game in exactly the same hand-painted style: bold dark-brown outlines, flat colors with soft hand-painted shading, subtle paper texture.\nThe element: one hanging file folder, seen from the front and very slightly from above, drawn very large in the middle of the image so that it looks like a real, solid object with thickness: a wide horizontal rectangle of thick manila card about 1320 pixels wide and 430 pixels high. It is made of two sheets of card: the back sheet stands about 16 pixels higher than the front sheet, so along the top you see the top edge of the front sheet and above it a strip of the back sheet; both top edges have a clear thickness. A thin grey metal hanging rod runs along the top edge of the back sheet and ends in a small metal hook sticking out sideways at the far left and at the far right. On the top edge of the back sheet, starting about 220 pixels from the left end, one index tab sticks up, about 330 pixels wide and 85 pixels high, with rounded corners and a blank white paper label on it. The folder is a pale off-white cream all over (it will be tinted in the game), with soft shading that makes it look three-dimensional: slightly lighter along the top edges and a little darker towards the bottom, slightly worn edges, completely blank.\nFlat pure magenta (#FF00FF) background, no shadows on the background, no text, no letters, no numbers",
+   "poznamka": "Složka v šuplíku kartotéky: tělo a záložka se vyříznou zvlášť (podklady_miniher.py prvky), barvu dává hra odstínem. v01 byla plochá; v02 má tloušťku, dva listy a závěsné háčky (připomínka autora: složky mají vypadat plasticky a celé)."
+  }
+ ]
+}

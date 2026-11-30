@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game/inventory_items/plan_cesty/inventory_item_plan_cesty.gd" id="1_xagsk"]
 
-[ext_resource type="Texture2D" path="res://grafika/skici/predmet_plan_cesty.png" id="2_ikona"]
+[ext_resource type="Texture2D" path="res://grafika/predmety/plan_cesty.png" id="2_ikona"]
 
 [node name="ItemPlanCesty" type="TextureRect" unique_id=1824405119]
 texture = ExtResource("2_ikona")

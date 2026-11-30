@@ -7,7 +7,7 @@ script = ExtResource("1_l5e3a")
 script_name = "ZadniVrata"
 description = "ch2_hs_zadni_vrata"
 cursor = 1
-interaction_polygon = PackedVector2Array(110, 290, 300, 290, 300, 640, 110, 640)
+interaction_polygon = PackedVector2Array(150, 270, 300, 270, 300, 730, 150, 730)
 metadata/vychod = true
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=295521366]

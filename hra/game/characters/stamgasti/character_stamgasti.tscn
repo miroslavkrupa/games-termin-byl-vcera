@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game/characters/stamgasti/character_stamgasti.gd" id="1_uxuti"]
 
-[ext_resource type="Texture2D" path="res://grafika/skici/postava_stamgasti.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://grafika/postavy/stamgasti_stoji/stamgasti_stoji.png" id="2_tex"]
 
 [node name="CharacterStamgasti" type="Area2D" unique_id=690354399]
 script = ExtResource("1_uxuti")
@@ -10,10 +10,10 @@ script_name = "Stamgasti"
 description = "ch2_hs_stamgasti"
 text_color = Color(0.91, 0.82, 0.63, 1)
 ignore_region_scaling = true
-walk_to_point = Vector2(-225, 40)
-dialog_pos = Vector2(0, -280)
+walk_to_point = Vector2(-302, 40)
+dialog_pos = Vector2(0, -322)
 cursor = 8
-interaction_polygon = PackedVector2Array(-165, -260, 165, -260, 165, 0, -165, 0)
+interaction_polygon = PackedVector2Array(-232, -300, 232, -300, 232, 0, -232, 0)
 
 [node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=168091973]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -21,12 +21,13 @@ polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2133646151]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1510524146]
+scale = Vector2(0.5000, 0.5000)
 texture = ExtResource("2_tex")
-offset = Vector2(0, -130)
+offset = Vector2(0, -300.0)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=600460449]
 visible = false
-polygon = PackedVector2Array(-165, -260, 165, -260, 165, 0, -165, 0)
+polygon = PackedVector2Array(-232, -300, 232, -300, 232, 0, -232, 0)
 
 [node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=959956588]
 visible = false

@@ -1,0 +1,15 @@
+{
+  "id": "k2-stamgasti",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png",
+    "hra/grafika/postavy/babicka_stoji/babicka_stoji.png",
+    "hra/grafika/postavy/starosta_stoji/starosta_stoji.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The reference images show three finished characters from a 2D point-and-click comedy adventure game. Draw one group of three pub regulars sitting around a table for the same game, painted by the same hand: exactly the same caricature style with exaggerated cartoon proportions (big heads, big noses, small feet), the same bold dark-brown outlines with varying weight, the same rich hand-painted shading with soft gradients, visible fabric texture and folds, the same amount of detail in faces, hair, hands and shoes, and the same muted warm palette of ochre, rust and faded teal. Do not draw the reference characters themselves.\nThree old regulars of a small-town pub sit close together around a small round wooden pub table with three half-empty glass beer mugs, a few round cardboard beer mats and a small chalk slate with nothing but tally strokes on it. On the left chair, seen in three-quarter view: a fat old man with a walrus moustache, a flat cap and braces over a striped shirt, leaning back with his hands on his belly. Behind the table in the middle, facing the viewer: a skinny old man with big ears, a knitted vest and a pencil behind his ear, leaning on his elbows, raising one finger like an expert about to give an estimate. On the right chair, seen in three-quarter view: a stocky bald man with bushy eyebrows and a blue work coat, arms crossed, nodding wisely. They look smug and all-knowing, like people who estimate other people's work all day.\nThe whole group is one compact cluster drawn large in the middle of the image, completely inside the image with free space on all sides, seen from the front at eye level, everything standing on one invisible baseline. All faces are clearly visible, turned towards the viewer, mouths closed. Flat pure magenta (#FF00FF) background everywhere, no ground, no floor, no shadows, no text, no letters, no numbers,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0555
+}

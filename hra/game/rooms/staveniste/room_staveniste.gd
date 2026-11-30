@@ -10,9 +10,9 @@ extends PopochiuRoom
 const Data := preload('room_staveniste_state.gd')
 const Slon := preload("res://game/minihry/slon/slon.gd")
 ## Kocour sedí na zemi u konce plotu (stejně jako u chaloupky, D96)
-const KOCOUR := Vector2(2255, 815)
+const KOCOUR := Vector2(2050, 866)
 ## Kde stojí vrátný na konci kapitoly (u jeřábu)
-const VRATNY := Vector2(430, 850)
+const VRATNY := Vector2(400, 884)
 
 var state: Data = load("res://game/rooms/staveniste/room_staveniste.tres")
 
@@ -21,6 +21,7 @@ var state: Data = load("res://game/rooms/staveniste/room_staveniste.tres")
 func _on_room_entered() -> void:
 	K2.obsad("Kocour", KOCOUR, true, self)
 	K2.obsad("Vratny", VRATNY, state.vratny_prisel, self)
+	K2.vratny_jerabnik(true)
 	nastav_scenu()
 	if C.player.last_room == "Hangar":
 		C.player.position = get_hotspot("Brana").walk_to_point
@@ -28,6 +29,10 @@ func _on_room_entered() -> void:
 	else:
 		C.player.position = get_hotspot("Ulicka").walk_to_point
 		C.player.face_left()
+
+
+func _on_room_exited() -> void:
+	K2.vratny_jerabnik(false)
 
 
 func _on_room_transition_finished() -> void:

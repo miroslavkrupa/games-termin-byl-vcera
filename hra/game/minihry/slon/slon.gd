@@ -32,33 +32,41 @@ func _init() -> void:
 	super()
 	nazev = "ch2_m04_nazev"
 	navod = "ch2_m04_navod"
+	# Podklad: vlevo kamenná deska, vpravo mlha, přes obě křídou nakreslený slon
+	podklad = "slon"
+	nadpis_venku = true
+	# anglické názvy kusů jsou delší a zalamují se do dvou řad: lístky jsou proto nižší
+	vyska_listku = 40.0
 
 
 func _obsah() -> void:
 	var pulky := HBoxContainer.new()
-	pulky.add_theme_constant_override("separation", 14)
+	pulky.add_theme_constant_override("separation", 44)
 	_sloupec.add_child(pulky)
 	var kamen := VBoxContainer.new()
 	kamen.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	kamen.size_flags_stretch_ratio = 1.25
 	pulky.add_child(kamen)
 	kamen.add_child(Styl.popisek("ui_m04_kamen", 30, Styl.REZ.darkened(0.3)))
 	for cast: Array in KAMEN:
 		var obsah := pole(tr("ch2_m04_cast_%s" % cast[0]), kamen)
 		for kus: Array in cast[1]:
-			var b := listek(tr("ch2_m04_kus_%s" % kus[0]), _na_kus.bind(kus[0], kus[1]))
+			var b := listek(tr("ch2_m04_kus_%s" % kus[0]), _na_kus.bind(kus[0], kus[1]), 21)
 			_kusy[kus[0]] = b
 			obsah.add_child(b)
+	# vlevo dole stojí na desce kolečko: kusy končí nad ním
+	var kolecko := Control.new()
+	kolecko.custom_minimum_size = Vector2(0, 54)
+	kamen.add_child(kolecko)
 	var mlha := VBoxContainer.new()
 	mlha.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pulky.add_child(mlha)
 	mlha.add_child(Styl.popisek("ui_m04_mlha", 30, Styl.PETROLEJ.darkened(0.2)))
 	for cast: String in MLHA:
 		var obsah := pole(tr("ch2_m04_cast_%s" % cast), mlha)
-		var blizko := listek(tr("ch2_m04_mlha_%s_blizko" % cast), _na_mlhu.bind(cast, true))
+		var blizko := listek(tr("ch2_m04_mlha_%s_blizko" % cast), _na_mlhu.bind(cast, true), 21)
 		_blizke[cast] = blizko
 		obsah.add_child(blizko)
-		var daleko := listek(tr("ch2_m04_mlha_%s_daleko" % cast), _na_mlhu.bind(cast, false))
+		var daleko := listek(tr("ch2_m04_mlha_%s_daleko" % cast), _na_mlhu.bind(cast, false), 21)
 		obarvi(daleko, false, true)
 		obsah.add_child(daleko)
 

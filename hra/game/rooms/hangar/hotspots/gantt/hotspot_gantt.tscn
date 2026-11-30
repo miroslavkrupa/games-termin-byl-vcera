@@ -7,7 +7,7 @@ script = ExtResource("1_h5dko")
 script_name = "Gantt"
 description = "ch2_hs_gantt"
 cursor = 1
-interaction_polygon = PackedVector2Array(1050, 60, 1250, 60, 1250, 290, 1050, 290)
+interaction_polygon = PackedVector2Array(990, 190, 1240, 190, 1240, 345, 990, 345)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1392076891]
 visible = false

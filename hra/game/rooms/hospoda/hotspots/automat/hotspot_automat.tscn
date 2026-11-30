@@ -7,7 +7,7 @@ script = ExtResource("1_xdnwq")
 script_name = "Automat"
 description = "ch2_hs_automat"
 cursor = 1
-interaction_polygon = PackedVector2Array(1150, 300, 1260, 300, 1260, 700, 1150, 700)
+interaction_polygon = PackedVector2Array(1124, 288, 1269, 288, 1269, 748, 1124, 748)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=250662931]
 visible = false

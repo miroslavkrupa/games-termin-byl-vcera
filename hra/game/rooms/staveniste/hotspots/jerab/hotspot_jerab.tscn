@@ -7,7 +7,7 @@ script = ExtResource("1_yhsv4")
 script_name = "Jerab"
 description = "ch2_hs_jerab"
 cursor = 1
-interaction_polygon = PackedVector2Array(520, 270, 760, 270, 760, 780, 520, 780)
+interaction_polygon = PackedVector2Array(392, 440, 517, 440, 517, 548, 572, 548, 572, 785, 597, 785, 597, 840, 282, 840, 282, 785, 320, 785, 320, 548, 392, 548)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=234937726]
 visible = false

@@ -1,0 +1,13 @@
+{
+  "id": "k2-obyvatele-stoji-mluveni-2",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/obyvatele_stoji_1x.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "This image shows a group of characters from a 2D point-and-click comedy adventure game on a flat magenta background. Edit only the mouths to make one frame of a talking animation: the old man in the bowler hat keeps his mouth closed; the woman in the headscarf has her mouth wide open as if saying A; the tall man has his mouth half open showing his teeth; the child keeps the mouth closed. Change nothing but the mouths and the skin right around them (moustaches move a little with the mouth).\nEverything else must stay exactly as in the input image, unchanged: the position and size of every figure and object, the hair, hats, ears, noses, eyes and eyebrows, the bodies, clothes, hands, the suitcases, bags, birdcage, lamp, teddy bear and plant, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle anything, do not move anything, do not add anything",
+  "cena_usd": 0.0545
+}

@@ -7,7 +7,7 @@ script = ExtResource("1_cnr28")
 script_name = "Dilna"
 description = "ch2_hs_dilna"
 cursor = 1
-interaction_polygon = PackedVector2Array(0, 640, 100, 640, 100, 940, 0, 940)
+interaction_polygon = PackedVector2Array(-94, 432, 6, 432, 6, 728, -94, 728)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=149826286]
 visible = false

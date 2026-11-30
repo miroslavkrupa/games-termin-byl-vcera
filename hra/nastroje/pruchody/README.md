@@ -32,7 +32,7 @@ nikdo nemluví ani nejde a GUI není blokované. Čeká nejvýš 120 sekund hry.
 | `akce Misto:pouzit` | klepnutí na aktivní místo, postavu nebo předmět v inventáři; místo `pouzit` jde `prohlednout` (pravé tlačítko) nebo `najet`; víc akcí se odděluje čárkou |
 | `volby Id,Id` | vybere volby dialogu, vždy když se nabídka ukáže; u nabídky přímo ze skriptu (Bára) je id pořadí od nuly |
 | `pouzij Predmet:Cil` | použije předmět na aktivní místo, postavu nebo jiný předmět |
-| `klepni a; b` | klepnutí v okně minihry: tlačítko podle klíče textu (`ui_m02_hotovo`), pole minihry (`pole:0` v M02 podle pořadí, `pole:cil` v M01 podle kolonky), souřadnice hry (`768,552`) nebo pauza (`p2`) |
+| `klepni a; b` | klepnutí v okně minihry: tlačítko podle klíče textu (`ui_m02_hotovo`) nebo podle značky `klic` (složka kartotéky `ch1_listek_most`, šipky na jejím lístku `nahoru`, `dolu`), pole minihry (`pole:0` v M02 podle pořadí, `pole:cil` v M01 podle kolonky), souřadnice hry (`768,552`) nebo pauza (`p2`) |
 | `mistnost Nazev` | kontrola: hra je v místnosti |
 | `hrac Nazev` | kontrola: hraje se za postavu |
 | `priznak nazev=hodnota` | kontrola příznaků v Globals, víc oddělených čárkou; přepínače `1` a `0`, za `=` nic znamená prázdný text |

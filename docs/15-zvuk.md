@@ -55,7 +55,8 @@ a šev smyčky; poslechem hudbu nikdo z nás dvou zatím neověřil (Claude zvuk
 | `vybrat.ogg`, `polozit.ogg` | zatím nezapojeno (výběr a položení lístku) | `select_001.ogg`, `drop_002.ogg` | Interface Sounds, Kenney |
 | `okno_otevrit.ogg`, `okno_zavrit.ogg` | okno minihry | `bookFlip1.ogg`, `bookClose.ogg` | 50 RPG sound effects, Kenney |
 | `sebrat.ogg` | předmět přibude do inventáře | `pluck_002.ogg` | Interface Sounds, Kenney |
-| `spravne.ogg`, `spatne.ogg` | výsledek minihry a kola souboje | `jingles_PIZZA02.ogg`, `jingles_PIZZA01.ogg` | 85 Short music jingles, Kenney |
+| `spravne.ogg` | dobrý výsledek minihry a kola souboje | vlastní syntéza, `tools/hudba/znelky.py` (D108) | naše |
+| `spatne.ogg` | špatný výsledek minihry a kola souboje | `jingles_PIZZA01.ogg` | 85 Short music jingles, Kenney |
 | `konec_kapitoly.ogg` | závěrečná obrazovka | `jingles_SAX02.ogg` | 85 Short music jingles, Kenney |
 | `dvere.ogg` | náměstí ↔ vestibul, náměstí ↔ chaloupka | `doorOpen_1.ogg` | 50 RPG sound effects, Kenney |
 | `razitko.ogg` | razítko v Komisi | `bookPlace2.ogg` | 50 RPG sound effects, Kenney |
@@ -77,7 +78,9 @@ Stažený balíček [202 More Sound Effects](https://opengameart.org/content/202
 
 - Klepání, razítko, skluz a rozhlas jsou náhradní zvuky vybrané podle názvu a délky (sekání do
   dřeva, položení knihy, klesající tón, dvojtón). Jestli sedí, ukáže až poslech.
-- Znělky „správně“ a „špatně“ jsou vybrané podle toho, jestli melodie stoupá, nebo klesá.
+- Znělka „špatně“ je vybraná podle toho, že melodie klesá. Znělka „správně“ z téhož balíčku
+  (stoupala po celotónové stupnici a na konci klesla) zněla při hraní jako neúspěch, proto ji
+  nahradil vlastní durový rozklad F A C F (D108). Poslechem ji autor ještě nepotvrdil.
 - Kroky, telefonní budka a ruch náměstí zatím nejsou.
 - Hudba a efekty nemají vlastní posuvníky hlasitosti, jen společný.
 - Vlastní téma (D91) čeká na poslech: jestli je melodie líbivá, jestli nástroje nezní uměle

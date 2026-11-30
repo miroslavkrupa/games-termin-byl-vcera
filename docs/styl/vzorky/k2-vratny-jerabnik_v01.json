@@ -1,0 +1,13 @@
+{
+  "id": "k2-vratny-jerabnik",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/vratny_jerabnik_1x.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "This image shows a character from a 2D point-and-click comedy adventure game on a flat magenta background: a sleepy town hall porter. Edit only his headwear: replace his uniform cap with a scuffed yellow construction hard hat that sits a little too small and crooked on his head, with a small blank white sticker on its front. A little of his hair shows under the hard hat as before.\nEverything else must stay exactly as in the input image, unchanged: the position and size of the figure, his face, sleepy half-closed eyes, big moustache, ears, the whole body, uniform jacket with brass buttons, hands, thermos flask, crossword newspaper, trousers, shoes, the outlines, colors and shading, and the flat pure magenta (#FF00FF) background. Do not redraw or restyle the figure, do not move it, do not add anything else, no text, no letters",
+  "cena_usd": 0.0618
+}

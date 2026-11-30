@@ -7,7 +7,7 @@ script = ExtResource("1_kdhis")
 script_name = "Vycep"
 description = "ch2_hs_vycep"
 cursor = 1
-interaction_polygon = PackedVector2Array(830, 380, 1130, 380, 1130, 700, 830, 700)
+interaction_polygon = PackedVector2Array(761, 330, 1136, 330, 1136, 765, 761, 765)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1545144377]
 visible = false

@@ -16,6 +16,7 @@ extends Node
 # - Rozhovory jsou nabídky přímo ze skriptu (K2.rozhovor), volby mají vlastní id.
 
 const Karta := preload("res://game/obrazovky/karta.gd")
+const Usta := preload("res://game/spolecne/usta.gd")
 const MLUVCI := "res://texty/mluvci.json"
 ## Jméno mluvčího v tabulce textů → postava ve hře
 const POSTAVY := {
@@ -355,8 +356,27 @@ func obsad(kdo: String, kde := Vector2.ZERO, ano := true, mistnost: PopochiuRoom
 			m.add_character(p)
 		p.position = kde
 		p.visible = true
+		# nové postavy kapitoly 2 v hospodě sedí (kdo má sedící obrázek), jinde stojí
+		if p.has_method("nastav_pozu"):
+			p.nastav_pozu("sedi" if m.script_name == "Hospoda" else "stoji")
 	elif je_tu:
 		m.remove_character(p)
+
+
+## Vrátný na staveništi nosí přilbu jeřábníka: jiný stojící obrázek a fáze úst (obličej je stejný,
+## tools/grafika/postavy_kap2.py vratny). Při odchodu ze staveniště se vrací ke své čepici.
+func vratny_jerabnik(ano: bool) -> void:
+	var v: PopochiuCharacter = C.get_character("Vratny")
+	var sada := "vratny_jerabnik" if ano else "vratny"
+	var textura: Texture2D = load("res://grafika/postavy/%s_stoji/%s_stoji.png" % [sada, sada])
+	if v.has_meta("usta_stoji") and v.get_meta("usta_stoji") == textura:
+		return
+	var stare = v.get("_usta")
+	if is_instance_valid(stare):
+		stare.free()
+	(v.get_node("Sprite2D") as Sprite2D).texture = textura
+	v.set_meta("usta_stoji", textura)
+	v.set("_usta", Usta.pripoj(v, null, sada))
 
 
 ## Bářiny reakce na předměty (hangár i Mlžná pláň); vrátí true, když zareagovala

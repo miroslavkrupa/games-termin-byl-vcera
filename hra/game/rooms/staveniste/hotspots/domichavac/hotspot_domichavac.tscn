@@ -7,7 +7,7 @@ script = ExtResource("1_a3plj")
 script_name = "Domichavac"
 description = "ch2_hs_domichavac"
 cursor = 1
-interaction_polygon = PackedVector2Array(1020, 560, 1280, 560, 1280, 780, 1020, 780)
+interaction_polygon = PackedVector2Array(784, 575, 1169, 575, 1169, 860, 784, 860)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1769598686]
 visible = false

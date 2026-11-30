@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game/inventory_items/kreda/inventory_item_kreda.gd" id="1_plhye"]
 
-[ext_resource type="Texture2D" path="res://grafika/skici/predmet_kreda.png" id="2_ikona"]
+[ext_resource type="Texture2D" path="res://grafika/predmety/kreda.png" id="2_ikona"]
 
 [node name="ItemKreda" type="TextureRect" unique_id=394351691]
 texture = ExtResource("2_ikona")

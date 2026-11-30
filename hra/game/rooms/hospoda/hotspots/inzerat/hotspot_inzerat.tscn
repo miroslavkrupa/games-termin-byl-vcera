@@ -7,7 +7,7 @@ script = ExtResource("1_1mmdj")
 script_name = "Inzerat"
 description = "ch2_hs_inzerat"
 cursor = 1
-interaction_polygon = PackedVector2Array(690, 230, 780, 230, 780, 340, 690, 340)
+interaction_polygon = PackedVector2Array(696, 250, 782, 250, 782, 370, 696, 370)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=259584169]
 visible = false

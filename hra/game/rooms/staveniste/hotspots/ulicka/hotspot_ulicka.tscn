@@ -7,7 +7,7 @@ script = ExtResource("1_uvhdp")
 script_name = "Ulicka"
 description = "ch2_hs_ulicka_namesti"
 cursor = 1
-interaction_polygon = PackedVector2Array(2320, 360, 2485, 360, 2485, 800, 2320, 800)
+interaction_polygon = PackedVector2Array(2074, 600, 2264, 600, 2264, 860, 2074, 860)
 metadata/vychod = true
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1803749195]

@@ -7,7 +7,7 @@ script = ExtResource("1_qntub")
 script_name = "Rampa"
 description = "ch2_hs_rampa"
 cursor = 1
-interaction_polygon = PackedVector2Array(60, 50, 1360, 50, 1360, 250, 60, 250)
+interaction_polygon = PackedVector2Array(-43, 355, 1487, 75, 1527, 200, 704, 385, -43, 530)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1611112100]
 visible = false

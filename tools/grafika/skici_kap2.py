@@ -5,7 +5,10 @@ aktivní místa na náměstí, nové postavy a předměty:
   - `obrazky`: nakreslí zástupná pozadí, kulisy, postavy a ikony do hra/grafika/skici/
     (ploché tvary v paletě stylové bible s popisky, ať je ve scéně poznat, co je co),
   - `zaloz`: založí objekty Popochiu nástrojem `godot --headless --path hra -- vytvor …`
-    (jen ty, které ještě nejsou) a doplní jim popisek, východ, obrázek a společný skript.
+    (jen ty, které ještě nejsou) a doplní jim popisek, východ, obrázek a společný skript,
+  - `rozmisti`: u existujících místností přepíše obrysy míst, body docházení, pochozí plochu
+    a pozadí podle rozvržení tady. Místnost s malovaným pozadím má klíč "pozadi" a místa
+    posazená podle malby; její skica se už nekreslí.
 
 Spuštění z kořene repozitáře (potřebuje Pillow: python3 -m venv venv && venv/bin/pip install pillow):
   venv/bin/python tools/grafika/skici_kap2.py obrazky
@@ -13,9 +16,11 @@ Spuštění z kořene repozitáře (potřebuje Pillow: python3 -m venv venv && v
 Po obou krocích: godot --headless --path hra --import
 
 Souřadnice jsou souřadnice místnosti: prostřední pás 3:2 je x 0–1536, pozadí na jednu obrazovku
-(2218 px) sahá od -341 do 1877, posuvné staveniště (3434 px) od -949 do 2485. Finální grafika
-nahradí obrázky 1:1 (stejná velikost a umístění), rozvržení tady pak slouží jako zadání.
+(2218 px) sahá od -341 do 1877, posuvné staveniště (3072 px) od -768 do 2304. Místnosti už mají
+malovaná pozadí (klíč "pozadi"), malované kulisy (kulisy_kap2.json) a postavy (postavy_kap2.py);
+zástupné skici se kreslí jen pro to, co malované ještě není (ikony předmětů).
 """
+import json
 import pathlib
 import re
 import subprocess
@@ -25,6 +30,10 @@ KOREN = pathlib.Path(__file__).resolve().parents[2]
 HRA = KOREN / "hra"
 SKICI = HRA / "grafika" / "skici"
 PISMO = HRA / "grafika" / "pisma" / "PatrickHand-Regular.ttf"
+# Malované kulisy (tools/grafika/kulisy_kap2.py): {Mistnost: {Kulisa: [x, y středu v místnosti]}};
+# obrázek je hra/grafika/mistnosti/<mistnost>_<kulisa>.png a zástupná skica se už nekreslí
+_MALOVANE = pathlib.Path(__file__).with_name("kulisy_kap2.json")
+MALOVANE = json.loads(_MALOVANE.read_text()) if _MALOVANE.exists() else {}
 
 # Paleta stylové bible (styl.gd)
 PAPIR = "#f3e4c2"
@@ -47,96 +56,104 @@ TMA = "#3a2614"
 # kulisa: (Nazev, x, y, š, v, popisek skici, barva)  – samostatný obrázek, hra ho ukazuje podle stavu
 MISTNOSTI = {
     "Staveniste": {
-        "sirka": 3434, "nebe": NEBE, "zem": "#c8b48a", "zem_y": 780,
-        "pochozi": "-900,820 2470,820 2470,1010 -900,1010",
-        "hloubka": ("-949,640 2485,640 2485,1024 -949,1024", 0.3, 0.56),
-        "kresba": [
-            # hangár vlevo, rampa nad staveništěm, babiččin dvorek vpravo
-            (-949, 140, 700, 640, "Hangár", KAMEN),
-            (1640, 360, 620, 300, "Babiččin dvorek (chaloupka mimo obraz)", TRAVA),
-            (1980, 400, 150, 150, "Okno", LISTEK),
-        ],
+        # Malované pozadí (k2-staveniste_v01): jeden obraz 3072 × 1024, místa jsou podle malby.
+        # Místnost je široká jako pozadí (dvě obrazovky) a posouvá se: místnost x = obrázek x − 768.
+        "pozadi": "res://grafika/mistnosti/staveniste.png", "sirka_mistnosti": 3072,
+        "sirka": 3072, "nebe": NEBE, "zem": "#c8b48a", "zem_y": 840,
+        "pochozi": "-690,868 2250,868 2250,1010 -690,1010",
+        "hloubka": ("-768,640 2304,640 2304,1024 -768,1024", 0.26, 0.4),
+        "kresba": [],
         "mista": [
-            ("Rampa", 60, 50, 1300, 200, "ch2_hs_rampa", (700, 860), False, "Rampa z roku 1994 (končí ve vzduchu)", KAMEN),
-            ("Brana", -820, 300, 420, 480, "ch2_hs_brana", (-600, 850), False, "Brána hangáru\n„Archa. Nevstupovat.“", "#7f8a8c"),
-            ("Slon", -740, 400, 270, 380, "ch2_hs_slon", (-470, 860), False, None, None),
-            ("Jerab", 520, 270, 240, 510, "ch2_hs_jerab", (640, 860), False, "Jeřáb\n„Obsluha jen s průkazem“", ZLUTA),
-            ("Lano", 790, 540, 140, 240, "ch2_hs_lano", (860, 860), False, "Naviják\n„Lano měněno: 1994“", REZ),
-            ("Domichavac", 1020, 560, 260, 220, "ch2_hs_domichavac", (1150, 860), False, "Domíchávač", PETROLEJ),
-            ("DvereSkladu", 1390, 440, 150, 340, "ch2_hs_dvere_skladu", (1465, 850), False, "Dveře skladu", "#7a5a3a"),
-            ("Plot", 1700, 580, 520, 200, "ch2_hs_plot", (1950, 870), False, "Babiččin plot", "#a9825a"),
-            ("Ulicka", 2320, 360, 165, 440, "ch2_hs_ulicka_namesti", (2400, 900), True, "Ulička\nna náměstí", TMA),
+            ("Rampa", 532, 80, 990, 290, "ch2_hs_rampa", (900, 900), False, "Rampa z roku 1994 (končí ve vzduchu)", KAMEN),
+            ("Brana", -568, 410, 400, 415, "ch2_hs_brana", (-368, 880), False, "Brána hangáru", "#7f8a8c"),
+            ("Slon", -425, 425, 270, 405, "ch2_hs_slon", (-300, 884), False, None, None),
+            ("Jerab", 320, 445, 252, 345, "ch2_hs_jerab", (540, 884), False, "Jeřáb", ZLUTA),
+            ("Lano", 612, 525, 150, 315, "ch2_hs_lano", (690, 884), False, "Naviják", REZ),
+            ("Domichavac", 784, 575, 385, 285, "ch2_hs_domichavac", (975, 886), False, "Domíchávač", PETROLEJ),
+            ("DvereSkladu", 1294, 600, 135, 250, "ch2_hs_dvere_skladu", (1360, 880), False, "Dveře skladu", "#7a5a3a"),
+            ("Plot", 1542, 705, 527, 135, "ch2_hs_plot", (1800, 884), False, "Babiččin plot", "#a9825a"),
+            ("Ulicka", 2074, 600, 190, 260, "ch2_hs_ulicka_namesti", (2170, 886), True, "Ulička\nna náměstí", TMA),
         ],
+        # Šikmá rampa a jeřáb (kabina, základ a kus věže pod rampou) mají obrys podle malby
+        "obrysy": {
+            "Rampa": [(-43, 355), (1487, 75), (1527, 200), (704, 385), (-43, 530)],
+            "Jerab": [(392, 440), (517, 440), (517, 548), (572, 548), (572, 785), (597, 785), (597, 840),
+                      (282, 840), (282, 785), (320, 785), (320, 548), (392, 548)],
+        },
         "kulisy": [
-            ("SlonVBrane", -740, 400, 270, 380, "SLON\n(rozdělaná práce)", "#b9b2a4"),
-            ("BranaOtevrena", -800, 320, 380, 460, "Otevřená brána", TMA),
-            ("Buchta", 1900, 540, 90, 50, "Buchta", ZLUTA),
-            ("BabickaMava", 1990, 410, 130, 130, "Babička mává", REZ),
-            ("Zaclona", 1990, 410, 130, 130, "Zatažená záclona", POLE),
-            ("Pradlo", 1720, 520, 300, 70, "Prádlo", LISTEK),
-            ("LanoNove", 800, 550, 120, 110, "Nové lano", PETROLEJ),
-            ("Beton", 900, 250, 360, 60, "První beton", KAMEN),
+            ("SlonVBrane", -520, 470, 290, 355, "SLON\n(rozdělaná práce)", "#b9b2a4"),
+            ("BranaOtevrena", -565, 415, 395, 410, "Otevřená brána", TMA),
+            ("Buchta", 1804, 672, 70, 40, "Buchta", ZLUTA),
+            ("BabickaMava", 1905, 478, 92, 124, "Babička\nmává", REZ),
+            ("Zaclona", 1905, 478, 92, 124, "Záclona", POLE),
+            ("Pradlo", 1598, 588, 180, 110, "Prádlo", LISTEK),
+            ("LanoNove", 640, 520, 110, 110, "Nové lano", PETROLEJ),
+            ("Beton", 1290, 62, 230, 50, "První beton", KAMEN),
         ],
     },
     "Hangar": {
+        # Malované pozadí (k2-hangar_v01); místa jsou podle malby. Místnost je široká jako pozadí
+        # a posouvá se (boční dveře a brána ven leží mimo prostřední pás 3:2).
+        "pozadi": "res://grafika/mistnosti/hangar.png", "sirka_mistnosti": 2218,
         "sirka": 2218, "nebe": "#8f9a98", "zem": "#8d8676", "zem_y": 730,
-        "pochozi": "20,750 1516,750 1516,1010 20,1010",
-        "hloubka": ("-341,640 1877,640 1877,1024 -341,1024", 0.3, 0.56),
+        "pochozi": "-200,785 1720,785 1720,1010 -200,1010",
+        "hloubka": ("-341,640 1877,640 1877,1024 -341,1024", 0.26, 0.4),
         "kresba": [],
         "mista": [
-            ("Archa", 420, 170, 600, 480, "ch2_hs_archa", (720, 790), False, "ARCHA (vrak)", REZ),
-            ("Kokpit", 440, 200, 150, 140, "ch2_hs_kokpit", (500, 780), False, "Kokpit", PETROLEJ),
-            ("Zebrik", 800, 380, 70, 290, "ch2_hs_zebrik", (835, 780), False, "Žebřík", ZLUTA),
-            ("Kabely", 520, 655, 260, 70, "ch2_hs_kabely", (650, 790), False, "Okousané kabely", TMA),
-            ("Dilna", 0, 640, 100, 300, "ch2_hs_dilna", (130, 900), False, "Boční\ndveře", "#7a5a3a"),
-            ("ZadniVrata", 110, 290, 190, 350, "ch2_hs_zadni_vrata", (205, 770), True, "Zadní vrata\n(mlha)", MLHA),
-            ("Vykresy", 310, 140, 100, 260, "ch2_hs_vykresy", (360, 770), False, "Výkresy\n1994", LISTEK),
-            ("Gantt", 1050, 60, 200, 230, "ch2_hs_gantt", (1150, 780), False, None, None),
-            ("Kalendar", 1060, 320, 90, 130, "ch2_hs_kalendar", (1105, 780), False, "Kalendář", LISTEK),
-            ("Stul", 1050, 610, 220, 120, "ch2_hs_stul", (1160, 800), False, "Stůl", "#7a5a3a"),
-            ("Tabule", 1270, 150, 240, 290, "ch2_hs_tabule", (1340, 780), False, "Tabule s magnety", PETROLEJ),
-            ("Cil", 1270, 70, 240, 70, "ch2_hs_cil", (1340, 780), False, None, None),
-            ("Brana", 1440, 480, 96, 440, "ch2_hs_brana_ven", (1410, 880), True, "Brána\nven", TMA),
+            ("Archa", 416, 335, 665, 365, "ch2_hs_archa", (700, 810), False, "ARCHA (vrak)", REZ),
+            ("Kokpit", 451, 238, 210, 112, "ch2_hs_kokpit", (520, 805), False, "Kokpit", PETROLEJ),
+            ("Zebrik", 764, 400, 94, 360, "ch2_hs_zebrik", (790, 805), False, "Žebřík", ZLUTA),
+            ("Kabely", 581, 690, 180, 72, "ch2_hs_kabely", (660, 810), False, "Okousané kabely", TMA),
+            ("Dilna", -94, 432, 100, 296, "ch2_hs_dilna", (-40, 795), False, "Boční\ndveře", "#7a5a3a"),
+            ("ZadniVrata", 150, 270, 150, 460, "ch2_hs_zadni_vrata", (230, 795), True, "Zadní vrata\n(mlha)", MLHA),
+            ("Vykresy", 326, 200, 110, 300, "ch2_hs_vykresy", (390, 800), False, "Výkresy\n1994", LISTEK),
+            ("Gantt", 990, 190, 250, 155, "ch2_hs_gantt", (1100, 800), False, None, None),
+            ("Kalendar", 1116, 357, 80, 118, "ch2_hs_kalendar", (1150, 800), False, "Kalendář", LISTEK),
+            ("Stul", 1081, 615, 313, 140, "ch2_hs_stul", (1240, 810), False, "Stůl", "#7a5a3a"),
+            ("Tabule", 1258, 280, 160, 240, "ch2_hs_tabule", (1330, 800), False, "Tabule s magnety", PETROLEJ),
+            ("Cil", 1258, 205, 160, 65, "ch2_hs_cil", (1330, 800), False, None, None),
+            ("Brana", 1560, 280, 160, 460, "ch2_hs_brana_ven", (1640, 800), True, "Brána\nven", TMA),
         ],
         "kulisy": [
-            ("GanttNaStene", 1050, 60, 200, 230, "Rudův Gantt\n(214 řádků)", LISTEK),
-            ("CilNadTabuli", 1270, 70, 240, 70, "Odvézt všechny obyvatele", LISTEK),
-            ("MlznaPulka", 880, 520, 150, 200, "Zbytek\nmlžné půlky", MLHA),
-            ("KrabiceVKokpitu", 480, 280, 70, 50, "Krabice", "#a9825a"),
-            ("KrabiceNaTabuli", 1270, 150, 240, 290, "Frameworkova krabice\nna všechno", "#a9825a"),
+            ("GanttNaStene", 990, 190, 250, 155, "Rudův Gantt\n(214 řádků)", LISTEK),
+            ("CilNadTabuli", 1258, 205, 160, 65, "Odvézt všechny", LISTEK),
+            ("MlznaPulka", 950, 610, 120, 150, "Zbytek\nmlžné půlky", MLHA),
+            ("KrabiceVKokpitu", 583, 298, 56, 40, "Krabice", "#a9825a"),
+            ("KrabiceNaTabuli", 1258, 280, 160, 240, "Frameworkova\nkrabice", "#a9825a"),
         ],
     },
     "Hospoda": {
-        "sirka": 2218, "nebe": "#c9a97a", "zem": "#8a6a44", "zem_y": 710,
-        "pochozi": "60,730 1500,730 1500,1010 60,1010",
-        "hloubka": ("-341,640 1877,640 1877,1024 -341,1024", 0.3, 0.56),
-        "kresba": [
-            (300, 600, 300, 110, "Stůl štamgastů", "#7a5a3a"),
-            (860, 250, 240, 90, "„Obsluha: fáze 2“", LISTEK),
-        ],
+        # Malované pozadí (k2-hospoda_v01, tools/vzorky/zadani-kap2.json); místa jsou podle malby
+        "pozadi": "res://grafika/mistnosti/hospoda.png",
+        "sirka": 2218, "nebe": "#c9a97a", "zem": "#8a6a44", "zem_y": 740,
+        "pochozi": "150,775 1520,775 1520,1010 40,1010 40,800",
+        "hloubka": ("-341,640 1877,640 1877,1024 -341,1024", 0.26, 0.4),
+        "kresba": [],
         "mista": [
-            ("Dvere", 0, 300, 120, 420, "ch2_hs_dvere_hospody", (140, 800), True, "Dveře\nna náměstí", TMA),
-            ("TabuleOdhad", 160, 170, 210, 230, "ch2_hs_tabule_odhad", (265, 770), False, "Odhad dne:\ndva dny\n(křída)", PETROLEJ),
-            ("Sazky", 400, 150, 260, 240, "ch2_hs_sazky", (530, 770), False, "Sázková tabule\n(samé „dva dny“)", PETROLEJ),
-            ("Inzerat", 690, 230, 90, 110, "ch2_hs_inzerat", (735, 770), False, "Inzerát", LISTEK),
-            ("ViklavyStul", 640, 590, 170, 120, "ch2_hs_viklavy_stul", (725, 790), False, "Viklavý stůl", "#7a5a3a"),
-            ("Vycep", 830, 380, 300, 320, "ch2_hs_vycep", (980, 770), False, "Výčep s tácky", REZ),
-            ("Automat", 1150, 300, 110, 400, "ch2_hs_automat", (1205, 770), False, "Hrací\nautomat", ZLUTA),
-            ("Hasicak", 1280, 380, 60, 150, "ch2_hs_hasicak", (1310, 770), False, "Hasičák", "#b3402c"),
-            ("Lavice", 1350, 500, 186, 200, "ch2_hs_lavice", (1440, 790), False, "Lavice u okna", "#7a5a3a"),
+            ("Dvere", -20, 310, 152, 425, "ch2_hs_dvere_hospody", (165, 800), True, "Dveře\nna náměstí", TMA),
+            ("TabuleOdhad", 176, 200, 210, 240, "ch2_hs_tabule_odhad", (290, 790), False, "Odhad dne", PETROLEJ),
+            ("Sazky", 411, 175, 250, 265, "ch2_hs_sazky", (540, 790), False, "Sázková tabule", PETROLEJ),
+            ("Inzerat", 696, 250, 86, 120, "ch2_hs_inzerat", (690, 790), False, "Inzerát", LISTEK),
+            ("ViklavyStul", 596, 615, 176, 150, "ch2_hs_viklavy_stul", (680, 800), False, "Viklavý stůl", "#7a5a3a"),
+            ("Vycep", 761, 330, 375, 435, "ch2_hs_vycep", (950, 800), False, "Výčep s tácky", REZ),
+            ("Automat", 1124, 288, 145, 460, "ch2_hs_automat", (1195, 800), False, "Hrací automat", ZLUTA),
+            ("Hasicak", 1281, 385, 72, 185, "ch2_hs_hasicak", (1315, 800), False, "Hasičák", "#b3402c"),
+            ("Lavice", 1349, 520, 286, 232, "ch2_hs_lavice", (1440, 800), False, "Lavice u okna", "#7a5a3a"),
         ],
         "kulisy": [],
     },
     "MlznaPlan": {
+        # Malované pozadí (k2-mlzna-plan_v01); místa jsou podle malby
+        "pozadi": "res://grafika/mistnosti/mlzna_plan.png",
         "sirka": 2218, "nebe": MLHA, "zem": TRAVA, "zem_y": 760,
-        "pochozi": "60,800 1500,800 1500,1010 60,1010",
-        "hloubka": ("-341,640 1877,640 1877,1024 -341,1024", 0.3, 0.56),
+        "pochozi": "-60,812 1520,812 1520,1010 -60,1010",
+        "hloubka": ("-341,640 1877,640 1877,1024 -341,1024", 0.26, 0.4),
         "kresba": [],
         "mista": [
-            ("Mlha", 480, 60, 1056, 480, "ch2_hs_mlha", (900, 820), False, "MLHA", "#f2f4f0"),
-            ("ZadniVrata", 0, 330, 170, 470, "ch2_hs_zadni_vrata", (190, 860), True, "Zadní vrata\nhangáru", KAMEN),
-            ("Rozcestnik", 300, 360, 110, 420, "ch2_hs_rozcestnik", (355, 850), False, "Rozcestník\n„Sem“", "#a9825a"),
-            ("Kamen", 640, 630, 280, 170, "ch2_hs_kamen", (780, 870), False, "Velký kámen\n(místo na mapu)", KAMEN),
+            ("Mlha", 470, 60, 1066, 550, "ch2_hs_mlha", (1230, 835), False, "MLHA", "#f2f4f0"),
+            ("ZadniVrata", -40, 170, 215, 580, "ch2_hs_zadni_vrata", (140, 820), True, "Zadní vrata\nhangáru", KAMEN),
+            ("Rozcestnik", 296, 295, 156, 495, "ch2_hs_rozcestnik", (405, 828), False, "Rozcestník", "#a9825a"),
+            ("Kamen", 631, 625, 380, 180, "ch2_hs_kamen", (820, 842), False, "Velký kámen\n(místo na mapu)", KAMEN),
         ],
         "kulisy": [],
     },
@@ -214,32 +231,39 @@ def obrazky():
     for nazev, m in MISTNOSTI.items():
         sirka = m["sirka"]
         ox = (sirka - 1536) // 2
-        img = Image.new("RGB", (sirka, 1024), m["nebe"])
-        d = ImageDraw.Draw(img)
-        d.rectangle([0, m["zem_y"], sirka, 1024], fill=m["zem"])
-        d.line([0, m["zem_y"], sirka, m["zem_y"]], fill=OBRYS, width=5)
-        # hranice prostředního pásu 3:2 (důležitý obsah musí být uvnitř)
-        for x in (ox, ox + 1536):
-            for y in range(0, 1024, 40):
-                d.line([x, y, x, y + 16], fill="#00000030", width=2)
-        for (x, y, s, v, text, barva) in m["kresba"]:
-            blok(d, x + ox, y, s, v, text, barva)
-        for (_n, x, y, s, v, _k, _kam, _vych, text, barva) in m["mista"]:
-            if barva:
+        if "pozadi" not in m:
+            img = Image.new("RGB", (sirka, 1024), m["nebe"])
+            d = ImageDraw.Draw(img)
+            d.rectangle([0, m["zem_y"], sirka, 1024], fill=m["zem"])
+            d.line([0, m["zem_y"], sirka, m["zem_y"]], fill=OBRYS, width=5)
+            # hranice prostředního pásu 3:2 (důležitý obsah musí být uvnitř)
+            for x in (ox, ox + 1536):
+                for y in range(0, 1024, 40):
+                    d.line([x, y, x, y + 16], fill="#00000030", width=2)
+            for (x, y, s, v, text, barva) in m["kresba"]:
                 blok(d, x + ox, y, s, v, text, barva)
-        d.text((ox + 20, 12), "SKICA: %s" % nazev, font=pismo(34), fill=TMA)
-        img.save(SKICI / ("%s.png" % snake(nazev)))
+            for (_n, x, y, s, v, _k, _kam, _vych, text, barva) in m["mista"]:
+                if barva:
+                    blok(d, x + ox, y, s, v, text, barva)
+            d.text((ox + 20, 12), "SKICA: %s" % nazev, font=pismo(34), fill=TMA)
+            img.save(SKICI / ("%s.png" % snake(nazev)))
         for (kn, _x, _y, s, v, text, barva) in m["kulisy"]:
+            if kn in MALOVANE.get(nazev, {}):
+                continue
             k = Image.new("RGBA", (s, v), (0, 0, 0, 0))
             blok(ImageDraw.Draw(k), 2, 2, s - 5, v - 5, text, barva, 26)
             k.save(SKICI / ("%s_%s.png" % (snake(nazev), snake(kn))))
     for nazev, m in PRIDAT.items():
         for (kn, _x, _y, s, v, text, barva) in m["kulisy"]:
+            if kn in MALOVANE.get(nazev, {}):
+                continue
             k = Image.new("RGBA", (s, v), (0, 0, 0, 0))
             blok(ImageDraw.Draw(k), 2, 2, s - 5, v - 5, text, barva, 26)
             k.save(SKICI / ("%s_%s.png" % (snake(nazev), snake(kn))))
 
     for (nazev, _klic, _text, telo, s, v, popisek) in POSTAVY:
+        if (HRA / "grafika" / "postavy" / ("%s_stoji" % snake(nazev))).exists():
+            continue   # postava už má malovaný obrázek (tools/grafika/postavy_kap2.py)
         img = Image.new("RGBA", (s, v), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
         if s > 200:
@@ -254,11 +278,13 @@ def obrazky():
         img.save(SKICI / ("postava_%s.png" % snake(nazev)))
 
     for (nazev, _klic, popisek, barva) in PREDMETY:
+        if (HRA / "grafika" / "predmety" / ("%s.png" % snake(nazev))).exists():
+            continue   # předmět už má malovanou ikonu (tools/grafika/ikony_predmetu.py)
         img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
         blok(ImageDraw.Draw(img), 10, 22, 108, 84, popisek, barva, 30)
         img.save(SKICI / ("predmet_%s.png" % snake(nazev)))
 
-    # Podklady miniher kreslí hra kódem (game/minihry/…), tady nic
+    # Podklady miniher jsou malované (tools/grafika/podklady_miniher.py), tady nic
     print("Skici uloženy do %s" % SKICI.relative_to(KOREN))
 
 
@@ -363,6 +389,8 @@ def zaloz():
         if not slozka.exists():
             vytvor("predmet", nazev)
         scena = slozka / ("inventory_item_%s.tscn" % snake(nazev))
+        if "predmety/%s.png" % snake(nazev) in scena.read_text(encoding="utf-8"):
+            continue
         if "skici/predmet_" not in scena.read_text(encoding="utf-8"):
             uprav(scena, [
                 (r'^(\[ext_resource type="Script".*\])$',
@@ -379,8 +407,45 @@ def zaloz():
     print("Hotovo. Teď: godot --headless --path hra --import")
 
 
+def rozmisti():
+    """Přepíše obrysy aktivních míst, body, kam postava dojde, pochozí plochu a pozadí existujících
+    místností podle rozvržení tady (po výměně skici za malované pozadí se místa posunou)."""
+    for mistnost, m in {**MISTNOSTI, **PRIDAT}.items():
+        slozka = HRA / "game" / "rooms" / snake(mistnost)
+        scena = slozka / ("room_%s.tscn" % snake(mistnost))
+        for (nazev, x, y, s, v, _klic, kam, _vychod, _text, _barva) in m["mista"]:
+            obrys = m.get("obrysy", {}).get(nazev, [(x, y), (x + s, y), (x + s, y + v), (x, y + v)])
+            body = "PackedVector2Array(%s)" % ", ".join("%d, %d" % bod for bod in obrys)
+            uprav(slozka / "hotspots" / snake(nazev) / ("hotspot_%s.tscn" % snake(nazev)),
+                  [(r"^interaction_polygon = PackedVector2Array\(.*\)$", "interaction_polygon = " + body)])
+            uprav(scena, [(r'(\[node name="%s" parent="Hotspots"[^\n]*\]\nwalk_to_point = )Vector2\([^)]*\)' % nazev,
+                           r"\1Vector2(%d, %d)" % kam)])
+        for (nazev, x, y, s, v, _text, _barva) in m["kulisy"]:
+            stred = (x + s // 2, y + v // 2)
+            if nazev in MALOVANE.get(mistnost, {}):
+                stred = tuple(MALOVANE[mistnost][nazev])
+                obrazek = "%s_%s.png" % (snake(mistnost), snake(nazev))
+                text = scena.read_text(encoding="utf-8")
+                scena.write_text(text.replace('path="res://grafika/skici/%s"' % obrazek,
+                                              'path="res://grafika/mistnosti/%s"' % obrazek), encoding="utf-8")
+            uprav(scena, [(r'(\[node name="%s" parent="Props"[^\n]*\]\nposition = )Vector2\([^)]*\)' % nazev,
+                           r"\1Vector2(%d, %d)" % stred)])
+        if "hloubka" in m:
+            # Ruda se zmenšuje do hloubky; vedlejší postavy mají pevnou velikost (Bára je 80 % Rudy)
+            uprav(scena, [(r"^scale_top = [\d.]+$", "scale_top = %s" % m["hloubka"][1]),
+                          (r"^scale_bottom = [\d.]+$", "scale_bottom = %s" % m["hloubka"][2])])
+        if "sirka_mistnosti" in m:
+            uprav(scena, [(r"^width = \d+$", "width = %d" % m["sirka_mistnosti"])])
+        if "pozadi" in m:
+            uprav(scena, [(r'path="res://grafika/(skici|mistnosti)/%s\.png"' % snake(mistnost), 'path="%s"' % m["pozadi"])])
+        if "pochozi" in m:
+            vytvor("pochozi_obrys", mistnost, "Podlaha", m["pochozi"])
+    print("Hotovo. Teď: godot --headless --path hra --import")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("obrazky", "zaloz"):
+    PRIKAZY = {"obrazky": obrazky, "zaloz": zaloz, "rozmisti": rozmisti}
+    if len(sys.argv) < 2 or sys.argv[1] not in PRIKAZY:
         print(__doc__)
         sys.exit(1)
-    obrazky() if sys.argv[1] == "obrazky" else zaloz()
+    PRIKAZY[sys.argv[1]]()

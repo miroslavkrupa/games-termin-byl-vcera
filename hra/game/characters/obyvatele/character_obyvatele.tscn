@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://game/characters/obyvatele/character_obyvatele.gd" id="1_11jmc"]
 
-[ext_resource type="Texture2D" path="res://grafika/skici/postava_obyvatele.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://grafika/postavy/obyvatele_stoji/obyvatele_stoji.png" id="2_tex"]
 
 [node name="CharacterObyvatele" type="Area2D" unique_id=486245588]
 script = ExtResource("1_11jmc")
@@ -10,10 +10,10 @@ script_name = "Obyvatele"
 description = "ch2_hs_obyvatele"
 text_color = Color(0.88, 0.88, 0.82, 1)
 ignore_region_scaling = true
-walk_to_point = Vector2(-210, 40)
-dialog_pos = Vector2(0, -320)
+walk_to_point = Vector2(-288, 40)
+dialog_pos = Vector2(0, -382)
 cursor = 8
-interaction_polygon = PackedVector2Array(-150, -300, 150, -300, 150, 0, -150, 0)
+interaction_polygon = PackedVector2Array(-218, -360, 218, -360, 218, 0, -218, 0)
 
 [node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=1194118781]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -21,12 +21,13 @@ polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1899599610]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=917451301]
+scale = Vector2(0.6000, 0.6000)
 texture = ExtResource("2_tex")
-offset = Vector2(0, -150)
+offset = Vector2(0, -300.0)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=471560741]
 visible = false
-polygon = PackedVector2Array(-150, -300, 150, -300, 150, 0, -150, 0)
+polygon = PackedVector2Array(-218, -360, 218, -360, 218, 0, -218, 0)
 
 [node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1446622127]
 visible = false

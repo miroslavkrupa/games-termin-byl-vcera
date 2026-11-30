@@ -10,10 +10,11 @@ extends PopochiuRoom
 const Data := preload('room_hospoda_state.gd')
 ## Kde kdo v hospodě stojí
 const MISTA := {
-	"Norbert": Vector2(230, 905), "Vera": Vector2(590, 945), "Zdenda": Vector2(860, 800),
-	"Krystof": Vector2(1090, 965), "Pepa": Vector2(1290, 860), "Klara": Vector2(1400, 965),
+	"Norbert": Vector2(290, 965), "Vera": Vector2(530, 965), "Zdenda": Vector2(815, 878),
+	"Krystof": Vector2(1050, 965), "Pepa": Vector2(1250, 925), "Klara": Vector2(1470, 960),
 }
-const STAMGASTI := Vector2(450, 715)
+## Štamgasti sedí u zdi pod tabulemi (v pozadí je pro ně volné místo)
+const STAMGASTI := Vector2(370, 772)
 
 var state: Data = load("res://game/rooms/hospoda/room_hospoda.tres")
 

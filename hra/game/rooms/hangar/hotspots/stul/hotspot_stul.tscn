@@ -7,7 +7,7 @@ script = ExtResource("1_hh8bf")
 script_name = "Stul"
 description = "ch2_hs_stul"
 cursor = 1
-interaction_polygon = PackedVector2Array(1050, 610, 1270, 610, 1270, 730, 1050, 730)
+interaction_polygon = PackedVector2Array(1081, 615, 1394, 615, 1394, 755, 1081, 755)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=773985161]
 visible = false

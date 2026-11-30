@@ -54,10 +54,12 @@ pouzij KavovePero:Lumir
 ma Tlacitko,Karta
 ma Mapa                                                                  @!E
 nema Mapa                                                                @E
-# Řazení kartotéky od příčiny k následku (15, D99): dvě chybná čtení (nahoře není most; Archa
-# moc brzo) a tři výměny lístků
+# Řazení kartotéky od příčiny k následku (15, D99; složky v šuplíku D105): dvě chybná čtení
+# (nahoře není most; kašna moc brzo). Klepnutí na složku ji vytáhne, šipky na jejím lístku ji
+# posunou dozadu (nahoru) nebo dopředu (dolu)
 akce Kartoteka:pouzit
-klepni ui_razeni_hotovo; ch1_listek_kasna; ch1_listek_most; ui_razeni_hotovo; ch1_listek_archa; ch1_listek_leseni; ch1_listek_kasna; ch1_listek_archa; ui_razeni_hotovo
+klepni ui_razeni_hotovo; ch1_listek_most; nahoru; nahoru; nahoru; nahoru; ui_razeni_hotovo
+klepni ch1_listek_leseni; nahoru; nahoru; nahoru; nahoru; ch1_listek_kasna; dolu; dolu; dolu; ch1_listek_archa; dolu; dolu; ui_razeni_hotovo
 ma Zadani
 akce Schody:pouzit
 mistnost Vestibul
@@ -94,9 +96,10 @@ mistnost Komise
 akce Stul:pouzit
 # M02 (D99): pole 0 nahoře vlevo (může zastavit), 1 nahoře vpravo (může a záleží mu), 2 dole vlevo,
 # 3 dole vpravo (záleží mu). Vrátný jde nejdřív špatně (Pembok to okomentuje), pak správně.
-klepni postava_vratny; pole:0; postava_vratny; pole:2; postava_starosta; pole:1; postava_predseda; pole:1; postava_babicka; pole:0; postava_pan_zmena; pole:3; postava_bara; pole:3; ch1_m02_obyvatele; pole:3; ui_m02_hotovo     @!E
+# Po Hotovo Pembok vyloží čtyři kvadranty a shrne je: pětkrát Dál (D107).
+klepni postava_vratny; pole:0; postava_vratny; pole:2; postava_starosta; pole:1; postava_predseda; pole:1; postava_babicka; pole:0; postava_pan_zmena; pole:3; postava_bara; pole:3; ch1_m02_obyvatele; pole:3; ui_m02_hotovo; ui_dal; ui_dal; ui_dal; ui_dal; ui_dal     @!E
 # E: babička je šedá karta, Pembok jednou upozorní a druhé odevzdání projde
-klepni postava_vratny; pole:2; postava_starosta; pole:1; postava_predseda; pole:1; postava_pan_zmena; pole:3; postava_bara; pole:3; ch1_m02_obyvatele; pole:3; ui_m02_hotovo; ui_m02_hotovo     @E
+klepni postava_vratny; pole:2; postava_starosta; pole:1; postava_predseda; pole:1; postava_pan_zmena; pole:3; postava_bara; pole:3; ch1_m02_obyvatele; pole:3; ui_m02_hotovo; ui_m02_hotovo; ui_dal; ui_dal; ui_dal; ui_dal; ui_dal     @E
 # M01 (D99): útržky do kolonek, jedno čtení (Pan Změna najde díru v „co nepatří“) a odevzdat,
 # jak to je; A nemá útržek s kritérii od Báry, do kolonky jde Rudova slabá formulace
 klepni ch1_m01_utrzek_cil; pole:cil; ch1_m01_utrzek_termin; pole:termin; ch1_m01_utrzek_kriteria; pole:kriteria; ch1_m01_utrzek_mimo_nesmysl; pole:mimo; ch1_m01_utrzek_kdo; pole:kdo; ui_m01_precist; ui_m01_hotovo     @!A

@@ -1,0 +1,14 @@
+{
+  "id": "k2-staveniste-brana",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1024x1024",
+  "paleta": null,
+  "reference": [
+    "tools/vzorky/predlohy/k2-staveniste-brana.png",
+    "tools/vzorky/predlohy/k2-staveniste-brana_znacka.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The first image is a part of a finished background from a 2D point-and-click comedy adventure game. The second image is the same picture with a red rectangle that marks one place. Edit the first image only inside the place marked by that red rectangle: the big sliding sheet-metal gate of the hangar is now wide open: both leaves have slid apart to the sides so that only a narrow strip of each leaf is still visible at the left and right edge of the gate frame, the left strip still carrying the enamel plate with the red crossed-out circle. Through the open gate you look into the dark inside of the hangar: deep warm brown shadow, a cracked concrete floor continuing inside, a soft beam of dusty daylight falling from a skylight, and in it the dim silhouette of the rounded rust-brown hull of an old ship standing on wooden trestles.\nEverything else in the image must stay exactly as in the first input image, unchanged and at the same place: all other objects, the ground, the sky, perspective, outlines, colors, lighting and hand-painted texture. Paint the changes in exactly the same drawing style as the rest: bold thick dark-brown outlines, flat colors with simple soft shading, subtle hand-painted texture. Do not restyle or redraw the rest of the picture, do not move anything, do not draw the red rectangle itself, no text, no letters, no numbers, no people",
+  "cena_usd": 0.0705
+}

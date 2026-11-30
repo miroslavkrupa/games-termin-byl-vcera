@@ -7,7 +7,7 @@ script = ExtResource("1_c0ixl")
 script_name = "TabuleOdhad"
 description = "ch2_hs_tabule_odhad"
 cursor = 1
-interaction_polygon = PackedVector2Array(160, 170, 370, 170, 370, 400, 160, 400)
+interaction_polygon = PackedVector2Array(176, 200, 386, 200, 386, 440, 176, 440)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=818851356]
 visible = false

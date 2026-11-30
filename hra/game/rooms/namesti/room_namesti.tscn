@@ -18,7 +18,7 @@
 [ext_resource type="Texture2D" path="res://grafika/mistnosti/namesti_den_lampa_popredi.png" id="10_18pl4"]
 [ext_resource type="PackedScene" path="res://game/characters/pan_zmena/character_pan_zmena.tscn" id="10_j80a0"]
 [ext_resource type="PackedScene" path="res://game/rooms/namesti/props/stit_hospody/prop_stit_hospody.tscn" id="11_aojau"]
-[ext_resource type="Texture2D" path="res://grafika/skici/namesti_stit_hospody.png" id="12_hrfg8"]
+[ext_resource type="Texture2D" path="res://grafika/mistnosti/namesti_stit_hospody.png" id="12_hrfg8"]
 [ext_resource type="PackedScene" path="res://game/rooms/namesti/hotspots/ulicka/hotspot_ulicka.tscn" id="12_ynjll"]
 [ext_resource type="PackedScene" path="res://game/rooms/namesti/hotspots/amplion/hotspot_amplion.tscn" id="13_pkldj"]
 [ext_resource type="PackedScene" path="res://game/characters/bara/character_bara.tscn" id="14_cmmcn"]
@@ -60,7 +60,7 @@ texture = ExtResource("10_18pl4")
 baseline = 142
 
 [node name="StitHospody" parent="Props" unique_id=1817753788 instance=ExtResource("11_aojau")]
-position = Vector2(2035, 475)
+position = Vector2(2038, 436)
 texture = ExtResource("12_hrfg8")
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1536900053]

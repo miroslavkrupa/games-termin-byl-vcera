@@ -49,7 +49,8 @@ func _init() -> void:
 	super()
 	nazev = "ch2_m06_nazev"
 	navod = "ch2_m06_navod"
-	sirka = 1440.0
+	podklad = "mapa"
+	nadpis_venku = true
 
 
 func _obsah() -> void:
@@ -73,9 +74,9 @@ func _obsah() -> void:
 		_bunky_cesta.append(_bunka(mrizka))
 	mrizka.add_child(Control.new())
 	for i in SLOUPCE.size():
-		var l := Styl.popisek("", 20, Styl.PETROLEJ.darkened(0.25))
+		var l := Styl.popisek("", 18, Styl.PETROLEJ.darkened(0.25))
 		l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		l.custom_minimum_size = Vector2(150, 54)
+		l.custom_minimum_size = Vector2(136, 54)
 		mrizka.add_child(l)
 		_bunky_most.append(l)
 	mrizka.add_child(_nadpis_radku("ui_m06_reka"))
@@ -248,14 +249,14 @@ func _nadpis_radku(klic: String) -> Label:
 
 func _bunka(kam: Control) -> PanelContainer:
 	var b := PanelContainer.new()
-	b.custom_minimum_size = Vector2(150, 84)
+	b.custom_minimum_size = Vector2(136, 74)
 	var l := Label.new()
 	l.add_theme_font_size_override("font_size", 18)
 	l.add_theme_color_override("font_color", Styl.TEXT)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size = Vector2(140, 0)
+	l.custom_minimum_size = Vector2(130, 0)
 	b.add_child(l)
 	kam.add_child(b)
 	return b

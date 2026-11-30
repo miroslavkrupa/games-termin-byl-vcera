@@ -1,0 +1,76 @@
+{
+ "kolo": "ikony předmětů obou kapitol v malířském stylu (D104)",
+ "model": "gpt-image-2",
+ "kvalita": "medium",
+ "typy": {},
+ "palety": {},
+ "vzorky": [
+  {
+   "id": "ikony-a",
+   "velikost": "1024x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik_desky.png",
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png",
+    "hra/grafika/gui/pembok_mluvi_1.png"
+   ],
+   "zadani": "The reference images show a finished user-interface prop (a leather notebook) and a finished character from a 2D point-and-click comedy adventure game. Draw a sheet of nine inventory item icons for the same game, painted by the same hand: bold dark-brown outlines of varying weight, rich hand-painted shading with soft gradients, highlights and visible material texture (paper grain, worn leather, shiny metal, wood), warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes with character. Nine separate objects in an even grid of 3 rows of 3, each object centered in its cell, large (filling about three quarters of its cell), easy to read at small size, seen in a slightly tilted three-quarter view from above, all at a similar size, objects never touching each other, no object crossing into a neighbouring cell. Do not draw the notebook or the character from the references.\nObjects, left to right, top to bottom: 1 an official certificate on thick paper with an ornamental border and a round stamp mark, ruined by a big brown coffee stain over its middle; 2 a chunky white coffee mug full of black coffee with a curl of steam; 3 a cheap teal-and-white ballpoint pen; 4 the same ballpoint pen dripping brown coffee from its tip instead of ink, with two coffee drops below it; 5 a thick old leather-bound book with a friendly smug face on its front cover (two big cartoon eyes and a wide mouth) and a red ribbon bookmark hanging out like a tongue; 6 an old rolled-up poster, half unrolled, showing a painted rusty rocket ship; 7 a small crumpled sheet of paper with one big scribbled ink signature on it; 8 an old brass elevator button in a square brass plate with screws, the round button showing the large digit 2; 9 a bundle of yellowed folded documents tied crosswise with a string. Object 5 is the talking book from the third reference image: keep its face and colours.\nFlat pure magenta (#FF00FF) background everywhere, no shadows on the background, no frames around the cells, no text, no letters, no numbers except where a digit is explicitly described",
+   "predmety": [
+    "dekret",
+    "kava",
+    "propiska",
+    "kavove_pero",
+    "pembok",
+    "plakat",
+    "pozadavek",
+    "tlacitko",
+    "zadani"
+   ],
+   "poznamka": "Rozřezání tools/grafika/ikony_predmetu.py."
+  },
+  {
+   "id": "ikony-b",
+   "velikost": "1024x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik_desky.png",
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png"
+   ],
+   "zadani": "The reference images show a finished user-interface prop (a leather notebook) and a finished character from a 2D point-and-click comedy adventure game. Draw a sheet of nine inventory item icons for the same game, painted by the same hand: bold dark-brown outlines of varying weight, rich hand-painted shading with soft gradients, highlights and visible material texture (paper grain, worn leather, shiny metal, wood), warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes with character. Nine separate objects in an even grid of 3 rows of 3, each object centered in its cell, large (filling about three quarters of its cell), easy to read at small size, seen in a slightly tilted three-quarter view from above, all at a similar size, objects never touching each other, no object crossing into a neighbouring cell. Do not draw the notebook or the character from the references.\nObjects, left to right, top to bottom: 1 an index card with a little drawing of a stone bridge broken in the middle; 2 an old folded land registry map with coloured plots, one plot hatched in red; 3 a rubber-stamp ink pad in an open dented teal tin box, the pad dark red; 4 a sheet of official paper with a few lines, a big flowing ink signature and a red wax seal in its corner; 5 a town charter: a single sheet of yellowed parchment with an inked border, a small shield with a little rocket ship at the top, and a red wax seal with two ribbon tails (teal and rust) at the bottom corner; 6 a big old rusty iron key on an iron ring; 7 a yellow wooden folding measuring rule, folded in a zigzag, with brass joints and small tick marks; 8 a long scroll of yellowed paper with many short handwritten-looking squiggle lines, its end curled; 9 a big golden-brown sweet bun dusted with sugar on a small white plate.\nFlat pure magenta (#FF00FF) background everywhere, no shadows on the background, no frames around the cells, no text, no letters, no numbers except where a digit is explicitly described",
+   "predmety": [
+    "karta",
+    "mapa",
+    "poduska",
+    "podpis",
+    "papir",
+    "klic",
+    "metr",
+    "seznam",
+    "buchta"
+   ],
+   "poznamka": "Rozřezání tools/grafika/ikony_predmetu.py."
+  },
+  {
+   "id": "ikony-c",
+   "velikost": "1024x1024",
+   "pruhledne": true,
+   "reference": [
+    "hra/grafika/gui/zapisnik_desky.png",
+    "hra/grafika/postavy/vratny_stoji/vratny_stoji.png"
+   ],
+   "zadani": "The reference images show a finished user-interface prop (a leather notebook) and a finished character from a 2D point-and-click comedy adventure game. Draw a sheet of nine inventory item icons for the same game, painted by the same hand: bold dark-brown outlines of varying weight, rich hand-painted shading with soft gradients, highlights and visible material texture (paper grain, worn leather, shiny metal, wood), warm muted palette of ochre, rust and faded teal, slightly crooked caricature shapes with character. Nine separate objects in an even grid of 3 rows of 3, each object centered in its cell, large (filling about three quarters of its cell), easy to read at small size, seen in a slightly tilted three-quarter view from above, all at a similar size, objects never touching each other, no object crossing into a neighbouring cell. Do not draw the notebook or the character from the references.\nObjects, left to right, top to bottom: 1 a short worn stick of white chalk with a little chalk dust around it; 2 a neat stack of round cardboard beer mats with a rust-coloured ring printed on the top one; 3 one round cardboard beer mat with pencil tally strokes and scribbled sums on it, and a pencil stub lying across it; 4 an old kraft-cardboard shoebox with its lid on, tied with rough string, a small label with a drawing of a shoe on its side; 5 a fat brown paper envelope with a little drawing of an umbrella on it, a few banknote corners and a coin peeking out; 6 an official form with empty boxes, three signature lines and a brown round stamp mark; 7 a single torn-off page of a tear-off wall calendar with a red top strip and a little drawing of a comet falling on it; 8 a small hand-drawn route map on parchment, partly rolled, with a dotted route line, two tiny bridges and a red cross at its end; 9 a slightly fanned stack of grey photocopies, each with the same flowing signature, held together by a big paper clip.\nFlat pure magenta (#FF00FF) background everywhere, no shadows on the background, no frames around the cells, no text, no letters, no numbers except where a digit is explicitly described",
+   "predmety": [
+    "kreda",
+    "tacky",
+    "odhad",
+    "krabice",
+    "obalka",
+    "formular",
+    "list_kalendare",
+    "plan_cesty",
+    "kopie"
+   ],
+   "poznamka": "Rozřezání tools/grafika/ikony_predmetu.py."
+  }
+ ]
+}

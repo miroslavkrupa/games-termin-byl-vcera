@@ -25,7 +25,7 @@ Formát: `č. scéna · kdo · akce → výsledek · příznak`. Akce: *prohléd
 12. S3 · Ruda · použij Kartotéka → lístek Modernizace výtahu, krabice č. 87/3
 13. S3 · Ruda · mluv Lumír → „Krabici 87/3, prosím.“ → tlačítko „2“
 14. S3 · Ruda · použij Lumírova kniha → první zápis most, poslední kašna (D99)
-15. S3 · Ruda · použij Kartotéka → seřadit 6 lístků od příčiny k následku (D99) → Lumír vydá přílohu: původní zadání
+15. S3 · Ruda · použij Kartotéka → seřadit 6 složek v šuplíku od příčiny k následku (D99, D105) → Lumír vydá přílohu: původní zadání
 16. S3 · Ruda · použij Kávové pero na Lumír → výpůjčka z krabičky Poučení → karta poučení
 17. S3 · Ruda · vezmi Mapník → katastrální mapa
 18. S3 · Ruda · jdi Schody → S2

@@ -7,7 +7,7 @@ script = ExtResource("1_42kwh")
 script_name = "Lano"
 description = "ch2_hs_lano"
 cursor = 1
-interaction_polygon = PackedVector2Array(790, 540, 930, 540, 930, 780, 790, 780)
+interaction_polygon = PackedVector2Array(612, 525, 762, 525, 762, 840, 612, 840)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2065607458]
 visible = false

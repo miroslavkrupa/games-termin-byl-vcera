@@ -7,7 +7,7 @@ script = ExtResource("1_uodyp")
 script_name = "Rozcestnik"
 description = "ch2_hs_rozcestnik"
 cursor = 1
-interaction_polygon = PackedVector2Array(300, 360, 410, 360, 410, 780, 300, 780)
+interaction_polygon = PackedVector2Array(296, 295, 452, 295, 452, 790, 296, 790)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=167848293]
 visible = false

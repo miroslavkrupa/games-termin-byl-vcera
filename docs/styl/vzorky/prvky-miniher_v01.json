@@ -1,0 +1,14 @@
+{
+  "id": "prvky-miniher",
+  "model": "gpt-image-2",
+  "kvalita": "medium",
+  "velikost": "1536x1024",
+  "paleta": null,
+  "reference": [
+    "hra/grafika/gui/zapisnik.png",
+    "docs/styl/vzorky/gui-prvky_v01.png"
+  ],
+  "datum": "2026-11-20",
+  "zadani": "The reference images show finished user-interface props from a 2D point-and-click comedy adventure game (an open notebook, and a sheet of blank interface elements). Draw a new sheet of four blank interface elements for the same game in exactly the same hand-painted style: bold dark-brown outlines, flat colors with soft hand-painted shading, subtle paper texture, warm muted palette. The four elements are arranged in a grid of 2 rows of 2, far apart, never touching, each a wide horizontal rectangle-like shape about 560 pixels wide and 300 pixels high, seen exactly from the front, flat, not tilted, completely blank inside (text will be placed on them later):\n1 (top left) an old library index card: cream card stock with slightly worn rounded corners, one thin red line running across near its top edge and a small punched hole near the middle of its bottom edge, nothing else.\n2 (top right) a torn scrap of note paper: off-white paper with clearly ragged, torn edges all around, and nothing on it.\n3 (bottom left) a paper note card held by a pushpin: a cream paper card with slightly curled corners and one round red pushpin stuck in its top-left corner.\n4 (bottom right) a flat rectangular fridge-style magnet label: a glossy off-white enamelled magnet with rounded corners, a thick faded-teal rim and a soft highlight along its top edge.\nEvery element has a plain, evenly lit, empty inner area. Flat pure magenta (#FF00FF) background, no shadows on the background, no text, no letters, no numbers,\nplain flat solid pure magenta (#FF00FF) background everywhere around the subject, no ground, no shadows, no gradient",
+  "cena_usd": 0.0667
+}

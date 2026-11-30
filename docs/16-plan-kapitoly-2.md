@@ -123,7 +123,7 @@ kreditů ElevenLabs; 6 nových hlasů kandidátů a hlasy štamgastů a obyvatel
 | Q4 | **Kocour na staveništi:** texty říkají „sedí na plotě“, u chaloupky sedí od D96 na zemi u konce plotu | na staveništi stejně jako u chaloupky, na zemi u plotu; text upravit na „sedí u plotu a soudí“ (cs i en) |
 | Q5 | **Ranní náměstí:** návrh nechává na grafice, jestli má jiné světlo | denní verze beze změny; ráno řekne amplion a kašna |
 | Q6 | **Průchod od nové hry:** README chce průchod bez podstrkování stavu, kapitola 2 ale začíná stavem z kapitoly 1 | `zaklad` a `S` projdou napřed kapitolu 1 (ověří i přenos stavu), ostatní varianty začnou krokem `kapitola2 dobra` nebo `spatna`, aby běh netrval zbytečně dlouho |
-| Q7 | **Staveniště** je hlavní scéna kapitoly 3 a D93 u něj počítá s posuvnou scénou | **rozhodnuto: posuvné už v kapitole 2** (šířka jako náměstí, 3434 px); hangár, hospoda a Mlžná pláň na jednu obrazovku, hangár se rozšíří, kdyby byl se zástupnou grafikou přeplněný |
+| Q7 | **Staveniště** je hlavní scéna kapitoly 3 a D93 u něj počítá s posuvnou scénou | **rozhodnuto: posuvné už v kapitole 2** (šířka jako náměstí, 3434 px; s malovaným pozadím 3072 px, jeden obraz, viz [grafika kapitoly 2](17-grafika-kapitoly-2.md)); hangár, hospoda a Mlžná pláň na jednu obrazovku, hangár se rozšíří, kdyby byl se zástupnou grafikou přeplněný |
 
 ## Co se při stavbě ukázalo
 

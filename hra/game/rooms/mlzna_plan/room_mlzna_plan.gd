@@ -8,7 +8,7 @@ extends PopochiuRoom
 
 const Data := preload('room_mlzna_plan_state.gd')
 const Mapa := preload("res://game/minihry/mapa/mapa.gd")
-const BARA := Vector2(1045, 850)
+const BARA := Vector2(1095, 838)
 
 var state: Data = load("res://game/rooms/mlzna_plan/room_mlzna_plan.tres")
 

@@ -44,7 +44,7 @@ nebo denní beze změny, rozhodne se v grafice). Změny proti kapitole 1: Bára 
 ## S2 Staveniště rampy a brána hangáru (nové pozadí)
 
 Pod rampou z roku 1994, která končí ve vzduchu. Vlevo brána hangáru, uprostřed jeřáb, vpravo
-babiččin plot (chaloupka mimo obraz). Hlavní scéna kapitoly 3.
+babiččin plot (z chaloupky je vidět jen roh s oknem). Hlavní scéna kapitoly 3.
 
 | Prvek | Druh | Prohlédnout (podstata) | Použít / mluvit | Podmínka | Poznámka |
 |---|---|---|---|---|---|
